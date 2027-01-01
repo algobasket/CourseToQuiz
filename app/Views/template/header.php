@@ -40,7 +40,7 @@
             aria-controls="mainSiteNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
           </button>
-          <div class="offcanvas offcanvas-end site-nav-offcanvas" tabindex="-1" id="mainSiteNav"
+          <div class="offcanvas offcanvas-start site-nav-offcanvas" tabindex="-1" id="mainSiteNav"
             aria-labelledby="mainSiteNavLabel">
             <div class="offcanvas-header">
               <a class="site-brand site-nav-offcanvas__brand" id="mainSiteNavLabel" href="<?php echo base_url(); ?>">
