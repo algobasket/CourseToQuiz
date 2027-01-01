@@ -1,3 +1,5 @@
+![CourseToQuiz — browse courses, practice quizzes, and graded attempts](public/assets/img/coursetoquiz-banner.jpg)
+
 # CourseToQuiz
 
 CourseToQuiz is an Algobasket learning platform. Learners browse courses, practice with quizzes, take graded quizzes, and review membership options. Administrators manage the catalog, question bank, users, subscriptions, payments, and site settings.
@@ -20,6 +22,61 @@ CourseToQuiz is an Algobasket learning platform. Learners browse courses, practi
 | **Admin** | Sign in as an administrator to manage categories, courses, quizzes, options, questions, users, subscribers, plans, payments, and settings. |
 
 Public pages include About, Contact, FAQ, and the legal pages linked in the site footer.
+
+### Learner quiz path
+
+Learners can browse the catalog, open a course or quiz, choose a level and question count, then start a practice quiz or a graded quiz. `/start-quiz` requires sign-in. After the timed attempt, the result is saved to quiz history.
+
+```mermaid
+flowchart TD
+    openApp[Open CourseToQuiz] --> browse[Browse courses or quizzes]
+    browse --> coursePage[Open a course page]
+    coursePage --> quizPage[Open the quiz page]
+    browse --> quizPage
+    quizPage --> setup[Choose a level and question count]
+    setup --> mode{Practice or graded?}
+    mode -->|Practice quiz| startQuiz["Start quiz at /start-quiz"]
+    mode -->|Graded quiz| startQuiz
+    startQuiz --> signedIn{Signed in?}
+    signedIn -->|No| login["Sign in at /auth/login"]
+    login --> session[Timed quiz session]
+    signedIn -->|Yes| session
+    session --> answers[Answer each question]
+    answers --> done[Completion screen]
+    done --> history["Quiz history at /my-quiz and the attempt report"]
+```
+
+### Application structure
+
+Public pages, account access, the learner area, and the admin area all run in the CodeIgniter app and read or write the MariaDB database `course2quiz`.
+
+```mermaid
+flowchart LR
+    subgraph Public["Public pages"]
+        landing[Landing and catalog]
+        courseQuiz[Course and quiz pages]
+        info[Membership, About, Contact, FAQ]
+    end
+    subgraph Auth["Auth"]
+        loginReg["Login, register, forgot password"]
+    end
+    subgraph Learner["Learner area"]
+        dash[Dashboard]
+        attempt[Signed-in quiz session]
+        lists[History, courses, bookmarks, exams, certifications]
+    end
+    subgraph Admin["Admin area"]
+        adminDash[Dashboard and reports]
+        adminTools[Catalog, questions, users, payments, settings]
+    end
+    db[(MariaDB course2quiz)]
+    Public --> Auth
+    Auth -->|Learner sign-in| Learner
+    Auth -->|Admin sign-in| Admin
+    Public --> db
+    Learner --> db
+    Admin --> db
+```
 
 ---
 
@@ -227,7 +284,7 @@ database/
   setup_course2quiz.sql
   patches/         Non-destructive catalog and practice-question updates
 public/            Document root
-  assets/          CSS, JavaScript, and images, including Bootstrap 5.3.9
+  assets/          CSS, JavaScript, and images, including Bootstrap 5.3.9 and the README banner
   index.php        Front controller
 writable/          Cache, logs, sessions, and uploads
 env                CodeIgniter environment template
