@@ -24,30 +24,37 @@
         </div>
       </section>
 
-      <section class="landing-stats">
+      <section class="landing-stats" aria-labelledby="landingStatsHeading">
         <div class="container">
-          <div class="row g-0">
-            <div class="col-4 col-md-4 landing-stat">
-              <span class="landing-stat__icon"><i class="fa fa-podcast" aria-hidden="true"></i></span>
-              <span class="landing-stat__value"><?php echo (int) $total_course; ?>+</span>
-              <span class="landing-stat__label">Online courses</span>
-            </div>
-            <div class="col-4 col-md-4 landing-stat">
-              <span class="landing-stat__icon"><i class="fa fa-code" aria-hidden="true"></i></span>
-              <span class="landing-stat__value"><?php echo (int) $total_quiz; ?>+</span>
-              <span class="landing-stat__label">Quiz questions</span>
-            </div>
-            <div class="col-4 col-md-4 landing-stat">
-              <span class="landing-stat__icon"><i class="fa fa-users" aria-hidden="true"></i></span>
-              <span class="landing-stat__value"><?php echo (int) $total_member; ?>+</span>
-              <span class="landing-stat__label">Members</span>
-            </div>
-          </div>
+          <h2 id="landingStatsHeading" class="visually-hidden">CourseToQuiz at a glance</h2>
+          <ul class="landing-stats__grid">
+            <li class="landing-stat landing-stat--courses">
+              <span class="landing-stat__icon" aria-hidden="true"><i class="fa fa-book"></i></span>
+              <span class="landing-stat__copy">
+                <span class="landing-stat__value"><?php echo number_format((int) $total_course); ?></span>
+                <span class="landing-stat__label">Online courses</span>
+              </span>
+            </li>
+            <li class="landing-stat landing-stat--questions">
+              <span class="landing-stat__icon" aria-hidden="true"><i class="fa fa-question-circle"></i></span>
+              <span class="landing-stat__copy">
+                <span class="landing-stat__value"><?php echo number_format((int) $total_quiz); ?></span>
+                <span class="landing-stat__label">Quiz questions</span>
+              </span>
+            </li>
+            <li class="landing-stat landing-stat--members">
+              <span class="landing-stat__icon" aria-hidden="true"><i class="fa fa-users"></i></span>
+              <span class="landing-stat__copy">
+                <span class="landing-stat__value"><?php echo number_format((int) $total_member); ?></span>
+                <span class="landing-stat__label">Members</span>
+              </span>
+            </li>
+          </ul>
         </div>
       </section>
 
       <?php if (! empty($categories)) : ?>
-      <section class="landing-section landing-section--muted pt-4">
+      <section class="landing-section landing-section--muted pt-3">
         <div class="container">
           <h2 class="landing-section__title text-center">Popular categories</h2>
           <p class="landing-section__subtitle text-center">Jump into a topic and start learning right away.</p>
