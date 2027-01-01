@@ -21,7 +21,7 @@
         <input type="search" placeholder="Search quizzes…" class="form-control searchCourse2"
           aria-label="Search quizzes" autocomplete="off">
       </div>
-      <ul class="list-group browse-search-results searchCourseDisplay"></ul>
+      <div class="list-group browse-search-results searchCourseDisplay"></div>
     </div>
 
     <div class="row g-4 browse-card-grid">

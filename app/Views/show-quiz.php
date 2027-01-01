@@ -1,141 +1,143 @@
-<style>
-.list-group-item:hover{
-  background-color:#ddd;
-}
-</style>
+<?php
+$r = $course[0] ?? null;
+if ($r === null) : ?>
+<div class="container py-5">
+  <div class="alert alert-warning text-center">This quiz is not available.</div>
+  <p class="text-center"><a class="btn btn-primary" href="<?php echo base_url(); ?>browse-quiz">Browse quizzes</a></p>
+</div>
+<?php return; endif;
 
-<div class="container-fluid">
-<br>
-  <h4 style="background:#ddd">&nbsp;&nbsp;&nbsp;&nbsp;
-    <span>Welcome <?php echo session()->get('displayname') ? session()->get('displayname') : "Guest";?></span></h4>
-  <br>
-  <div class="row">
+$course_title = $r['course_title'];
+$course_name = $r['course_name'];
+$loggedIn = (bool) session()->get('userId');
+$imgSrc = course_card_image_src($r);
+$placeholder = course_card_image_placeholder($course_title);
+?>
+<div class="public-quiz-page">
+<div class="container py-3 py-md-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb public-breadcrumb mb-3">
+      <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
+      <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>browse-quiz">Quizzes</a></li>
+      <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>show-course/<?php echo esc($course_name); ?>"><?php echo esc($course_title); ?></a></li>
+      <li class="breadcrumb-item active" aria-current="page">Quiz</li>
+    </ol>
+  </nav>
 
-  <div class="col-md-12">
-   <?php foreach($course as $r){
-     $course_title = $r['course_title'];
-     $course_name = $r['course_name'];
-   } ?>
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="ratio ratio-16x9 rounded-3 overflow-hidden shadow-sm mb-3">
+        <?php if ($imgSrc !== '') : ?>
+        <img class="w-100 h-100 object-fit-cover" src="<?php echo esc($imgSrc); ?>" alt="">
+        <?php else : ?>
+        <img class="w-100 h-100 object-fit-cover" src="<?php echo esc($placeholder); ?>" alt="">
+        <?php endif; ?>
+      </div>
+      <p class="text-muted small mb-0"><?php echo (int) $total_questions; ?> questions in this course bank</p>
+    </div>
+    <div class="col-lg-8">
+      <h1 class="h2 fw-bold mb-2">Quiz — <?php echo esc($course_title); ?></h1>
+      <p class="text-muted mb-3">Choose a level and question count, then start a practice or scored attempt.</p>
+      <p><?php echo esc($r['course_description'] ?? ''); ?></p>
 
-    <div class="card">
-  <h5 class="card-header">QUIZ - <?php echo $course_title ;?></h5>
-  <div class="card-body">
-    <h3 class="card-title"><?php echo $course_title ;?><span class="float-end">Time 00:15:00</span></h3>
-    <h5> - <?php echo $total_questions;?> multiple choice questions available</h5>
-    <h5> - 15 minutes test time</h5>
-    <p class="card-text">
-    <?php echo esc($r['course_description'] ?? ''); ?>
-    </p>
-     <h5>Select Difficult Level</h5>
-     <select class="btn btn-outline-secondary btn-lg selectLevel" onchange="updateNoOfQuestionWithLevels(this.value)">
-       <option selected="true" disabled="disabled">Difficult Level</option>
-       <option value="easy" select>Easy - Level</option>
-       <option value="medium">Medium - Level</option>
-       <option value="hard">Hard - Level</option>
-       <option value="complex">Complex - Level</option>
-     </select>
+      <div class="card shadow-sm border-0 public-quiz-page__config mt-4">
+        <div class="card-body">
+          <h2 class="h5 mb-3">Quiz settings</h2>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="quizLevel">Difficulty</label>
+              <select id="quizLevel" class="form-select form-select-lg selectLevel" onchange="updateNoOfQuestionWithLevels(this.value)">
+                <option value="" selected disabled>Choose level</option>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+                <option value="complex">Complex</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="quizCount">Number of questions</label>
+              <select id="quizCount" class="form-select form-select-lg no_of_questions" name="no_of_questions" onchange="no_of_questions(this.value)">
+                <option value="" selected disabled>Select level first</option>
+                <?php for ($i = 1; $i <= $total_questions_level; $i++) : ?>
+                  <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+                <?php endfor; ?>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
       <script>
       function updateNoOfQuestionWithLevels(i){
         var param = {
           selectLevel : i,
-          coursename : '<?php echo service('uri')->getSegment(2);?>'
+          coursename : '<?php echo esc(service('uri')->getSegment(2), 'js'); ?>'
         };
         $.post('<?php echo base_url();?>home/updateNoOfQuestionWithLevels',param,function(data,status){
           if(data == 0){
-            $('.no_of_questions').html('<option selected="true" disabled="disabled">Not Yet Available</option>').show();
-            $('.QuizReadyConfirmation').addClass('disabled');
-            $('.QuizReadyConfirmation').attr('aria-disabled="true"');
+            $('.no_of_questions').html('<option selected disabled>Not available for this level</option>');
+            $('.QuizReadyConfirmation').addClass('disabled').attr('aria-disabled', 'true');
            }else{
-             if($('.no_of_questions').val()){
-               $('.QuizReadyConfirmation').removeClass('disabled');
-               $('.QuizReadyConfirmation').attr('aria-disabled="false"');
-             }
-             $('.no_of_questions').html(data).show();
+             $('.no_of_questions').html(data);
+             $('.QuizReadyConfirmation').addClass('disabled').attr('aria-disabled', 'true');
           }
-
         });
       }
       function no_of_questions(x){
-          var x = parseInt(x);
-        if(typeof x == 'number'){
-          $('.QuizReadyConfirmation').removeClass('disabled');
-          $('.QuizReadyConfirmation').attr('aria-disabled="false"');
+        var n = parseInt(x, 10);
+        if(!isNaN(n) && n > 0){
+          $('.QuizReadyConfirmation').removeClass('disabled').attr('aria-disabled', 'false');
         }else{
-          $('.QuizReadyConfirmation').addClass('disabled');
-          $('.QuizReadyConfirmation').attr('aria-disabled="true"');
-
+          $('.QuizReadyConfirmation').addClass('disabled').attr('aria-disabled', 'true');
         }
-        console.log(typeof x);
       }
       </script>
-     <h5>Select Number Of Questions</h5>
-     <select class="btn btn-outline-secondary btn-lg selectLevel no_of_questions" name="no_of_questions" onclick="no_of_questions(this.value)">
-        <option disabled="disabled">No Of Questions</option>
-        <?php for($i = 1;$i<= $total_questions_level;$i++) : ?>
-          <option value="<?php echo $i;?>"><?php echo $i;?></option>
-        <?php endfor ?>
-     </select>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-2">
+    <div class="col-md-6">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body d-flex flex-column">
+          <h2 class="h5 card-title">Practice quiz</h2>
+          <p class="card-text text-muted flex-grow-1">Try questions without affecting certification scores. Great for learning.</p>
+          <a href="javascript:void(0)" data-quiztype="0" class="btn btn-warning btn-lg QuizReadyConfirmation disabled mt-2">Start practice quiz</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body d-flex flex-column">
+          <h2 class="h5 card-title">Graded quiz</h2>
+          <p class="card-text text-muted flex-grow-1">Scores count toward certification. Membership may be required for graded attempts.</p>
+          <a href="javascript:void(0)" data-quiztype="1" class="btn btn-success btn-lg QuizReadyConfirmation disabled mt-2">Start graded quiz</a>
+          <?php if (! $loggedIn) : ?>
+            <p class="small text-muted mt-2 mb-0">You may be asked to sign in before starting a graded quiz.</p>
+          <?php elseif (hasSubscription(session()->get('userId')) !== true) : ?>
+            <p class="small text-muted mt-2 mb-0"><a href="<?php echo base_url(); ?>membership-plan">View membership</a> for full graded access.</p>
+          <?php endif; ?>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
-<br>
-  <?php
-  if(session()->get('userId')){
-    if(hasSubscription(session()->get('userId')) == true){
-      $popupDiv = "QuizReadyConfirmation";
-    }else{
-      $popupDiv = "SubscriptionPopup";
-    }
-  }else{
-      $popupDiv = "QuizReadyConfirmation";
-  }
-  ?>
-
-  <h4>&nbsp;&nbsp;&nbsp;</h4>
-  <div class="row">
-<div class="col-sm-6">
- <div class="card">
-   <div class="card-body">
-     <h5 class="card-title">Real Quiz on <?php echo $course_title ;?></h5>
-     <p class="card-text">After taking this live quiz you will get certified and you score will be stored</p>
-     <a href="javascript:void(0)" data-quiztype="1"  class="btn btn-success QuizReadyConfirmation disabled">Start Real Quiz</a>
-     <span>&nbsp;&nbsp;&nbsp;Membership is required</span>
-   </div>
- </div>
 </div>
 
-<div class="col-sm-6">
- <div class="card">
-   <div class="card-body">
-     <h5 class="card-title">Practise Quiz on <?php echo $course_title ;?></h5>
-     <p class="card-text">Use this quiz option if you want to practise</p>
-     <a href="javascript:void(0)" data-quiztype="0" class="btn btn-warning QuizReadyConfirmation disabled">Go Test Quiz</a>
-   </div>
- </div>
-</div>
-</div>
-<br>
+<input type="hidden" id="courseSelected" value="<?php echo esc($course_name); ?>" />
 
-  </div>
-</div>
-<input type="hidden" id="courseSelected" value="<?php echo $course_name;?>" />
-</div>
-<br><br>
-<div class="modal fade" id="startQuizPop" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog" role="document">
+<div class="modal fade" id="startQuizPop" tabindex="-1" aria-labelledby="startQuizLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Are you ready to start this quiz ?</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
+        <h5 class="modal-title" id="startQuizLabel">Ready to start?</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-       <h4>Quiz About <?php echo $course_name;?> </h4>
-       <h5> - Time limit 15 min<br> - <span id="selectedQuestionCount"></span> Questions</h5>
+        <p class="mb-1"><strong><?php echo esc($course_title); ?></strong></p>
+        <p class="text-muted small mb-0">Time limit applies once the quiz begins. Confirm to continue.</p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Later</button>
-        <a href="#" class="btn btn-success confirmQuizLink">Yes,I'm ready</a>
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Not yet</button>
+        <a href="#" class="btn btn-success confirmQuizLink">Start now</a>
       </div>
     </div>
   </div>

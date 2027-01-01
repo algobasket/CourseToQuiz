@@ -43,6 +43,8 @@ $routes->get('start-quiz', 'Home::start_quiz');
 $routes->get('membership-plan', 'Home::membership_plan');
 $routes->post('Home/searchCourseByCategoryAjax', 'Home::searchCourseByCategoryAjax');
 $routes->post('home/searchCourseByCategoryAjax', 'Home::searchCourseByCategoryAjax');
+$routes->post('Home/searchCourseAjax', 'Home::searchCourseAjax');
+$routes->post('home/searchCourseAjax', 'Home::searchCourseAjax');
 $routes->post('home/updateNoOfQuestionWithLevels', 'Home::updateNoOfQuestionWithLevels');
 $routes->post('Home/updateNoOfQuestionWithLevels', 'Home::updateNoOfQuestionWithLevels');
 

@@ -167,6 +167,16 @@
 .browse-sidebar__list .list-group-item.active {
   background: #e7f1ff;
   border-left: 3px solid #0d6efd;
+  color: #212529;
+}
+
+.browse-sidebar__list .list-group-item.active .browse-sidebar__label,
+.browse-sidebar__list .list-group-item.active .browse-sidebar__meta {
+  color: #212529;
+}
+
+.browse-search-results .list-group-item-action {
+  cursor: pointer;
 }
 
 .browse-sidebar__label {
@@ -265,4 +275,57 @@
 
 .membership-card__feature .fa {
   margin-right: 0.5rem;
+}
+
+.membership-page__highlights {
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.static-page {
+  background: linear-gradient(180deg, #f8f9fb 0%, #fff 35%);
+}
+
+.static-page__contact-card {
+  background: #fff;
+}
+
+.static-page__actions .btn {
+  min-width: 10rem;
+}
+
+.public-course-page,
+.public-quiz-page {
+  background: #f4f6f9;
+  overflow-x: hidden;
+}
+
+.public-breadcrumb {
+  background: transparent;
+  padding: 0;
+}
+
+.public-course-page__thumb img,
+.public-quiz-page img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+.public-empty-state {
+  background: #fff;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  color: #6c757d;
+  border: 1px dashed #dee2e6;
+  text-align: center;
+}
+
+.public-quiz-page__config {
+  background: #fff;
+}
+
+body {
+  overflow-x: hidden;
 }

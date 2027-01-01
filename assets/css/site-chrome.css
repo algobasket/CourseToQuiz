@@ -167,6 +167,16 @@
 .browse-sidebar__list .list-group-item.active {
   background: #e7f1ff;
   border-left: 3px solid #0d6efd;
+  color: #212529;
+}
+
+.browse-sidebar__list .list-group-item.active .browse-sidebar__label,
+.browse-sidebar__list .list-group-item.active .browse-sidebar__meta {
+  color: #212529;
+}
+
+.browse-search-results .list-group-item-action {
+  cursor: pointer;
 }
 
 .browse-sidebar__label {

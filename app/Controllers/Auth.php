@@ -189,8 +189,11 @@ class Auth extends AuthGateController
             'rolename' => $userData['rolename'],
             'displayname' => $display,
         ]);
-        if (session()->get('redirectAfterLogin')) {
-            return redirect()->to(session()->get('redirectAfterLogin'));
+        $redirect = session()->get('redirectAfterLogin');
+        if ($redirect) {
+            session()->remove('redirectAfterLogin');
+
+            return redirect()->to($redirect);
         }
 
         return redirect()->to(site_url('welcome'));

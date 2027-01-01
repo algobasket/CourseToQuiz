@@ -1,123 +1,112 @@
-<style>
-.list-group-item:hover{
-  background-color:#ddd;
-}
-</style>
-
-<div class="container-fluid">
-<br>
-  <h4 style="background:#ddd">&nbsp;&nbsp;&nbsp;&nbsp;
-    <span>Welcome <?php echo session()->get('displayname');?></span></h4>
-  <br>
-  <div class="row">
-
-  <div class="col-md-12">
-   <?php foreach($course as $r){
-     $course_title = $r['course_title'];
-   } ?>
-
-    <div class="card">
-  <h5 class="card-header"><?php echo $course_title ;?></h5>
-  <div class="card-body">
-    <h5 class="card-title"><?php echo $course_title ;?></h5>
-    <p class="card-text">
-    <?php echo esc($r['course_description'] ?? ''); ?>
-    </p>
-
-    <?php if($isCourseForked == true) { ?>
-      <a href="#" class="btn btn-dark">Forked <i class="fa fa-check-circle"></i></a>
-    <?php }else{ ?>
-      <a href="<?php echo base_url();?>show-course/<?php echo $r['course_name'];?>/?action=fork" class="btn btn-dark"><i class="fa fa-plus"></i> Fork this course</a>
-    <?php } ?>
-
-    <?php if(isCourseQuizAvailable($r['id']) == true){ ?>
-       <a href="<?php echo base_url();?>show-quiz/<?php echo $r['course_name'];?>" class="btn btn-info">Take Free Quiz</a>
-     <?php } ?>
-     <a href="" class="btn btn-danger float-end"><?php echo $courseSubscribers;?> subscribers</a>
-  </div>
+<?php
+$r = $course[0] ?? null;
+if ($r === null) : ?>
+<div class="container py-5">
+  <div class="alert alert-warning text-center">This course could not be found.</div>
+  <p class="text-center"><a class="btn btn-primary" href="<?php echo base_url(); ?>browse-course">Back to courses</a></p>
 </div>
-<br>
- <h4>&nbsp;&nbsp;&nbsp;Course Description</h4>
+<?php return; endif;
 
- <div class="accordion" id="accordionExample">
-  <?php
-  if(is_array($courseChapters) && count($courseChapters) > 0){
-  $i=1;foreach($courseChapters as $key => $chapter){ ?>
-  <div class="card">
-    <div class="card-header" id="headingOne">
-      <h5 class="mb-0">
-        <button class="btn btn-link" style="text-decoration:none;color:#000" type="button" data-bs-toggle="collapse" data-bs-target="#collapse<?php echo $key;?>" aria-expanded="true" aria-controls="collapse<?php echo $key;?>">
-          <h4>Chapter#<?php echo $i;?> - <?php echo $chapter['chapter_title'];?></h4>
-        </button>
-      </h5>
+$loggedIn = (bool) session()->get('userId');
+$imgSrc = course_card_image_src($r);
+$placeholder = course_card_image_placeholder($r['course_title'] ?? 'Course');
+$categoryTitle = $r['category_title'] ?? '';
+?>
+<div class="public-course-page">
+<div class="container py-3 py-md-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb public-breadcrumb mb-3">
+      <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
+      <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>browse-course">Courses</a></li>
+      <li class="breadcrumb-item active" aria-current="page"><?php echo esc($r['course_title']); ?></li>
+    </ol>
+  </nav>
+
+  <div class="row g-4 align-items-start">
+    <div class="col-lg-5">
+      <div class="ratio ratio-16x9 public-course-page__thumb rounded-3 overflow-hidden shadow-sm">
+        <?php if ($imgSrc !== '') : ?>
+        <img src="<?php echo esc($imgSrc); ?>" alt="<?php echo esc($r['course_title']); ?>"
+          onerror="this.onerror=null;this.src='<?php echo htmlspecialchars($placeholder, ENT_QUOTES, 'UTF-8'); ?>';">
+        <?php else : ?>
+        <img src="<?php echo esc($placeholder); ?>" alt="<?php echo esc($r['course_title']); ?>">
+        <?php endif; ?>
+      </div>
     </div>
-
-    <div id="collapse<?php echo $key;?>" class="collapse" aria-labelledby="heading<?php echo $key;?>" data-parent="#accordionExample">
-      <div class="card-body">
-       <?php echo $chapter['description'];?>
+    <div class="col-lg-7">
+      <?php if ($categoryTitle !== '') : ?>
+        <span class="badge text-bg-secondary mb-2"><?php echo esc($categoryTitle); ?></span>
+      <?php endif; ?>
+      <h1 class="h2 fw-bold mb-3"><?php echo esc($r['course_title']); ?></h1>
+      <p class="text-muted mb-3">
+        <?php echo (int) $courseSubscribers; ?> learners subscribed
+        &middot; Updated <?php echo_course_time_ago($r); ?>
+      </p>
+      <p class="lead"><?php echo esc($r['course_description'] ?? 'Explore lessons and quizzes for this course on CourseToQuiz.'); ?></p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <?php if (isCourseQuizAvailable($r['id'])) : ?>
+        <a href="<?php echo base_url(); ?>show-quiz/<?php echo esc($r['course_name']); ?>" class="btn btn-info btn-lg">
+          Take quiz
+        </a>
+        <?php endif; ?>
+        <?php if ($loggedIn) : ?>
+          <?php if ($isCourseForked) : ?>
+          <span class="btn btn-outline-success btn-lg disabled">Saved to my courses</span>
+          <?php else : ?>
+          <a href="<?php echo base_url(); ?>show-course/<?php echo esc($r['course_name']); ?>/?action=fork" class="btn btn-outline-dark btn-lg">
+            Save to my courses
+          </a>
+          <?php endif; ?>
+        <?php else : ?>
+        <a href="<?php echo base_url(); ?>auth/login" class="btn btn-outline-primary btn-lg">Sign in to track progress</a>
+        <?php endif; ?>
+        <a href="<?php echo base_url(); ?>browse-course" class="btn btn-link btn-lg">More courses</a>
       </div>
     </div>
   </div>
-  <?php $i++;?>
-<?php } }else{ ?>
-<div class="alert alert-info text-center">No Chapter Available Yet</div>
-<?php } ?>
 
-</div>
- <br>
-  <h4>&nbsp;&nbsp;&nbsp;Course Videos</h4>
-  <div class="row">
-
-    <?php
-    if(is_array($courseVideos) && count($courseVideos) > 0){
-    $i=1;foreach($courseVideos as $key => $video){ ?>
-    <div class="col-sm-6">
-     <div class="card">
-       <div class="card-body">
-         <h5 class="card-title"><?php echo $video['video_title'];?></h5>
-         <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-         <a href="#" class="btn btn-primary">Go Watch</a>
-       </div>
-     </div>
+  <section class="mt-5">
+    <h2 class="h4 fw-semibold mb-3">Course outline</h2>
+    <?php if (is_array($courseChapters) && count($courseChapters) > 0) : ?>
+    <div class="accordion public-course-page__accordion" id="courseChapters">
+      <?php $i = 1; foreach ($courseChapters as $key => $chapter) : ?>
+      <div class="accordion-item">
+        <h3 class="accordion-header" id="ch-head-<?php echo (int) $key; ?>">
+          <button class="accordion-button<?php echo $i > 1 ? ' collapsed' : ''; ?>" type="button"
+            data-bs-toggle="collapse" data-bs-target="#ch-<?php echo (int) $key; ?>">
+            Chapter <?php echo $i; ?> — <?php echo esc($chapter['chapter_title']); ?>
+          </button>
+        </h3>
+        <div id="ch-<?php echo (int) $key; ?>" class="accordion-collapse collapse<?php echo $i === 1 ? ' show' : ''; ?>"
+          data-bs-parent="#courseChapters">
+          <div class="accordion-body"><?php echo $chapter['description'] ?? 'Content coming soon.'; ?></div>
+        </div>
+      </div>
+      <?php $i++; endforeach; ?>
     </div>
-    <?php $i++;?>
-  <?php } }else{ ?>
+    <?php else : ?>
+    <div class="public-empty-state">Chapter summaries for this course will appear here as they are published.</div>
+    <?php endif; ?>
+  </section>
 
-       <div class="alert alert-info text-center" style="margin:20px;width:100%;">No Video Available Yet</div>
-
-  <?php } ?>
-
+  <section class="mt-5">
+    <h2 class="h4 fw-semibold mb-3">Videos</h2>
+    <?php if (is_array($courseVideos) && count($courseVideos) > 0) : ?>
+    <div class="row g-3">
+      <?php foreach ($courseVideos as $video) : ?>
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h3 class="h6 card-title"><?php echo esc($video['video_title']); ?></h3>
+            <p class="card-text text-muted small mb-0">Watch this lesson after signing in to your dashboard.</p>
+          </div>
+        </div>
+      </div>
+      <?php endforeach; ?>
+    </div>
+    <?php else : ?>
+    <div class="public-empty-state">Video lessons will be listed here when they are added to this course.</div>
+    <?php endif; ?>
+  </section>
 </div>
-
-
-<br>
-<h3>Discussion</h3>
-<div id="disqus_thread"></div>
-<script>
-
-/**
-*  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
-*  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables*/
-/*
-var disqus_config = function () {
-this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
-this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
-};
-*/
-(function() { // DON'T EDIT BELOW THIS LINE
-var d = document, s = d.createElement('script');
-s.src = 'https://course2quiz-algobasket-com.disqus.com/embed.js';
-s.setAttribute('data-timestamp', +new Date());
-(d.head || d.body).appendChild(s);
-})();
-</script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-
-
-
-
-  </div>
 </div>
-
-</div>
-<br><br>

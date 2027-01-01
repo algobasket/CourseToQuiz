@@ -129,7 +129,7 @@ $(document).ready(function(){
         $('.searchCourseDisplay').html(data).show();
       });
     } else {
-      $.post('<?php echo base_url();?>courses/searchCourseAjax',{"text":search},function(data,status){
+      $.post('<?php echo base_url();?>home/searchCourseAjax',{"text":search},function(data,status){
         $('.searchCourseDisplay').html(data).show();
       });
     }

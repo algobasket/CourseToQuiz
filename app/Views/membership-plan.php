@@ -1,14 +1,15 @@
 <section class="membership-page">
   <div class="container py-4 py-md-5">
     <div class="text-center mx-auto col-lg-8 mb-4 mb-md-5">
-      <h1 class="display-6 fw-bold">Membership &amp; certification</h1>
-      <p class="lead text-muted">Unlock practice quizzes, preparation notes, and certification paths with a plan that fits you.</p>
+      <span class="badge text-bg-primary mb-2">Membership</span>
+      <h1 class="display-6 fw-bold">Learn more. Quiz smarter. Get certified.</h1>
+      <p class="lead text-muted">Compare plans, see what is included, and sign in when you are ready to subscribe.</p>
       <?php if (session()->getFlashdata('alert')) : ?>
-        <div class="mt-3"><?php echo session()->getFlashdata('alert'); ?></div>
+        <div class="mt-3 text-start"><?php echo session()->getFlashdata('alert'); ?></div>
       <?php endif; ?>
     </div>
 
-    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 justify-content-center">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 justify-content-center mb-5">
       <?php foreach ($membership_plans as $member) : ?>
         <?php
         $json = json_decode($member['json'] ?? '{}', true) ?: [];
@@ -38,10 +39,38 @@
               </ul>
               <a href="<?php echo base_url(); ?>membership-plan/?payment=_&planID=<?php echo (int) $member['id']; ?>"
                 class="btn btn-lg btn-primary w-100 mt-auto">Sign up</a>
+              <p class="small text-muted mt-2 mb-0">Sign in required. Checkout appears when billing is enabled for your site.</p>
             </div>
           </div>
         </div>
       <?php endforeach; ?>
+    </div>
+
+    <div class="row g-4 membership-page__highlights">
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <h3 class="h6 fw-semibold">Practice freely</h3>
+            <p class="text-muted small mb-0">Use test quizzes to build confidence before graded attempts.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <h3 class="h6 fw-semibold">Track progress</h3>
+            <p class="text-muted small mb-0">Your dashboard stores quiz history and course activity.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body">
+            <h3 class="h6 fw-semibold">Certification path</h3>
+            <p class="text-muted small mb-0">Membership features are tuned for learners pursuing certification.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>

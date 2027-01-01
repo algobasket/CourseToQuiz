@@ -64,6 +64,10 @@ class Home extends BaseController
             $course = $this->coursesModel->oneCourseFromName($slug);
         }
         if (@$_GET['action'] === 'fork' && $slug) {
+            if (! session()->get('userId')) {
+                session()->set('redirectAfterLogin', current_url(true));
+                return redirect()->to(site_url('auth/login'));
+            }
             $this->quizModel->forkCourse($slug, session()->get('userId'));
             return redirect()->to(site_url('show-course/' . $slug));
         }
@@ -101,14 +105,17 @@ class Home extends BaseController
     public function membership_plan()
     {
         if (array_key_exists('payment', $_GET)) {
-            if (session()->get('userId')) {
-                if (hasSubscription(session()->get('userId'), $_GET['planID']) === true) {
-                    session()->setFlashdata('alert', "<div class='alert alert-success'>You already has this membership active</div>");
-                    return redirect()->to(site_url('membership-plan'));
-                }
-            } else {
-                session()->set('redirectAfterLogin', base_url('membership-plan'));
+            $planId = $this->request->getGet('planID');
+            if (! session()->get('userId')) {
+                session()->set('redirectAfterLogin', current_url(true));
                 return redirect()->to(site_url('auth/login'));
+            }
+            if ($planId && hasSubscription(session()->get('userId'), $planId) === true) {
+                session()->setFlashdata('alert', "<div class='alert alert-success'>You already have this membership active.</div>");
+                return redirect()->to(site_url('membership-plan'));
+            }
+            if ($planId) {
+                session()->setFlashdata('alert', "<div class='alert alert-info'>You are signed in. Online checkout is not enabled on this site yet — review your plan below or continue with free practice quizzes while billing is set up.</div>");
             }
         }
 
@@ -118,18 +125,35 @@ class Home extends BaseController
         ]);
     }
 
+    public function searchCourseAjax()
+    {
+        $out = $this->coursesModel->searchCourse($this->request->getPost('text'));
+        $this->echoBrowseSearchResults(is_array($out) ? $out : []);
+    }
+
     public function searchCourseByCategoryAjax()
     {
         $out = $this->coursesModel->searchCourseByCategoryAjax(
-            $this->request->getPost('category'),
-            $this->request->getPost('text')
+            (string) $this->request->getPost('category'),
+            (string) $this->request->getPost('text')
         );
-        if (is_array($out)) {
-            foreach ($out as $r) {
-                echo '<a href="' . base_url('browse-course/?course=' . $r['course_name']) . '"><li class="list-group-item courseSelected">' . esc($r['course_title']) . '</li></a>';
-            }
-        } else {
-            echo '<li class="list-group-item">No Course Found</li>';
+        $this->echoBrowseSearchResults(is_array($out) ? $out : []);
+    }
+
+    /**
+     * @param list<array<string, mixed>> $rows
+     */
+    private function echoBrowseSearchResults(array $rows): void
+    {
+        if ($rows === []) {
+            echo '<span class="list-group-item text-muted">No courses found</span>';
+
+            return;
+        }
+        foreach ($rows as $r) {
+            $href = base_url('show-course/' . $r['course_name']);
+            echo '<a href="' . esc($href, 'attr') . '" class="list-group-item list-group-item-action">'
+                . esc($r['course_title']) . '</a>';
         }
     }
 
