@@ -507,6 +507,13 @@ def emit_patch_sql() -> str:
         "WHERE course_name = 'webdev';"
     )
     lines.append("")
+    lines.append(
+        "UPDATE questions q\n"
+        "INNER JOIN course c ON c.id = q.course_id\n"
+        "SET q.category_id = c.category_id\n"
+        "WHERE q.category_id <> c.category_id;"
+    )
+    lines.append("")
     for opt_title, is_answer in (("CSS", 1), ("HTML", 0), ("SQL", 0)):
         lines.append(
             "INSERT INTO options (option_title, question_id, is_answer, status)\n"

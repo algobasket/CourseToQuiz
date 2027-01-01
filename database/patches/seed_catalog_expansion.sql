@@ -83,6 +83,11 @@ UPDATE course
 SET image_link = 'assets/img/course/webdev_thumb.png', updated = '01-01-2026'
 WHERE course_name = 'webdev';
 
+UPDATE questions q
+INNER JOIN course c ON c.id = q.course_id
+SET q.category_id = c.category_id
+WHERE q.category_id <> c.category_id;
+
 INSERT INTO options (option_title, question_id, is_answer, status)
 SELECT 'CSS', q.id, 1, 1
 FROM course co
