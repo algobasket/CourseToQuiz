@@ -77,6 +77,8 @@ class Home extends BaseController
             return redirect()->to(site_url('show-course/' . $slug));
         }
 
+        $courseId = isset($course[0]['id']) ? (int) $course[0]['id'] : 0;
+
         return view('template/content', [
             'page' => 'show-course',
             'course' => $course,
@@ -84,6 +86,10 @@ class Home extends BaseController
             'courseSubscribers' => $this->quizModel->courseSubscribers($slug),
             'courseChapters' => $this->coursesModel->getCourseChapters($slug),
             'courseVideos' => $this->coursesModel->getCourseVideos($slug),
+            'courseQuestionCount' => $slug ? (int) $this->quizModel->total_questions($slug) : 0,
+            'courseQuestionPreview' => $slug ? $this->quizModel->courseQuestionPreview($slug) : [],
+            'courseQuestionLevels' => $slug ? $this->quizModel->courseQuestionLevels($slug) : [],
+            'courseRating' => $courseId > 0 ? $this->quizModel->courseRating($courseId) : ['count' => 0, 'rating' => 0],
         ]);
     }
 

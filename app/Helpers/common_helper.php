@@ -296,4 +296,23 @@ if (! function_exists('course_card_image_placeholder')) {
     }
 }
 
+if (! function_exists('course_detail_image_src')) {
+    function course_detail_image_src(array $course): string
+    {
+        $src = course_card_image_src($course);
+        $link = (string) ($course['image_link'] ?? '');
+        if ($link === '' || preg_match('#^https?://#i', $link) || (int) ($course['is_google_autoload'] ?? 0) === 1) {
+            return $src;
+        }
+
+        $relative = ltrim($link, '/');
+        $fullRelative = preg_replace('/_thumb(\.[A-Za-z0-9]+)$/', '$1', $relative);
+        if (is_string($fullRelative) && $fullRelative !== $relative && is_file(FCPATH . $fullRelative)) {
+            return base_url($fullRelative);
+        }
+
+        return $src;
+    }
+}
+
  ?>

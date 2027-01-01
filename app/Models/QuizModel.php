@@ -155,6 +155,54 @@ class QuizModel extends Model
       }
     }
 
+    /**
+     * @return list<array<string, mixed>>
+     */
+    function courseQuestionPreview(string $courseName, int $limit = 6): array
+    {
+        $courseId = $this->getCourseIdFromCourseName($courseName);
+        if ($courseId === null) {
+            return [];
+        }
+
+        return $this->db->table('questions')
+            ->select('question_title, level')
+            ->where('course_id', $courseId)
+            ->orderBy('id', 'ASC')
+            ->limit($limit)
+            ->get()
+            ->getResultArray();
+    }
+
+    /**
+     * @return list<string>
+     */
+    function courseQuestionLevels(string $courseName): array
+    {
+        $courseId = $this->getCourseIdFromCourseName($courseName);
+        if ($courseId === null) {
+            return [];
+        }
+
+        $rows = $this->db->table('questions')
+            ->select('level')
+            ->where('course_id', $courseId)
+            ->groupBy('level')
+            ->orderBy('level', 'ASC')
+            ->get()
+            ->getResultArray();
+
+        $levels = [];
+        foreach ($rows as $row) {
+            $level = trim((string) ($row['level'] ?? ''));
+            if ($level !== '') {
+                $levels[] = $level;
+            }
+        }
+
+        return $levels;
+    }
+
     function isCorrectOption($optionId){
        $query = $this->db->table('options')->where(['id' => $optionId, 'is_answer' => 1])->get();
        if($query->getNumRows() == 1){
