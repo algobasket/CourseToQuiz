@@ -25,16 +25,17 @@
     <br><br>
   </div>
   <div class="col-md-9">
-   <?php foreach($data as $r){
-     $course_title = $r['course_title'];
-   } ?>
+   <?php
+   $r = $data[0] ?? ['course_title' => '', 'course_description' => ''];
+   $course_title = $r['course_title'] ?? '';
+   ?>
 
     <div class="card">
   <h5 class="card-header"><?php echo $course_title ;?></h5>
   <div class="card-body">
     <h5 class="card-title"><?php echo $course_title ;?></h5>
     <p class="card-text">
-    <?php echo $r['course_description'];?>
+    <?php echo $r['course_description'] ?? ''; ?>
     </p>
     <a href="#" class="btn btn-success">Buy this course</a>
     <a href="#" class="btn btn-primary">Take Free Quiz</a>

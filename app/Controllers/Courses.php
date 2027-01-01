@@ -36,6 +36,20 @@ class Courses extends SecureController
         return $this->page(array_merge(['page' => 'course'], $this->common, $data));
     }
 
+    public function search($courseName = null)
+    {
+        $courseName = $courseName ?? $this->request->getUri()->getSegment(3);
+        if ($courseName === null || $courseName === '') {
+            return redirect()->to(site_url('courses'));
+        }
+        $output = $this->coursesModel->oneCourseFromName($courseName);
+
+        return $this->page(array_merge([
+            'page' => 'course-detail',
+            'data' => $output,
+        ], $this->common));
+    }
+
     public function searchCourseAjax()
     {
         $out = $this->coursesModel->searchCourse($this->request->getPost('text'));

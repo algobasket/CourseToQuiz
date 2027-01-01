@@ -58,6 +58,8 @@ $routes->post('quiz/saveRemainingQuizTimer', 'Quiz::saveRemainingQuizTimer');
 $routes->get('quiz', 'Quiz::index');
 $routes->match(['GET', 'POST'], 'quiz/(:segment)', 'Quiz::$1');
 
+$routes->get('courses', 'Courses::index');
+$routes->get('courses/search/(:segment)', 'Courses::search/$1');
 $routes->post('courses/searchCourseAjax', 'Courses::searchCourseAjax');
 $routes->match(['GET', 'POST'], 'courses/(:segment)', 'Courses::$1');
 
