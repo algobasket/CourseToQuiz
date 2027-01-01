@@ -213,8 +213,13 @@ class QuizModel extends Model
       return $query->getResultArray();
     }
 
-    function scored($correctAnswered,$totalQuestionSelected){
-      return $correctAnswered / $totalQuestionSelected * 100;
+    function scored($correctAnswered, $totalQuestionSelected)
+    {
+        if (empty($totalQuestionSelected)) {
+            return 0;
+        }
+
+        return $correctAnswered / $totalQuestionSelected * 100;
     }
 
     function totalQuestionSelected($quiz_session_id){
@@ -241,18 +246,21 @@ class QuizModel extends Model
       return $query->getResultArray();
     }
 
-    function total_quiz_score(){
-      $userId = session()->get('userId');
-      $query = $this->db->query("select * from quiz where user_id = ?",array($userId));
-      if($query->getNumRows() > 0){
-         foreach($query->getResultArray() as $r){
-           $totalQuestionSelected = $this->totalQuestionSelected($r['quiz_session_id']);
-           $correctAnswered       = $this->correctAnswered($r['quiz_session_id']);
+    function total_quiz_score()
+    {
+        $userId = session()->get('userId');
+        $query = $this->db->query('SELECT * FROM quiz WHERE user_id = ?', [$userId]);
+        if ($query->getNumRows() === 0) {
+            return 0;
+        }
+        $scored = [];
+        foreach ($query->getResultArray() as $r) {
+            $totalQuestionSelected = $this->totalQuestionSelected($r['quiz_session_id']);
+            $correctAnswered = $this->correctAnswered($r['quiz_session_id']);
+            $scored[] = round($this->scored($correctAnswered, $totalQuestionSelected), 2);
+        }
 
-             $scored[] = round($this->scored($correctAnswered,$totalQuestionSelected),2);
-         }
-         return array_sum($scored) * 1/count($scored);
-      }
+        return $scored ? array_sum($scored) / count($scored) : 0;
     }
 
     function updateNoOfQuestionWithLevels($level,$coursename){

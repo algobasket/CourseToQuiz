@@ -139,6 +139,10 @@ class Home extends BaseController
         if ($slug) {
             $course = $this->coursesModel->oneCourseFromName($slug);
         }
+        if ($slug && $course === []) {
+            session()->setFlashdata('alert', '<div class="alert alert-warning">Course not found.</div>');
+            return redirect()->to(site_url('browse-quiz'));
+        }
         $data['total_questions'] = $this->quizModel->total_questions($slug);
         $data['total_questions_level'] = $this->quizModel->updateNoOfQuestionWithLevels('easy', $slug);
 

@@ -1,7 +1,17 @@
 <?php
-if( ! function_exists('hasSubscription')){
-  function hasSubscription($userId,$planId){
-    return model(\App\Models\SubscriptionModel::class)->hasSubscription($userId,$planId);
+if (! function_exists('hasSubscription')) {
+  /**
+   * @param int|string|null $userId
+   * @param int|string|null $planId When omitted (legacy show-quiz check), any active plan counts.
+   */
+  function hasSubscription($userId, $planId = null)
+  {
+    $model = model(\App\Models\SubscriptionModel::class);
+    if ($planId === null || $planId === '') {
+      return $model->hasAnyActiveSubscription($userId);
+    }
+
+    return $model->hasSubscription($userId, $planId);
   }
 }
 

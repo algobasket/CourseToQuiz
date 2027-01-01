@@ -94,7 +94,11 @@ class Welcome extends SecureController
             session()->setFlashdata('alert', '<div class="alert alert-danger">Quiz Deleted !</div>');
             return redirect()->to(site_url('my-quiz'));
         }
-        $data['quizHistoryReport'] = $this->quizModel->quizHistoryReport(session()->get('userId'), $quizSessionId);
+        $data['quizHistoryReport'] = $this->quizModel->quizHistoryReport(session()->get('userId'), $quizSessionId) ?? [];
+        if ($data['quizHistoryReport'] === []) {
+            session()->setFlashdata('alert', '<div class="alert alert-warning">Quiz session not found.</div>');
+            return redirect()->to(site_url('my-quiz'));
+        }
         return $this->page(array_merge([
             'page' => 'quiz-taken',
             'section' => 'quizHistoryReport',

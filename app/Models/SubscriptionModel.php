@@ -19,6 +19,17 @@ class SubscriptionModel extends Model
         return $query->getNumRows() > 0;
     }
 
+    public function hasAnyActiveSubscription($userId): bool
+    {
+        $date = date('Y-m-d');
+        $query = $this->db->query(
+            'SELECT * FROM subscription WHERE valid_upto > ? AND user_id = ?',
+            [$date, $userId]
+        );
+
+        return $query->getNumRows() > 0;
+    }
+
     public function paid_subscribers(): array
     {
         $rows = $this->db->table('subscription')

@@ -96,15 +96,15 @@
       <?php $answer   =  json_decode($r['answer_json'],true);?>
      <div class="card">
      <div class="card-header">
-       <?php echo $i .' - '. $question[0]['question_title'];?>
+       <?php echo $i .' - '. esc($question[0]['question_title'] ?? 'Question');?>
      </div>
      <div class="card-body">
        <blockquote class="blockquote mb-0">
          <p>
-           <?php foreach($answer as $a){
-             echo ' - ' . $a['option_title'];
+           <?php if (is_array($answer)) { foreach ($answer as $a) {
+             echo ' - ' . esc($a['option_title'] ?? '');
              echo '<br>';
-           } ?>
+           } } ?>
          </p>
        </blockquote>
      </div>
