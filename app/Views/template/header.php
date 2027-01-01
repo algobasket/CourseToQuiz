@@ -3,87 +3,96 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
+    <meta name="description" content="CourseToQuiz — courses, quizzes, and certification">
     <link rel="icon" href="../../../../favicon.ico">
-
     <title>CourseToQuiz</title>
-
-    <!-- Bootstrap core CSS -->
-    <link href="<?php echo base_url();?>assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="<?php echo base_url(); ?>assets/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <!-- Custom styles for this template -->
-    <link href="<?php echo base_url();?>assets/css/album.css" rel="stylesheet">
-
-    <!-- Custom css -->
-    <link href="<?php echo base_url();?>assets/css/style.css" rel="stylesheet">
+    <link href="<?php echo base_url(); ?>assets/css/album.css" rel="stylesheet">
+    <link href="<?php echo base_url(); ?>assets/css/style.css" rel="stylesheet">
+    <link href="<?php echo base_url(); ?>assets/css/site-chrome.css" rel="stylesheet">
     <?php if (! empty($load_landing_css)) : ?>
-    <link href="<?php echo base_url();?>assets/css/landing-home.css" rel="stylesheet">
+    <link href="<?php echo base_url(); ?>assets/css/landing-home.css" rel="stylesheet">
     <?php endif; ?>
-    <link rel="stylesheet" href="<?php echo base_url();?>assets/vegas/vegas.min.css">
+    <link rel="stylesheet" href="<?php echo base_url(); ?>assets/vegas/vegas.min.css">
     <style>
-      .btn{
-        border-radius:0 !important;
-      }
+      .btn { border-radius: 0 !important; }
     </style>
   </head>
-
   <body>
-
+    <?php
+    $uri = service('uri');
+    $seg1 = $uri->getSegment(1) ?? '';
+    $isAdmin = (bool) session()->get('adminId');
+    $isCustomer = (bool) session()->get('userId');
+    $loggedIn = $isAdmin || $isCustomer;
+    $navActive = static function (array $segments) use ($seg1): string {
+        return in_array($seg1, $segments, true) ? ' active' : '';
+    };
+    ?>
     <header>
-      <div class="collapse bg-dark" id="navbarHeader">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark site-navbar">
         <div class="container">
-          <div class="row">
-            <div class="col-sm-8 col-md-7 py-4">
-              <h4 class="text-white">Recent News</h4>
-              <p class="text-muted">Add some information about the album below, the author, or any other background context. Make it a few sentences long so folks can pick up some informative tidbits. Then, link them off to some social networking sites or contact information.</p>
-            </div>
-            <div class="col-sm-4 offset-md-1 py-4">
-              <h4 class="text-white">Contact</h4>
-              <ul class="list-unstyled">
-                <li><a href="#" class="text-white">Follow on Twitter</a></li>
-                <li><a href="#" class="text-white">Like on Facebook</a></li>
-                <li><a href="#" class="text-white">Email me</a></li>
-                <li>
-                  <a href="<?php echo base_url();?>auth/login" class="btn btn-primary">Login</a>
-                  <a href="<?php echo base_url();?>auth/register" class="btn btn-primary">Signup</a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="navbar navbar-dark bg-dark box-shadow">
-        <div class="container d-flex justify-content-between">
-          <a href="<?php echo base_url();?>" class="navbar-brand d-flex align-items-center">
-            <strong><i class="fa fa-code"></i> CourseToQuiz</strong>
+          <a class="navbar-brand" href="<?php echo base_url(); ?>">
+            <i class="fa fa-code" aria-hidden="true"></i> CourseToQuiz
           </a>
-          <?php if(session()->get('userId')){ ?>
-            <div class="dropdown">
-             <button type="button" class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-               Account
-             </button>
-             <ul class="dropdown-menu">
-               <a class="dropdown-item" href="<?php echo base_url();?>welcome">Dashboard</a>
-               <a class="dropdown-item" href="<?php echo base_url();?>welcome/myAccount">My Account</a>
-               <a class="dropdown-item" href="<?php echo base_url();?>welcome/myProfile">My Profile</a>
-               <a class="dropdown-item" href="<?php echo base_url();?>welcome/setting">Setting</a>
-               <div class="dropdown-divider"></div>
-               <li><a class="dropdown-item" href="<?php echo base_url();?>logout">Signout</a></li>
-             </ul>
-           </div>
-
-        <?php }else{ ?>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHeader" aria-controls="navbarHeader" aria-expanded="false" aria-label="Toggle navigation">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainSiteNav"
+            aria-controls="mainSiteNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
           </button>
-        <?php } ?>
+          <div class="collapse navbar-collapse" id="mainSiteNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link<?php echo $seg1 === '' ? ' active' : ''; ?>" href="<?php echo base_url(); ?>">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link<?php echo $navActive(['browse-course', 'show-course', 'courses']); ?>" href="<?php echo base_url(); ?>browse-course">Courses</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link<?php echo $navActive(['browse-quiz', 'show-quiz', 'quiz']); ?>" href="<?php echo base_url(); ?>browse-quiz">Quizzes</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link<?php echo $navActive(['membership-plan']); ?>" href="<?php echo base_url(); ?>membership-plan">Membership</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link<?php echo $navActive(['about']); ?>" href="<?php echo base_url(); ?>about">About</a>
+              </li>
+            </ul>
+            <ul class="navbar-nav mb-2 mb-lg-0 align-items-lg-center">
+              <?php if ($loggedIn) : ?>
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle btn btn-primary btn-sm text-white px-3" href="#" role="button"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                    <?php echo esc(session()->get('displayname') ?: 'Account'); ?>
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <?php if ($isAdmin) : ?>
+                      <li><a class="dropdown-item" href="<?php echo base_url(); ?>admin/welcome">Admin dashboard</a></li>
+                      <li><hr class="dropdown-divider"></li>
+                    <?php else : ?>
+                      <li><a class="dropdown-item" href="<?php echo base_url(); ?>welcome">Dashboard</a></li>
+                    <?php endif; ?>
+                    <li><a class="dropdown-item" href="<?php echo base_url(); ?>welcome/myAccount">My Account</a></li>
+                    <li><a class="dropdown-item" href="<?php echo base_url(); ?>welcome/myProfile">My Profile</a></li>
+                    <li><a class="dropdown-item" href="<?php echo base_url(); ?>welcome/setting">Setting</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="<?php echo base_url(); ?>logout">Sign out</a></li>
+                  </ul>
+                </li>
+              <?php else : ?>
+                <li class="nav-item">
+                  <a class="nav-link<?php echo $navActive(['auth']); ?>" href="<?php echo base_url(); ?>auth/login">Login</a>
+                </li>
+                <li class="nav-item">
+                  <a class="btn btn-outline-light btn-sm ms-lg-2" href="<?php echo base_url(); ?>auth/register">Sign up</a>
+                </li>
+              <?php endif; ?>
+            </ul>
+          </div>
         </div>
-      </div>
+      </nav>
     </header>
 
-         <?php
-         if(session()->get('rolename')){
-           echo view('template/sidebar');
-         }
-         ?>
+    <?php if (session()->get('rolename')) {
+        echo view('template/sidebar');
+    } ?>

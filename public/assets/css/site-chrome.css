@@ -1,0 +1,124 @@
+.site-navbar {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.site-navbar .navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.site-navbar .nav-link {
+  font-weight: 500;
+  padding-left: 0.75rem !important;
+  padding-right: 0.75rem !important;
+}
+
+.site-navbar .nav-link.active {
+  color: #fff !important;
+  opacity: 1;
+}
+
+.site-footer {
+  background: #14181f;
+  color: #adb5bd;
+  padding: 3rem 0 1.5rem;
+  margin-top: 2rem;
+}
+
+.site-footer a {
+  color: #ced4da;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #fff;
+}
+
+.site-footer__brand {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.site-footer__heading {
+  color: #fff;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 1rem;
+}
+
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.site-footer li {
+  margin-bottom: 0.45rem;
+}
+
+.site-footer__bottom {
+  border-top: 1px solid #2a3140;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.auth-page {
+  min-height: calc(100vh - 120px);
+  background-image: url('../img/school.png');
+  background-size: cover;
+  background-position: center;
+  padding: 2.5rem 1rem;
+}
+
+.auth-page__overlay {
+  min-height: inherit;
+  background: rgba(10, 18, 30, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.2);
+  padding: 2rem;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #6c757d;
+  font-size: 0.85rem;
+  margin: 1.25rem 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.auth-divider span {
+  padding: 0 0.75rem;
+}
+
+.btn-google {
+  background: #fff;
+  border: 1px solid #dadce0;
+  color: #3c4043;
+  font-weight: 500;
+}
+
+.btn-google:hover {
+  background: #f8f9fa;
+  border-color: #dadce0;
+  color: #202124;
+}

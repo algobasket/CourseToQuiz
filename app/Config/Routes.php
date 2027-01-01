@@ -22,6 +22,8 @@ $routes->match(['GET', 'POST'], 'auth/forgot', 'Auth::forgot');
 $routes->match(['GET', 'POST'], 'auth/newPassword/(:segment)/(:segment)', 'Auth::newPassword/$1/$2');
 $routes->get('auth/facebook', 'Auth::facebook');
 $routes->get('auth/facebookCallback', 'Auth::facebookCallback');
+$routes->get('auth/google', 'Auth::google');
+$routes->get('auth/googleCallback', 'Auth::googleCallback');
 
 $routes->get('welcome', 'Welcome::index');
 $routes->get('my-quiz', 'Welcome::myQuiz');

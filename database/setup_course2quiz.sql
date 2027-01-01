@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS user (
   rolename VARCHAR(50),
   resetCode VARCHAR(255) NULL,
   facebookOAuth TEXT NULL,
+  googleOAuth TEXT NULL,
   is_online TINYINT DEFAULT 0,
   created VARCHAR(50),
   updated VARCHAR(50),

@@ -27,7 +27,11 @@ class AuthModel extends Model
         $row = $this->db->table('user')
             ->select('user.*, userDetail.first_name, userDetail.last_name')
             ->join('userDetail', 'user.id = userDetail.user_id', 'left')
-            ->where(['email' => $username, 'password' => $password])
+            ->where('password', $password)
+            ->groupStart()
+            ->where('email', $username)
+            ->orWhere('username', $username)
+            ->groupEnd()
             ->get()
             ->getResultArray();
 
@@ -122,5 +126,53 @@ class AuthModel extends Model
         return $this->getSocialOAuth([
             'user.facebookOAuth' => json_encode($data, true),
         ]);
+    }
+
+    public function googleOAuth(array $data): ?array
+    {
+        $email = $data['email'] ?? '';
+        if ($email === '') {
+            return null;
+        }
+        $existing = $this->getUserWithDetailByEmail($email);
+        $payload = json_encode($data);
+        if ($existing) {
+            $this->db->table('user')->where('email', $email)->update([
+                'googleOAuth' => $payload,
+                'updated' => date('d-m-Y h:i:s'),
+            ]);
+
+            return $this->getUserWithDetailByEmail($email);
+        }
+
+        $parts = explode(' ', (string) ($data['name'] ?? 'Google User'), 2);
+        $this->register([
+            'username' => $email,
+            'email' => $email,
+            'password' => md5(bin2hex(random_bytes(16))),
+            'rolename' => 'customer',
+            'googleOAuth' => $payload,
+            'created' => date('d-m-Y h:i:s'),
+            'updated' => date('d-m-Y h:i:s'),
+            'status' => 1,
+        ], [
+            'first_name' => $parts[0],
+            'last_name' => $parts[1] ?? '',
+        ]);
+
+        return $this->getUserWithDetailByEmail($email);
+    }
+
+    public function getUserWithDetailByEmail(string $email): ?array
+    {
+        $rows = $this->db->table('user')
+            ->select('user.*, userDetail.first_name, userDetail.last_name')
+            ->join('userDetail', 'user.id = userDetail.user_id', 'left')
+            ->where('user.email', $email)
+            ->where('user.status', 1)
+            ->get()
+            ->getResultArray();
+
+        return $rows[0] ?? null;
     }
 }

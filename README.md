@@ -38,6 +38,17 @@ Open http://127.0.0.1:8001 — document root is **`public/`**.
 
 Assets: `public/assets/css/bootstrap.min.css`, `public/assets/js/bootstrap.min.js` (bundle). jQuery is kept for existing scripts only.
 
+### Google sign-in (optional)
+
+Add to `.env` (do not commit real values):
+
+```ini
+google.clientId = your-google-oauth-client-id
+google.clientSecret = your-google-oauth-client-secret
+```
+
+Authorized redirect URI for local dev: `http://127.0.0.1:8001/auth/googleCallback` (match `app.baseURL`). When these variables are empty, the login page still shows a Google button with a notice that sign-in is not configured; email/password login works as usual.
+
 ## Contributing
 
 See project history on GitHub. MIT license in [LICENSE.md](LICENSE.md).

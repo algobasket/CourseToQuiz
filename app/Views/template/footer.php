@@ -1,37 +1,46 @@
 
-<footer class="text-muted">
+<footer class="site-footer">
   <div class="container">
-    <p class="float-end">
-      <p >
-        Made With <i class="fa fa-heart" style="font-size:20px;color:#af4456;"></i> - Algobasket Production
-         <a href="" style="text-decoration:none;color:#aaa;margin-left:10px" class="float-end"><i class="fa fa-facebook-square fa-2x"></i></a>
-         <a href="" style="text-decoration:none;color:#aaa;margin-left:10px" class="float-end"><i class="fa fa-twitter-square fa-2x"></i></a>
-         <a href="" style="text-decoration:none;color:#aaa" class="float-end"><i class="fa fa-youtube fa-2x"></i></a>
-      </p>
-    </p>
-    <p>CourseToQuiz is &copy; Algobasket's product, all right reserved to the owner!</p>
-    <p>
-     <center>
-
-         <a href="<?php echo base_url();?>license" style="text-decoration:none;color:#aaa">Licence</a> |
-         <a href="<?php echo base_url();?>subscription" style="text-decoration:none;color:#aaa">Subscription</a> |
-         <a href="<?php echo base_url();?>legal-notice" style="text-decoration:none;color:#aaa">Legal Notice</a> |
-         <a href="<?php echo base_url();?>privacy-policy" style="text-decoration:none;color:#aaa">Privacy Policy</a> |
-         <a href="<?php echo base_url();?>about" style="text-decoration:none;color:#aaa">About</a> |
-         <a href="<?php echo base_url();?>contact" style="text-decoration:none;color:#aaa">Contact</a> |
-         <a href="<?php echo base_url();?>faq" style="text-decoration:none;color:#aaa">FAQ</a>
-
-
-     </center>
-    </p>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <p class="site-footer__brand mb-2"><i class="fa fa-code"></i> CourseToQuiz</p>
+        <p class="small mb-0">Browse courses, take practice quizzes, and explore membership options — an Algobasket learning platform.</p>
+      </div>
+      <div class="col-6 col-md-2">
+        <p class="site-footer__heading">Learn</p>
+        <ul>
+          <li><a href="<?php echo base_url(); ?>browse-course">Browse courses</a></li>
+          <li><a href="<?php echo base_url(); ?>browse-quiz">Browse quizzes</a></li>
+          <li><a href="<?php echo base_url(); ?>membership-plan">Membership</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-2">
+        <p class="site-footer__heading">Company</p>
+        <ul>
+          <li><a href="<?php echo base_url(); ?>about">About</a></li>
+          <li><a href="<?php echo base_url(); ?>contact">Contact</a></li>
+          <li><a href="<?php echo base_url(); ?>faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <p class="site-footer__heading">Legal</p>
+        <ul>
+          <li><a href="<?php echo base_url(); ?>license">Licence</a></li>
+          <li><a href="<?php echo base_url(); ?>subscription">Subscription</a></li>
+          <li><a href="<?php echo base_url(); ?>legal-notice">Legal notice</a></li>
+          <li><a href="<?php echo base_url(); ?>privacy-policy">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__bottom d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+      <span>CourseToQuiz &copy; <?php echo date('Y'); ?> Algobasket. All rights reserved.</span>
+      <span class="small">Made with <i class="fa fa-heart" style="color:#af4456;"></i> by Algobasket Production</span>
+    </div>
   </div>
 </footer>
 
 <!-- Bootstrap core JavaScript
 ================================================== -->
-<!-- Placed at the end of the document so the pages load faster -->
-<!-- <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script> -->
-
 <script src="<?php echo base_url();?>assets/js/jquery.min.js"></script>
 <script src="<?php echo base_url();?>assets/js/bootstrap.min.js"></script>
 <script src="<?php echo base_url();?>assets/js/holder.js"></script>
@@ -160,9 +169,7 @@ function getQuizContinue() {
       starts += 1;questionNo++;
 
       if(starts > currentCount){
-        //alert(timer.getTimeValues().toString());
         var remainingTime = $('.RemainingQuizTimer').html();
-        var minutes
         var postData2 = {
           no_of_questions_attempted : starts - 1,
           time_started : "<?php echo function_exists('quizTime') ? (quizTime()['quiz_time'] ?? '10:00') : '10:00'; ?>",
@@ -180,10 +187,6 @@ function getQuizContinue() {
                    '<textarea class="form-control feedback_message"></textarea><br><button type="button" class="btn btn-success" onclick="send_feedback()">Send Feedback</button></span>';
 
         $('.dynamicChanges').html('<div class="alert alert-success">'+html+'</div>').show();
-        // window.setTimeout(function(){
-        //     // Move to a new location or you can do something else
-        //     window.location.href = "<?php //echo base_url();?>/my-quiz";
-        //   }, 5000);
       }
       timer.addEventListener('secondsUpdated', function (e) {
           $('.RemainingQuizTimer').html(timer.getTimeValues().toString(['minutes','seconds']));
@@ -192,7 +195,6 @@ function getQuizContinue() {
          var html = '<h4>Quiz Completed Successfully</h4><br>Your result will be saved to your quiz history<br>Thanks for using our platform<br><a href="<?php echo base_url();?>/quiz" class="btn btn-success">Try More Quiz</a>';
          $('.dynamicChanges').html('<div class="alert alert-success">'+html+'</div>').show();
          window.setTimeout(function(){
-             // Move to a new location or you can do something else
              window.location.href = "https://course2quiz.algobasket.com/welcome";
            }, 5000);
      });
@@ -206,26 +208,6 @@ function getQuizContinue() {
 function stopTimer(timer){
   timer.stop();
 }
-
-// var mins=1;
-// var secs = mins*60;
-// //var timerInterv = setInterval(doCountDown,1000);
-// var outMins,outSecs;
-// function doCountDown(timerInterv,currentCount)
-// {
-//     --secs;
-//     if (secs<=0)
-//     { outMins=outSecs=0;
-//     clearInterval(timerInterv);
-//     return;
-//     }
-//     outMins = parseInt(secs/60);
-//     outSecs = secs%60;
-//     document.getElementById('RemainingQuizTimer').innerHTML="Remaining Time : "+outMins+":"+outSecs;
-//     if(outMins == 0 && outSecs==1){
-//       //window.location.href='https://google.com/';
-//     }
-// }
 </script>
 </body>
 </html>

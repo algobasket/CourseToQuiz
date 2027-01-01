@@ -2,9 +2,8 @@
 
 namespace App\Controllers;
 
-use CodeIgniter\HTTP\RequestInterface;
-use CodeIgniter\HTTP\ResponseInterface;
-use Psr\Log\LoggerInterface;
+use App\Libraries\GoogleOAuthClient;
+use CodeIgniter\HTTP\RedirectResponse;
 
 class Auth extends AuthGateController
 {
@@ -14,37 +13,18 @@ class Auth extends AuthGateController
             $usernameOrEmail = $this->request->getPost('usernameOrEmail');
             $password = $this->request->getPost('password');
             if ($this->authModel->isLoginValid($usernameOrEmail, md5($password))) {
-                $userData = $this->authModel->getLoginDetail($usernameOrEmail, md5($password))[0];
-                if ($userData['rolename'] === 'customer') {
-                    session()->set([
-                        'userId' => $userData['id'],
-                        'username' => $userData['username'],
-                        'email' => $userData['email'],
-                        'status' => $userData['status'],
-                        'rolename' => $userData['rolename'],
-                        'displayname' => ucfirst($userData['first_name']) . ' ' . ucfirst($userData['last_name']),
-                    ]);
-                    if (session()->get('redirectAfterLogin')) {
-                        return redirect()->to(session()->get('redirectAfterLogin'));
-                    }
-                    return redirect()->to(site_url('welcome'));
-                }
-                if ($userData['rolename'] === 'admin') {
-                    session()->set([
-                        'adminId' => $userData['id'],
-                        'username' => $userData['username'],
-                        'email' => $userData['email'],
-                        'status' => $userData['status'],
-                        'rolename' => $userData['rolename'],
-                        'displayname' => ucfirst($userData['first_name']) . ' ' . ucfirst($userData['last_name']),
-                    ]);
-                    return redirect()->to(site_url('admin/welcome'));
+                $rows = $this->authModel->getLoginDetail($usernameOrEmail, md5($password));
+                if ($rows !== []) {
+                    return $this->establishSessionFromUser($rows[0]);
                 }
             }
             session()->setFlashdata('alert', '<div class="alert alert-danger">Invalid Login</div>');
         }
 
-        return view('template/content', ['page' => 'auth']);
+        return view('template/content', [
+            'page' => 'auth',
+            'googleConfigured' => GoogleOAuthClient::isConfigured(),
+        ]);
     }
 
     public function register()
@@ -134,5 +114,85 @@ class Auth extends AuthGateController
             }
         }
         return redirect()->to(site_url('auth/login'));
+    }
+
+    public function google()
+    {
+        $client = new GoogleOAuthClient();
+        if (! GoogleOAuthClient::isConfigured()) {
+            session()->setFlashdata('alert', '<div class="alert alert-warning">Google sign-in is not configured on this server.</div>');
+            return redirect()->to(site_url('auth/login'));
+        }
+        $state = bin2hex(random_bytes(16));
+        session()->set('google_oauth_state', $state);
+        $url = $client->getAuthorizationUrl($state);
+
+        return redirect()->to($url);
+    }
+
+    public function googleCallback()
+    {
+        $client = new GoogleOAuthClient();
+        if (! GoogleOAuthClient::isConfigured()) {
+            session()->setFlashdata('alert', '<div class="alert alert-warning">Google sign-in is not configured on this server.</div>');
+            return redirect()->to(site_url('auth/login'));
+        }
+        $state = (string) $this->request->getGet('state');
+        $expected = (string) session()->get('google_oauth_state');
+        session()->remove('google_oauth_state');
+        if ($state === '' || $expected === '' || ! hash_equals($expected, $state)) {
+            session()->setFlashdata('alert', '<div class="alert alert-danger">Invalid Google sign-in response. Please try again.</div>');
+            return redirect()->to(site_url('auth/login'));
+        }
+        $code = (string) $this->request->getGet('code');
+        if ($code === '') {
+            session()->setFlashdata('alert', '<div class="alert alert-danger">Google sign-in was cancelled.</div>');
+            return redirect()->to(site_url('auth/login'));
+        }
+        $profile = $client->fetchUserFromCode($code);
+        if ($profile === null) {
+            session()->setFlashdata('alert', '<div class="alert alert-danger">Could not verify your Google account.</div>');
+            return redirect()->to(site_url('auth/login'));
+        }
+        $user = $this->authModel->googleOAuth($profile);
+        if ($user === null) {
+            session()->setFlashdata('alert', '<div class="alert alert-danger">Could not sign in with Google.</div>');
+            return redirect()->to(site_url('auth/login'));
+        }
+
+        return $this->establishSessionFromUser($user);
+    }
+
+    protected function establishSessionFromUser(array $userData): RedirectResponse
+    {
+        $display = ucfirst((string) ($userData['first_name'] ?? '')) . ' ' . ucfirst((string) ($userData['last_name'] ?? ''));
+        $display = trim($display) !== '' ? trim($display) : (string) $userData['username'];
+
+        if (($userData['rolename'] ?? '') === 'admin') {
+            session()->set([
+                'adminId' => $userData['id'],
+                'username' => $userData['username'],
+                'email' => $userData['email'],
+                'status' => $userData['status'],
+                'rolename' => $userData['rolename'],
+                'displayname' => $display,
+            ]);
+
+            return redirect()->to(site_url('admin/welcome'));
+        }
+
+        session()->set([
+            'userId' => $userData['id'],
+            'username' => $userData['username'],
+            'email' => $userData['email'],
+            'status' => $userData['status'],
+            'rolename' => $userData['rolename'],
+            'displayname' => $display,
+        ]);
+        if (session()->get('redirectAfterLogin')) {
+            return redirect()->to(session()->get('redirectAfterLogin'));
+        }
+
+        return redirect()->to(site_url('welcome'));
     }
 }
