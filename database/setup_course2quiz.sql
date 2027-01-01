@@ -180,8 +180,8 @@ INSERT INTO userDetail (user_id, first_name, last_name, setting) VALUES
 INSERT INTO category (category_title, category_name, parent_id, created, status) VALUES
 ('Linux Administration', 'linux', 0, '01-01-2026', 1);
 
-INSERT INTO course (course_title, course_name, category_id, image_link, created, status) VALUES
-('Linux Admin Basics', 'linuxadmin', 1, 'assets/img/course/linuxadmin_thumb.png', '01-01-2026', 1);
+INSERT INTO course (course_title, course_name, category_id, image_link, created, updated, status) VALUES
+('Linux Admin Basics', 'linuxadmin', 1, 'assets/img/course/linuxadmin_thumb.png', '01-01-2026', '01-01-2026', 1);
 
 INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status) VALUES
 ('What command lists directory contents?', 1, 1, 'easy', 1, '01-01-2026', '01-01-2026', 1),

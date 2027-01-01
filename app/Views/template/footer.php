@@ -117,15 +117,23 @@ $(document).ready(function(){
       $('.searchCourseDisplay').html(data).show();
     });
   });
-  <?php if(@$_GET['category']) : ?>
   $('.searchCourse2').keyup(function(){
     var search = $(this).val();
-    var category = '<?php echo @$_GET['category'];?>';
-    $.post('<?php echo base_url();?>Home/searchCourseByCategoryAjax',{"category":category,"text":search},function(data,status){
-      $('.searchCourseDisplay').html(data).show();
-    });
+  if (search.length < 2) {
+      $('.searchCourseDisplay').hide().empty();
+      return;
+    }
+    var category = '<?php echo isset($_GET['category']) ? esc((string) $_GET['category'], 'js') : ''; ?>';
+    if (category) {
+      $.post('<?php echo base_url();?>Home/searchCourseByCategoryAjax',{"category":category,"text":search},function(data,status){
+        $('.searchCourseDisplay').html(data).show();
+      });
+    } else {
+      $.post('<?php echo base_url();?>courses/searchCourseAjax',{"text":search},function(data,status){
+        $('.searchCourseDisplay').html(data).show();
+      });
+    }
   });
- <?php endif ?>
 
 Holder.addTheme("bright", {
   bg: "red", fg: "gray", size: 12

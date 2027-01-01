@@ -122,3 +122,147 @@
   border-color: #dadce0;
   color: #202124;
 }
+
+.browse-page {
+  background: #f4f6f9;
+  min-height: 60vh;
+}
+
+.browse-breadcrumb {
+  background: transparent;
+  padding: 0;
+}
+
+.browse-sidebar__panel {
+  background: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.browse-sidebar__title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6c757d;
+  padding: 1rem 1.25rem 0.5rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+.browse-sidebar__list .list-group-item {
+  border-color: #eef1f4;
+  cursor: pointer;
+  padding: 0.85rem 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 0.5rem;
+  align-items: center;
+}
+
+.browse-sidebar__list .list-group-item:hover {
+  background: #f8f9fa;
+}
+
+.browse-sidebar__list .list-group-item.active {
+  background: #e7f1ff;
+  border-left: 3px solid #0d6efd;
+}
+
+.browse-sidebar__label {
+  font-weight: 600;
+  grid-column: 1;
+}
+
+.browse-sidebar__meta {
+  font-size: 0.8rem;
+  color: #6c757d;
+  grid-column: 1;
+}
+
+.browse-sidebar__list .badge {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+.browse-search {
+  position: relative;
+}
+
+.browse-search-results {
+  display: none;
+  position: absolute;
+  z-index: 20;
+  width: 100%;
+  max-height: 280px;
+  overflow-y: auto;
+  margin-top: 0.25rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12);
+}
+
+.browse-card {
+  border: none;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.browse-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.1) !important;
+}
+
+.browse-card__media {
+  display: block;
+  background: #343a40;
+  text-decoration: none;
+}
+
+.browse-card__img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+.browse-card__title {
+  line-height: 1.35;
+}
+
+.browse-card__footer {
+  border-top: 1px solid #f1f3f5;
+}
+
+.static-page {
+  background: #fff;
+}
+
+.static-page__hero {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e9ecef;
+  margin-bottom: 2rem !important;
+}
+
+.static-page__body p {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #343a40;
+}
+
+.membership-page {
+  background: linear-gradient(180deg, #f4f6f9 0%, #fff 40%);
+}
+
+.membership-card {
+  border: none;
+  border-radius: 0.65rem;
+}
+
+.membership-card__feature {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid #f1f3f5;
+}
+
+.membership-card__feature .fa {
+  margin-right: 0.5rem;
+}

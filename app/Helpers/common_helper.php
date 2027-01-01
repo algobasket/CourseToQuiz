@@ -229,4 +229,70 @@ if( ! function_exists('courseSubscribers')){
   }
 }
 
+if (! function_exists('course_date_timestamp')) {
+    function course_date_timestamp(array $course): ?int
+    {
+        $raw = $course['updated'] ?? null;
+        if ($raw === null || $raw === '' || $raw === '0000-00-00 00:00:00') {
+            $raw = $course['created'] ?? null;
+        }
+        if ($raw === null || $raw === '') {
+            return null;
+        }
+        if (preg_match('/^\d{2}-\d{2}-\d{4}$/', (string) $raw)) {
+            $dt = \DateTime::createFromFormat('d-m-Y', (string) $raw);
+
+            return $dt ? $dt->getTimestamp() : null;
+        }
+        $ts = strtotime((string) $raw);
+
+        return $ts !== false ? $ts : null;
+    }
+}
+
+if (! function_exists('echo_course_time_ago')) {
+    function echo_course_time_ago(array $course): void
+    {
+        $ts = course_date_timestamp($course);
+        $minTs = strtotime('2000-01-01');
+        if ($ts === null || $ts < $minTs || $ts > time()) {
+            echo 'Recently updated';
+
+            return;
+        }
+        time_stamp($ts);
+    }
+}
+
+if (! function_exists('course_card_image_src')) {
+    function course_card_image_src(array $course): string
+    {
+        $isAuto = (int) ($course['is_google_autoload'] ?? 0) === 1;
+        $imageLink = $isAuto
+            ? imageSearch('udemy+HD+' . $course['course_name'])
+            : (string) ($course['image_link'] ?? '');
+        if ($imageLink === '') {
+            return '';
+        }
+        if (preg_match('#^https?://#i', $imageLink)) {
+            return $imageLink;
+        }
+
+        return base_url(ltrim($imageLink, '/'));
+    }
+}
+
+if (! function_exists('course_card_image_placeholder')) {
+    function course_card_image_placeholder(string $title): string
+    {
+        $label = htmlspecialchars(mb_substr($title, 0, 36), ENT_QUOTES, 'UTF-8');
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="225">'
+            . '<rect fill="#343a40" width="100%" height="100%"/>'
+            . '<text fill="#f8f9fa" x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" '
+            . 'font-family="system-ui,sans-serif" font-size="15">' . $label . '</text></svg>';
+
+        return 'data:image/svg+xml,' . rawurlencode($svg);
+    }
+}
+
  ?>
