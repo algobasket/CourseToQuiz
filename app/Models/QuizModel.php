@@ -123,20 +123,16 @@ class QuizModel extends Model
 
       $question_id = (int) $questionData[0]['id'];
 
-      $query2 = $this->db->table('options')->select('options.*')
-                         ->where(['is_answer' => 1,'question_id' => $question_id,'status' => 1])
-                         ->get();
-     $correctAnswerData = $query2->getResultArray();
-      // Get Random Data
-      $query3 = $this->db->table('options')->select('options.*')
-                         ->where(['status' => 1])
-                         ->orderBy('RAND()')
-                         ->limit(3)
-                         ->get();
-      $randomAnswerData = $query3->getResultArray();
-      $totalAnswerData = array_merge($randomAnswerData,$correctAnswerData);
-      //shuffle($totalAnswerData);
-      return array('questions' => $questionData ,'answers' => $totalAnswerData);
+      $answerData = $this->db->table('options')->select('options.*')
+          ->where(['question_id' => $question_id, 'status' => 1])
+          ->get()
+          ->getResultArray();
+
+      if (count($answerData) >= 2) {
+          shuffle($answerData);
+      }
+
+      return ['questions' => $questionData, 'answers' => $answerData];
     }
 
     function total_questions($courseName){

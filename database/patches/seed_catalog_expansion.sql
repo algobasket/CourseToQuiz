@@ -79,6 +79,34 @@ INNER JOIN category c ON c.category_name = 'linux'
 SET co.category_id = c.id
 WHERE co.course_name = 'linuxadmin';
 
+UPDATE course
+SET image_link = 'assets/img/course/webdev_thumb.png', updated = '01-01-2026'
+WHERE course_name = 'webdev';
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'CSS', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'webdev'
+  AND q.question_title = 'Which language styles a web page?'
+  AND NOT EXISTS (SELECT 1 FROM options o WHERE o.question_id = q.id AND o.option_title = 'CSS');
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'HTML', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'webdev'
+  AND q.question_title = 'Which language styles a web page?'
+  AND NOT EXISTS (SELECT 1 FROM options o WHERE o.question_id = q.id AND o.option_title = 'HTML');
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'SQL', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'webdev'
+  AND q.question_title = 'Which language styles a web page?'
+  AND NOT EXISTS (SELECT 1 FROM options o WHERE o.question_id = q.id AND o.option_title = 'SQL');
+
 INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
 SELECT 'What command lists directory contents?', co.id, cat.id, 'easy', 0, '01-01-2026', '01-01-2026', 1
 FROM course co

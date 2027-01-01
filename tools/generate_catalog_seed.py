@@ -501,6 +501,23 @@ def emit_patch_sql() -> str:
         "WHERE co.course_name = 'linuxadmin';"
     )
     lines.append("")
+    lines.append(
+        "UPDATE course\n"
+        f"SET image_link = 'assets/img/course/webdev_thumb.png', updated = '{DATE}'\n"
+        "WHERE course_name = 'webdev';"
+    )
+    lines.append("")
+    for opt_title, is_answer in (("CSS", 1), ("HTML", 0), ("SQL", 0)):
+        lines.append(
+            "INSERT INTO options (option_title, question_id, is_answer, status)\n"
+            f"SELECT '{escape_sql(opt_title)}', q.id, {is_answer}, 1\n"
+            "FROM course co\n"
+            "INNER JOIN questions q ON q.course_id = co.id\n"
+            "WHERE co.course_name = 'webdev'\n"
+            "  AND q.question_title = 'Which language styles a web page?'\n"
+            f"  AND NOT EXISTS (SELECT 1 FROM options o WHERE o.question_id = q.id AND o.option_title = '{escape_sql(opt_title)}');"
+        )
+        lines.append("")
 
     for _title, slug, cat_slug in COURSES:
         for q_title, level, options in QUESTIONS_BY_SLUG[slug]:
