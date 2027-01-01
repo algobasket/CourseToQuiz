@@ -1,30 +1,37 @@
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="row g-4">
-      <div class="col-md-4">
-        <p class="site-footer__brand mb-2"><i class="fa fa-code"></i> CourseToQuiz</p>
-        <p class="small mb-0">Browse courses, take practice quizzes, and explore membership options — an Algobasket learning platform.</p>
+<footer class="site-footer" role="contentinfo">
+  <div class="site-footer__glow" aria-hidden="true"></div>
+  <div class="container position-relative">
+    <div class="row g-4 g-lg-5 align-items-start">
+      <div class="col-lg-4">
+        <a class="site-footer__brand site-footer__brand--logo" href="<?php echo base_url(); ?>">
+          <img class="site-footer__brand-logo" src="<?php echo base_url('assets/img/coursetoquiz-logo.png'); ?>" width="220" height="75" alt="CourseToQuiz">
+        </a>
+        <p class="site-footer__tagline">Browse courses, practice with quizzes, and explore certification paths on one Algobasket learning platform.</p>
+        <div class="site-footer__cta d-flex flex-wrap gap-2 mt-3">
+          <a class="btn btn-sm btn-primary" href="<?php echo base_url(); ?>browse-course">Browse courses</a>
+          <a class="btn btn-sm btn-outline-light" href="<?php echo base_url(); ?>membership-plan">Membership</a>
+        </div>
       </div>
-      <div class="col-6 col-md-2">
+      <div class="col-6 col-md-4 col-lg-2">
         <p class="site-footer__heading">Learn</p>
-        <ul>
+        <ul class="site-footer__links">
           <li><a href="<?php echo base_url(); ?>browse-course">Browse courses</a></li>
           <li><a href="<?php echo base_url(); ?>browse-quiz">Browse quizzes</a></li>
-          <li><a href="<?php echo base_url(); ?>membership-plan">Membership</a></li>
+          <li><a href="<?php echo base_url(); ?>membership-plan">Membership plans</a></li>
         </ul>
       </div>
-      <div class="col-6 col-md-2">
+      <div class="col-6 col-md-4 col-lg-2">
         <p class="site-footer__heading">Company</p>
-        <ul>
+        <ul class="site-footer__links">
           <li><a href="<?php echo base_url(); ?>about">About</a></li>
           <li><a href="<?php echo base_url(); ?>contact">Contact</a></li>
           <li><a href="<?php echo base_url(); ?>faq">FAQ</a></li>
         </ul>
       </div>
-      <div class="col-md-4">
+      <div class="col-md-4 col-lg-3">
         <p class="site-footer__heading">Legal</p>
-        <ul>
+        <ul class="site-footer__links">
           <li><a href="<?php echo base_url(); ?>license">Licence</a></li>
           <li><a href="<?php echo base_url(); ?>subscription">Subscription</a></li>
           <li><a href="<?php echo base_url(); ?>legal-notice">Legal notice</a></li>
@@ -32,9 +39,9 @@
         </ul>
       </div>
     </div>
-    <div class="site-footer__bottom d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
-      <span>CourseToQuiz &copy; <?php echo date('Y'); ?> Algobasket. All rights reserved.</span>
-      <span class="small">Made with <i class="fa fa-heart" style="color:#af4456;"></i> by Algobasket Production</span>
+    <div class="site-footer__bottom">
+      <span>&copy; <?php echo date('Y'); ?> Algobasket. All rights reserved.</span>
+      <span class="site-footer__credit">Made with <i class="fa fa-heart" aria-hidden="true"></i> by Algobasket Production</span>
     </div>
   </div>
 </footer>

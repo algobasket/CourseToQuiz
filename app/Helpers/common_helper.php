@@ -207,7 +207,7 @@ if( ! function_exists('browseCourse')){
      return [
        'total_course' => $report->total_course(),
        'total_quiz' => $report->total_quiz(),
-       'total_quiz_questions' => $report->total_practice_questions(),
+       'total_quiz_questions' => $report->total_questions(),
      ];
    }
 }

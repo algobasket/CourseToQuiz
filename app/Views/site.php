@@ -75,6 +75,14 @@ $sections = [
 
 $data = $sections[$section] ?? null;
 if ($data === null) {
+    ?>
+    <main class="static-page">
+      <div class="container py-5 text-center">
+        <h1 class="h3">Page not found</h1>
+        <p class="text-muted">That page is not available. Return to the <a href="<?php echo base_url(); ?>">homepage</a>.</p>
+      </div>
+    </main>
+    <?php
     return;
 }
 ?>

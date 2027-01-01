@@ -30,7 +30,12 @@ class ReportModel extends Model
 
     public function total_questions(): int
     {
-        return $this->db->table('questions')->where('status', 1)->countAllResults();
+        $row = $this->db->query(
+            'SELECT COUNT(DISTINCT CONCAT(course_id, "|", level, "|", question_title)) AS c
+             FROM questions WHERE status = 1'
+        )->getRowArray();
+
+        return (int) ($row['c'] ?? 0);
     }
 
     /** Practice-bank size (excludes graded-only duplicates in counts shown on browse/landing). */
@@ -59,7 +64,13 @@ class ReportModel extends Model
 
     public function getNoOfQuizInsideCategory($catId): int
     {
-        return $this->db->table('questions')->where('category_id', $catId)->countAllResults();
+        $row = $this->db->query(
+            'SELECT COUNT(DISTINCT CONCAT(course_id, "|", level, "|", question_title)) AS c
+             FROM questions WHERE status = 1 AND category_id = ?',
+            [$catId]
+        )->getRowArray();
+
+        return (int) ($row['c'] ?? 0);
     }
 
     public function getNoOfCourseInsideCategory($catId): int

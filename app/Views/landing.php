@@ -14,7 +14,7 @@
               <input type="search" class="form-control border-start-0" id="landingSearch" name="q" placeholder="What do you want to learn today?">
               <button class="btn btn-primary px-4" type="submit">Search</button>
             </div>
-            <p class="small text-white-50 mt-2 mb-0">Try Linux administration or browse all <?php echo (int) $total_course; ?>+ courses.</p>
+            <p class="landing-hero__hint small mt-2 mb-0">Try Linux administration or browse all <?php echo (int) $total_course; ?>+ courses.</p>
           </form>
           <div class="landing-hero__actions">
             <a href="<?php echo base_url(); ?>browse-course" class="btn btn-primary btn-lg">Browse Courses <i class="fa fa-search" aria-hidden="true"></i></a>
@@ -128,9 +128,10 @@
                     </div>
                     <div class="card-body d-flex flex-column">
                       <h3 class="h6 card-title"><?php echo esc($course['course_title']); ?></h3>
+                      <?php $ratingData = courseRating($course['id']); ?>
+                      <?php if ((int) $ratingData['count'] > 0) : ?>
                       <div class="rating small mb-2">
                         <?php
-                        $ratingData = courseRating($course['id']);
                         $rating = round($ratingData['rating']);
                         $nonrating = 5 - $rating;
                         for ($j = 1; $j <= $nonrating; $j++) {
@@ -142,6 +143,9 @@
                         ?>
                         <small class="text-muted"><?php echo $ratingData['rating']; ?> (<?php echo $ratingData['count']; ?>)</small>
                       </div>
+                      <?php else : ?>
+                      <p class="small text-muted mb-2">New course — no reviews yet</p>
+                      <?php endif; ?>
                       <div class="mt-auto d-flex flex-wrap gap-1">
                         <a href="<?php echo base_url(); ?>show-course/<?php echo esc($course['course_name']); ?>" class="btn btn-sm btn-outline-secondary">Take Course</a>
                         <?php if (isCourseQuizAvailable($course['id'])) : ?>

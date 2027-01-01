@@ -42,8 +42,12 @@ class CoursesModel extends Model
         return $this->db->table('course')
             ->select('course.*, category.category_title, category.category_name')
             ->join('category', 'category.id = course.category_id', 'left')
+            ->groupStart()
             ->like('course.course_title', $text, 'both')
+            ->orLike('course.course_name', $text, 'both')
             ->orLike('category.category_title', $text, 'both')
+            ->orLike('category.category_name', $text, 'both')
+            ->groupEnd()
             ->get()
             ->getResultArray();
     }

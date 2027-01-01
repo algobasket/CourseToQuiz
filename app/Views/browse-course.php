@@ -6,6 +6,8 @@
   <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>browse-course">Courses</a></li>
   <?php if (! empty($_GET['category'])) : ?>
     <li class="breadcrumb-item active" aria-current="page"><?php echo esc(ucfirst((string) $_GET['category'])); ?></li>
+  <?php elseif (! empty($searchQuery)) : ?>
+    <li class="breadcrumb-item active" aria-current="page">Search results</li>
   <?php endif; ?>
 </ol>
 </nav>
@@ -20,6 +22,9 @@
         'categories' => $categories,
         'offcanvasId' => 'browseCourseFilters',
     ]); ?>
+    <?php if (! empty($searchQuery)) : ?>
+      <p class="mb-3 text-muted">Showing results for <strong><?php echo esc($searchQuery); ?></strong></p>
+    <?php endif; ?>
     <div class="browse-search mb-4">
       <div class="input-group input-group-lg">
         <span class="input-group-text"><i class="fa fa-search" aria-hidden="true"></i></span>
@@ -39,7 +44,13 @@
   <?php endforeach ?>
     </div>
     <?php if (empty($courses)) : ?>
-      <p class="text-muted text-center py-5">No courses match this category yet. Try browsing all courses.</p>
+      <p class="text-muted text-center py-5">
+        <?php if (! empty($searchQuery)) : ?>
+          No courses match your search. Try another keyword or <a href="<?php echo base_url(); ?>browse-course">browse all courses</a>.
+        <?php else : ?>
+          No courses match this category yet. Try browsing all courses.
+        <?php endif; ?>
+      </p>
     <?php endif; ?>
   </div>
 </div>

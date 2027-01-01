@@ -72,6 +72,40 @@ class QuizModel extends Model
       return $row['id'] ?? null;
    }
 
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private function questionsForQuizAttempt(int $course_id, string $level, $quizType, int $start): array
+    {
+        $typeFilter = (int) $quizType;
+
+        $builder = $this->db->table('questions')->select('questions.*')
+            ->where([
+                'questions.course_id' => $course_id,
+                'questions.level' => $level,
+                'questions.status' => 1,
+                'real_or_test' => $typeFilter,
+            ])
+            ->limit(1, $start);
+
+        $questionData = $builder->get()->getResultArray();
+
+        if ($questionData === [] && $typeFilter === 0) {
+            $questionData = $this->db->table('questions')->select('questions.*')
+                ->where([
+                    'questions.course_id' => $course_id,
+                    'questions.level' => $level,
+                    'questions.status' => 1,
+                    'real_or_test' => 1,
+                ])
+                ->limit(1, $start)
+                ->get()
+                ->getResultArray();
+        }
+
+        return $questionData;
+    }
+
     function getQuizData($start){
        $course   = session()->get('course');
        $level    = session()->get('level');
@@ -81,17 +115,13 @@ class QuizModel extends Model
            return ['questions' => [], 'answers' => []];
        }
 
-       $query = $this->db->table('questions')->select('questions.*')
-                         ->where(['questions.course_id'=> $course_id,'questions.level' => $level,'real_or_test' => $quizType])
-                         ->limit(1,$start)
-                         ->get();
-      $questionData = $query->getResultArray();
+       $questionData = $this->questionsForQuizAttempt($course_id, $level, $quizType, $start);
 
-      //echo $this->db->last_query();
-      //  print_r($questionData);die;
+      if ($questionData === []) {
+          return ['questions' => [], 'answers' => []];
+      }
 
-      foreach($questionData as $r)
-      $question_id = $r['id'];
+      $question_id = (int) $questionData[0]['id'];
 
       $query2 = $this->db->table('options')->select('options.*')
                          ->where(['is_answer' => 1,'question_id' => $question_id,'status' => 1])

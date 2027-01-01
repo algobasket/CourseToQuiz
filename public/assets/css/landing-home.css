@@ -153,12 +153,15 @@
   height: 100%;
   border: 1px solid #e9ecef;
   border-radius: 0.5rem;
-  padding: 1.5rem;
+  padding: 1.5rem 1.5rem 1.35rem;
   background: #fff;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
   text-decoration: none;
   color: inherit;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
 }
 
 .landing-page .landing-step-card:hover {
@@ -168,16 +171,29 @@
 }
 
 .landing-page .landing-step-card__num {
-  display: inline-block;
-  width: 2rem;
-  height: 2rem;
-  line-height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
   border-radius: 50%;
   background: #0d6efd;
   color: #fff;
   font-weight: 700;
   font-size: 0.9rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.landing-page .landing-step-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  width: 100%;
+}
+
+.landing-page .landing-hero__hint {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 
 .landing-page .landing-course-card {

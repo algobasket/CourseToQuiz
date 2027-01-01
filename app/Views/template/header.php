@@ -16,7 +16,7 @@
     <?php endif; ?>
     <link rel="stylesheet" href="<?php echo base_url(); ?>assets/vegas/vegas.min.css">
   </head>
-  <body>
+  <body class="site-layout">
     <?php
     $uri = service('uri');
     $seg1 = $uri->getSegment(1) ?? '';
@@ -30,8 +30,8 @@
     <header>
       <nav class="navbar navbar-expand-lg navbar-dark bg-dark site-navbar">
         <div class="container">
-          <a class="navbar-brand" href="<?php echo base_url(); ?>">
-            <i class="fa fa-code" aria-hidden="true"></i> CourseToQuiz
+          <a class="navbar-brand site-brand" href="<?php echo base_url(); ?>">
+            <img class="site-brand__logo" src="<?php echo base_url('assets/img/coursetoquiz-logo.png'); ?>" width="200" height="68" alt="CourseToQuiz">
           </a>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainSiteNav"
             aria-controls="mainSiteNav" aria-expanded="false" aria-label="Toggle navigation">

@@ -37,15 +37,18 @@ class Home extends BaseController
             'courses' => $courses,
             'categories' => $this->crudModel->getAllRecord('category'),
             'total_course' => $this->reportModel->total_course(),
-            'total_quiz' => $this->reportModel->total_practice_questions(),
+            'total_quiz' => $this->reportModel->total_questions(),
             'total_member' => $this->reportModel->total_user(),
         ]);
     }
 
     public function browse_course()
     {
-        if (@$_GET['category']) {
-            $courses = $this->coursesModel->coursesByCategory(@$_GET['category']);
+        $search = trim((string) $this->request->getGet('q'));
+        if ($search !== '') {
+            $courses = $this->coursesModel->searchCourse($search);
+        } elseif ($this->request->getGet('category')) {
+            $courses = $this->coursesModel->coursesByCategory((string) $this->request->getGet('category'));
         } else {
             $courses = $this->coursesModel->trendingCoursesByCategory();
         }
@@ -54,6 +57,7 @@ class Home extends BaseController
             'page' => 'browse-course',
             'categories' => $this->crudModel->getAllRecord('category'),
             'courses' => $courses,
+            'searchQuery' => $search,
         ]);
     }
 
