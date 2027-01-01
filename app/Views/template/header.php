@@ -129,7 +129,3 @@
         </div>
       </nav>
     </header>
-
-    <?php if (session()->get('rolename')) {
-        echo view('template/sidebar');
-    } ?>
