@@ -101,7 +101,15 @@
 
 <?php if($section == "setting"): ?>
   <main role="main" class="container">
-   <?php $setting = json_decode($setting,true);?>
+   <?php
+   $setting = json_decode($setting ?? '{}', true) ?: [];
+   $setting = array_merge([
+       'notification' => 0,
+       'mobNotification' => 0,
+       'userQuizPublic' => 0,
+       'deactivateAccount' => 0,
+   ], $setting);
+   ?>
     <div class="starter-template">
       <h1>Setting</h1><br>
         <?php echo session()->getFlashdata('alert');?>

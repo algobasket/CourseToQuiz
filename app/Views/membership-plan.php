@@ -12,7 +12,14 @@
     <div class="container">
       <div class="card-deck mb-3 text-center">
           <?php foreach($membership_plans as $member) : ?>
-            <?php $json = json_decode($member['json'],true);?>
+            <?php
+            $json = json_decode($member['json'] ?? '{}', true) ?: [];
+            $json = array_merge([
+                'monthly' => (string) ($member['plan_price'] ?? '0'),
+                'currency' => 'USD',
+                'features' => [],
+            ], $json);
+            ?>
             <div class="card mb-4 shadow-sm">
               <div class="card-header">
                 <h4 class="my-0 font-weight-normal"><?php echo $member['plan_title'];?></h4>
@@ -20,7 +27,7 @@
               <div class="card-body">
                 <h3 class="card-title pricing-card-title"><?php echo $json['monthly'];?> <?php echo $json['currency'];?> /mon</h3>
                 <ul class="list-unstyled mt-3 mb-4">
-                 <?php foreach($json['features'] as $f) : ?>
+                 <?php foreach (($json['features'] ?? []) as $f) : ?>
                   <li><?php echo $f;?></li>
                 <?php endforeach ?>
                 </ul>

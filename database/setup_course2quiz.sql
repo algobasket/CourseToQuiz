@@ -172,9 +172,9 @@ INSERT IGNORE INTO user (id, username, email, password, rolename, created, updat
 (1, 'demo@example.com', 'demo@example.com', MD5('password123'), 'customer', '01-01-2026', '01-01-2026', 1),
 (2, 'admin@example.com', 'admin@example.com', MD5('admin123'), 'admin', '01-01-2026', '01-01-2026', 1);
 
-INSERT INTO userDetail (user_id, first_name, last_name) VALUES
-(1, 'Demo', 'User'),
-(2, 'Admin', 'User');
+INSERT INTO userDetail (user_id, first_name, last_name, setting) VALUES
+(1, 'Demo', 'User', '{"notification":0,"mobNotification":0,"userQuizPublic":0,"deactivateAccount":0}'),
+(2, 'Admin', 'User', '{"notification":0,"mobNotification":0,"userQuizPublic":0,"deactivateAccount":0}');
 
 INSERT INTO category (category_title, category_name, parent_id, created, status) VALUES
 ('Linux Administration', 'linux', 0, '01-01-2026', 1);
@@ -193,4 +193,4 @@ INSERT INTO setting (setting_type, setting_name, json_data) VALUES
 ('quiz_time', 'default', '{"quiz_time":"10:00","totalInSeconds":600}');
 
 INSERT INTO subscription_plans (plan_title, plan_price, json, status) VALUES
-('Basic Plan', 9.99, '{}', 1);
+('Basic Plan', 9.99, '{"monthly":"9.99","currency":"USD","features":["10 Real Quiz","Unlimited Test Quiz","Preparation Notes","Video Notes"]}', 1);

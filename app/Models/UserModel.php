@@ -75,8 +75,10 @@ class UserModel extends Model
 
     public function userSetting($userId)
     {
+        $defaults = '{"notification":0,"mobNotification":0,"userQuizPublic":0,"deactivateAccount":0}';
         $row = $this->db->table('userDetail')->select('setting')->where('user_id', $userId)->get()->getRowArray();
+        $setting = $row['setting'] ?? null;
 
-        return $row['setting'] ?? null;
+        return ($setting !== null && $setting !== '') ? $setting : $defaults;
     }
 }
