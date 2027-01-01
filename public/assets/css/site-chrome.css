@@ -166,29 +166,98 @@
   background: #fff;
 }
 
-.auth-page {
-  min-height: calc(100vh - 120px);
-  background-image: url('../img/school.png');
-  background-size: cover;
-  background-position: center;
-  padding: 2.5rem 1rem;
+.site-layout__main--auth {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: #0b1220;
 }
 
-.auth-page__overlay {
-  min-height: inherit;
-  background: rgba(10, 18, 30, 0.55);
+.auth-page {
+  position: relative;
+  flex: 1;
   display: flex;
   align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 2rem 1rem 2.5rem;
+  background-color: #0b1220;
+  background-image: linear-gradient(180deg, rgba(11, 18, 32, 0.72) 0%, rgba(11, 18, 32, 0.88) 100%),
+    url('../img/school.png');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+.auth-page__scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 20%, rgba(59, 130, 246, 0.12), transparent 55%);
+  pointer-events: none;
+}
+
+.auth-page__container {
+  position: relative;
+  z-index: 1;
+  display: flex;
   justify-content: center;
 }
 
 .auth-card {
   width: 100%;
-  max-width: 440px;
+  max-width: 28rem;
   background: #fff;
-  border-radius: 0.5rem;
-  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.2);
-  padding: 2rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.35);
+  padding: 2rem 1.75rem 1.75rem;
+}
+
+@media (min-width: 576px) {
+  .auth-card {
+    padding: 2.25rem 2rem 2rem;
+  }
+}
+
+.auth-card__logo-link {
+  display: block;
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.auth-card__logo {
+  display: inline-block;
+  height: 2.75rem;
+  width: auto;
+  max-width: min(13rem, 72vw);
+  object-fit: contain;
+}
+
+.auth-card__title {
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.auth-card__subtitle {
+  color: #6c757d;
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.auth-card__link {
+  color: #0d6efd;
+  text-decoration: none;
+}
+
+.auth-card__link:hover {
+  color: #0a58ca;
+  text-decoration: underline;
+}
+
+.auth-card__footer {
+  font-size: 0.95rem;
+  color: #495057;
 }
 
 .auth-divider {

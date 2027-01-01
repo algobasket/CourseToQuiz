@@ -48,7 +48,10 @@ class Auth extends AuthGateController
             }
         }
 
-        return view('template/content', ['page' => 'auth', 'section' => 'register']);
+        return view('template/content', [
+            'page' => 'auth',
+            'googleConfigured' => GoogleOAuthClient::isConfigured(),
+        ]);
     }
 
     public function forgot()

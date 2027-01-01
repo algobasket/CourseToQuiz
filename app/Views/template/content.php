@@ -4,7 +4,7 @@
 <?= view('template/header', ['load_landing_css' => $load_landing_css ?? false]) ?>
 <?php } ?>
 
-<div class="site-layout__main" id="siteMain">
+<div class="site-layout__main<?= (($page ?? '') === 'auth') ? ' site-layout__main--auth' : '' ?>" id="siteMain">
 <?= view($page) ?>
 </div>
 
