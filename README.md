@@ -1,109 +1,43 @@
-# Course To Quiz (Web App)
+# Course To Quiz
 
-This webapp is an online platform to learn about various courses and also give fun quiz about the course.
+Online platform to browse courses, take quizzes, and manage content through an admin area.
 
-![alt text](https://raw.githubusercontent.com/algobasket/CourseToQuiz/master/background.png) 
+![alt text](background.png)
 
-## Features & Functionalities
+## Stack
 
-* Login (email and password)
+- **CodeIgniter 4.7.7** (PHP 8.1+)
+- **Bootstrap 5.3.9**
+- MariaDB / MySQL (`course2quiz`)
 
-* Only Admins can Add/update/delete questions to database
+## Local setup
 
-* Users, after login, will be presented with the quiz options to choose
-
-** The options will include i) Number of Question ii) Domain (multiselect option)
-
-* Based on the selection, users will be presented with questions one by one. Ex: If the user has chosen Number
- of Questions: 25 and Domain: Project Management, 25 random questions will be fetched from the database from the
- Project Management domain and the user will be presented the screen to take up the quiz test,
-
-* "Next" button will pose the next question and "Previous" Button will traverse to the previous question.
- "Show Answer" button should reveal the answer to the user. "Explanation" button will display the explanation
- related to the question from the database. "Submit" button will submit the options and the answers are compared
-in the database and the result will be displayed to the user.
-
-* Users quiz history will be saved in db and everytime the user logins, his history can be viewed by him in his dashboard
-
-* Number of visitors to the website is to be tracked
-
-* The website will have technical discussion panel, where users can ask questions and others can comment/reply
-
-## Getting Started
-
-These instructions will get you a copy of the project up and running on your local machine for development and testing purposes. See deployment for notes on how to deploy the project on a live system.
-
-### Prerequisites
-
-What things you need to install the software and how to install them
-
-```
-Apache 2.4
-PHP 7.2
-MYSQL 5.7
+```bash
+composer install
+cp env .env   # or use the committed .env defaults for local dev
+mariadb -u root -p < database/setup_course2quiz.sql
+php -S 0.0.0.0:8001 -t public public/index.php
 ```
 
-### Installing
+Open http://127.0.0.1:8001 — document root is **`public/`**.
 
-A step by step series of process that tell you how to get a development env running
+### Database (local defaults in `.env`)
 
-```
-git clone https://github.com/algobasket/CourseToQuiz.git .
-```
+- Host: `127.0.0.1`
+- Database: `course2quiz`
+- User / password: `root` / `root`
 
-Go to application/config/database.php and do the changes below
+### Demo logins (md5 passwords, same as CI3)
 
-```
-	'username' => 'YOUR MYSQL USERNAME',
-	'password' => 'YOUR MYSQL PASSWORD',
-	'database' => 'YOUR MYSQL DATABASE NAME',
-```
-Then open your terminal and go to cloned folder
-```
-cd CourseToQuiz
-php -S localhost:8001  (It will run your server)
+| Role     | Email             | Password    |
+|----------|-------------------|-------------|
+| Customer | demo@example.com  | password123 |
+| Admin    | admin@example.com | admin123    |
 
-```
-you can access it in your browser http://localhost:8001
+## Bootstrap 5.3.9
 
-## Deployment To Production
-
-```
-SSH to your server - ssh user@<Your IP or domain> Then Password
-```
-Go to www/html/<To Your Domain Folder>
-
-```
-cd www/html/<To Your Domain Folder>
-git clone https://github.com/algobasket/CourseToQuiz.git .
-```
-
-
-## Built With
-
-* [Codeigniter-3](http://www.codeigniter.com/) - The web framework used
-* [MYSQL](https://mysql.com/) - Database
-* [Angular](https://angular/) - Used for frontend javascript framework
+Assets: `public/assets/css/bootstrap.min.css`, `public/assets/js/bootstrap.min.js` (bundle). jQuery is kept for existing scripts only.
 
 ## Contributing
 
-Please read [CONTRIBUTING.md](https://gist.github.com/algobasket/b24679402957c63ec426) for details on our code of conduct, and the process for submitting pull requests to us.
-
-## Versioning
-
-We use [SemVer](http://semver.org/) for versioning. For the versions available, see the [tags on this repository](https://github.com/algobasket/CourseToQuiz/tags).
-
-## Authors
-
-* **Kripanidhi ** - *Initial work* - [CourseToQuiz](https://github.com/algobasket/CourseToQuiz/)
-
-See also the list of [contributors](https://github.com/algobasket/CourseToQuiz/contributors) who participated in this project.
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details
-
-## Donate
-
-* BTC : 36uSLDtaiBaRrQxgRdC3qdtevLhANBHfd6
-* PAYPAL : https://paypal.me/algobasket
+See project history on GitHub. MIT license in [LICENSE.md](LICENSE.md).
