@@ -22,6 +22,9 @@
   <div class="row">
 
 <?php if($section == "quizTakenList") : ?>
+ <?php if (empty($quizHistory)) : ?>
+  <div class="col-12"><p class="text-muted">You have not taken any quizzes yet. <a href="<?php echo base_url('browse-quiz');?>">Browse quizzes</a> to get started.</p></div>
+ <?php else : ?>
  <?php
  foreach($quizHistory as $quiz){
     foreach($quiz['course_detail'] as $course){};
@@ -45,6 +48,7 @@
     </div>
   </div>
 <?php } ?>
+ <?php endif ?>
 <?php endif ?>
 
 <?php if($section == "quizHistoryReport") : ?>

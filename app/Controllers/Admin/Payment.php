@@ -13,6 +13,10 @@ class Payment extends SecureController
             redirect()->to(site_url('auth/login'))->send();
             exit;
         }
-        return $this->page(['page' => 'admin/payment', 'list' => model(SubscriptionModel::class)->paid_subscribers()]);
+        return $this->page([
+            'section' => 'list',
+            'page' => 'admin/payment',
+            'list' => model(SubscriptionModel::class)->paid_subscribers(),
+        ]);
     }
 }

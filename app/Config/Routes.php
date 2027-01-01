@@ -18,8 +18,8 @@ $routes->get('auth/login', 'Auth::login');
 $routes->post('auth/login', 'Auth::login');
 $routes->get('auth/register', 'Auth::register');
 $routes->post('auth/register', 'Auth::register');
-$routes->match(['get', 'post'], 'auth/forgot', 'Auth::forgot');
-$routes->match(['get', 'post'], 'auth/newPassword/(:segment)/(:segment)', 'Auth::newPassword/$1/$2');
+$routes->match(['GET', 'POST'], 'auth/forgot', 'Auth::forgot');
+$routes->match(['GET', 'POST'], 'auth/newPassword/(:segment)/(:segment)', 'Auth::newPassword/$1/$2');
 $routes->get('auth/facebook', 'Auth::facebook');
 $routes->get('auth/facebookCallback', 'Auth::facebookCallback');
 
@@ -30,7 +30,7 @@ $routes->get('my-bookmark', 'Welcome::myBookmark');
 $routes->get('my-exam', 'Welcome::myExam');
 $routes->get('my-certification', 'Welcome::myCertification');
 $routes->get('quiz-history-report/(:segment)', 'Welcome::quizHistoryReport/$1');
-$routes->match(['get', 'post'], 'welcome/(:segment)', 'Welcome::$1');
+$routes->match(['GET', 'POST'], 'welcome/(:segment)', 'Welcome::$1');
 
 $routes->get('browse-course', 'Home::browse_course');
 $routes->get('browse-quiz', 'Home::browse_quiz');
@@ -41,6 +41,8 @@ $routes->get('start-quiz', 'Home::start_quiz');
 $routes->get('membership-plan', 'Home::membership_plan');
 $routes->post('Home/searchCourseByCategoryAjax', 'Home::searchCourseByCategoryAjax');
 $routes->post('home/searchCourseByCategoryAjax', 'Home::searchCourseByCategoryAjax');
+$routes->post('home/updateNoOfQuestionWithLevels', 'Home::updateNoOfQuestionWithLevels');
+$routes->post('Home/updateNoOfQuestionWithLevels', 'Home::updateNoOfQuestionWithLevels');
 
 $routes->get('license', 'Home::license');
 $routes->get('subscription', 'Home::subscription');
@@ -54,10 +56,10 @@ $routes->post('quiz/quizData', 'Quiz::quizData');
 $routes->post('quiz/saveQuizEachQuestionAnswers', 'Quiz::saveQuizEachQuestionAnswers');
 $routes->post('quiz/saveRemainingQuizTimer', 'Quiz::saveRemainingQuizTimer');
 $routes->get('quiz', 'Quiz::index');
-$routes->match(['get', 'post'], 'quiz/(:segment)', 'Quiz::$1');
+$routes->match(['GET', 'POST'], 'quiz/(:segment)', 'Quiz::$1');
 
 $routes->post('courses/searchCourseAjax', 'Courses::searchCourseAjax');
-$routes->match(['get', 'post'], 'courses/(:segment)', 'Courses::$1');
+$routes->match(['GET', 'POST'], 'courses/(:segment)', 'Courses::$1');
 
 $routes->get('logout', 'Logout::index');
 
@@ -65,8 +67,8 @@ $routes->group('admin', ['namespace' => 'App\Controllers\Admin'], static functio
     $routes->get('welcome', 'Welcome::index');
     $routes->get('logout', 'Logout::index');
     foreach (['category', 'courses', 'quiz', 'question', 'answer', 'user', 'payment', 'subscription', 'setting', 'reports'] as $ctrl) {
-        $routes->match(['get', 'post'], $ctrl, ucfirst($ctrl) . '::index');
-        $routes->match(['get', 'post'], $ctrl . '/(:segment)', ucfirst($ctrl) . '::$1');
-        $routes->match(['get', 'post'], $ctrl . '/(:segment)/(:segment)', ucfirst($ctrl) . '::$1/$2');
+        $routes->match(['GET', 'POST'], $ctrl, ucfirst($ctrl) . '::index');
+        $routes->match(['GET', 'POST'], $ctrl . '/(:segment)', ucfirst($ctrl) . '::$1');
+        $routes->match(['GET', 'POST'], $ctrl . '/(:segment)/(:segment)', ucfirst($ctrl) . '::$1/$2');
     }
 });

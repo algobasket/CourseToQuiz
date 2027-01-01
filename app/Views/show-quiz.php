@@ -24,7 +24,7 @@
     <h5> - <?php echo $total_questions;?> multiple choice questions available</h5>
     <h5> - 15 minutes test time</h5>
     <p class="card-text">
-    <?php echo $r['course_description'];?>
+    <?php echo esc($r['course_description'] ?? ''); ?>
     </p>
      <h5>Select Difficult Level</h5>
      <select class="btn btn-outline-secondary btn-lg selectLevel" onchange="updateNoOfQuestionWithLevels(this.value)">

@@ -12,6 +12,6 @@ class Setting extends SecureController
             redirect()->to(site_url('auth/login'))->send();
             exit;
         }
-        return $this->page(['page' => 'admin/setting']);
+        return $this->page(['section' => 'list', 'page' => 'admin/setting']);
     }
 }

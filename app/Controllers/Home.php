@@ -180,14 +180,26 @@ class Home extends BaseController
             session()->set('redirectAfterLogin', base_url('start-quiz/?' . $_SERVER['QUERY_STRING']));
             return redirect()->to(site_url('auth/login'));
         }
+        $courseSlug = $this->request->getGet('course');
+        $level = $this->request->getGet('level');
+        $quizType = $this->request->getGet('QuizType');
+        $noOfQuestions = $this->request->getGet('noOfQuestions');
+        if (! $courseSlug || ! $level || $quizType === null || $quizType === '' || ! $noOfQuestions) {
+            session()->setFlashdata('alert', '<div class="alert alert-warning">Choose a course, level, and number of questions before starting a quiz.</div>');
+            return redirect()->to(site_url('browse-quiz'));
+        }
+        if ($this->quizModel->getCourseIdFromCourseName($courseSlug) === null) {
+            session()->setFlashdata('alert', '<div class="alert alert-danger">Course not found.</div>');
+            return redirect()->to(site_url('browse-quiz'));
+        }
         session()->remove('redirectAfterLogin');
         $quiz_session_id = md5(rand(1, 9999) . time());
         $quizData = [
             'quiz_session_id' => $quiz_session_id,
-            'level' => $_GET['level'] ?? '',
-            'course' => $_GET['course'] ?? '',
-            'quizType' => $_GET['QuizType'] ?? '',
-            'noOfQuestions' => $_GET['noOfQuestions'] ?? '',
+            'level' => $level,
+            'course' => $courseSlug,
+            'quizType' => $quizType,
+            'noOfQuestions' => $noOfQuestions,
         ];
         session()->set($quizData);
         $this->crudModel->create('quiz', [
@@ -195,7 +207,7 @@ class Home extends BaseController
             'quiz_title' => 'quiz started',
             'quiz_name' => 'quiz-started',
             'user_id' => session()->get('userId'),
-            'course_id' => $this->quizModel->getCourseIdFromCourseName($_GET['course'] ?? ''),
+            'course_id' => $this->quizModel->getCourseIdFromCourseName($courseSlug),
             'jsonData' => json_encode($quizData, true),
             'created' => date('d-m-Y h:i:s'),
             'updated' => date('d-m-Y h:i:s'),
@@ -207,7 +219,7 @@ class Home extends BaseController
             'page' => 'start-quiz',
             'quizData' => $quizData,
             'quizDuration' => $quizTime['quiz_time'] ?? '10:00',
-            'totalQuestions' => $_GET['noOfQuestions'] ?? 0,
+            'totalQuestions' => $noOfQuestions,
         ]);
     }
 

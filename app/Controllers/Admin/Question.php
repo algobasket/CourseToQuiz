@@ -13,6 +13,10 @@ class Question extends SecureController
             redirect()->to(site_url('auth/login'))->send();
             exit;
         }
-        return $this->page(['page' => 'admin/questions', 'list' => model(QuestionAnswerModel::class)->getAllQuestion()]);
+        return $this->page([
+            'section' => 'list',
+            'page' => 'admin/questions',
+            'list' => model(QuestionAnswerModel::class)->getAllQuestion(),
+        ]);
     }
 }

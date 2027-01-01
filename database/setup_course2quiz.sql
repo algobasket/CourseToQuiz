@@ -62,6 +62,8 @@ CREATE TABLE IF NOT EXISTS questions (
   category_id INT,
   level VARCHAR(50),
   real_or_test TINYINT DEFAULT 1,
+  created VARCHAR(50) NULL,
+  updated VARCHAR(50) NULL,
   status INT DEFAULT 1
 );
 
@@ -70,6 +72,8 @@ CREATE TABLE IF NOT EXISTS options (
   option_title TEXT,
   question_id INT,
   is_answer TINYINT DEFAULT 0,
+  created VARCHAR(50) NULL,
+  updated VARCHAR(50) NULL,
   status INT DEFAULT 1
 );
 
@@ -116,6 +120,7 @@ CREATE TABLE IF NOT EXISTS subscription_plans (
   id INT AUTO_INCREMENT PRIMARY KEY,
   plan_title VARCHAR(255),
   plan_price DECIMAL(10,2),
+  json TEXT NULL,
   status INT DEFAULT 1
 );
 
@@ -175,11 +180,11 @@ INSERT INTO category (category_title, category_name, parent_id, created, status)
 ('Linux Administration', 'linux', 0, '01-01-2026', 1);
 
 INSERT INTO course (course_title, course_name, category_id, image_link, created, status) VALUES
-('Linux Admin Basics', 'linux-admin', 1, 'assets/img/course/linuxadmin_thumb.png', '01-01-2026', 1);
+('Linux Admin Basics', 'linuxadmin', 1, 'assets/img/course/linuxadmin_thumb.png', '01-01-2026', 1);
 
-INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, status) VALUES
-('What command lists directory contents?', 1, 1, 'easy', 1, 1),
-('Which user is the superuser on Linux?', 1, 1, 'easy', 1, 1);
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status) VALUES
+('What command lists directory contents?', 1, 1, 'easy', 1, '01-01-2026', '01-01-2026', 1),
+('Which user is the superuser on Linux?', 1, 1, 'easy', 1, '01-01-2026', '01-01-2026', 1);
 
 INSERT INTO options (option_title, question_id, is_answer, status) VALUES
 ('ls', 1, 1, 1), ('dir', 1, 0, 1), ('list', 1, 0, 1), ('root', 2, 1, 1);
@@ -187,5 +192,5 @@ INSERT INTO options (option_title, question_id, is_answer, status) VALUES
 INSERT INTO setting (setting_type, setting_name, json_data) VALUES
 ('quiz_time', 'default', '{"quiz_time":"10:00","totalInSeconds":600}');
 
-INSERT INTO subscription_plans (plan_title, plan_price, status) VALUES
-('Basic Plan', 9.99, 1);
+INSERT INTO subscription_plans (plan_title, plan_price, json, status) VALUES
+('Basic Plan', 9.99, '{}', 1);

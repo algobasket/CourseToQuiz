@@ -29,8 +29,8 @@
                     <th><?php echo $item['question_title'];?></th>
                     <th><?php echo $item['category_title'];?></th>
                     <th><?php echo ($item['real_or_test'] == 1) ? "Real" : "Test";?></th>
-                    <th><?php echo $item['created'];?></th>
-                    <th><?php echo $item['updated'];?></th>
+                    <th><?php echo $item['created'] ?? '';?></th>
+                    <th><?php echo $item['updated'] ?? '';?></th>
                     <th class="text-center <?php echo getStatusBgClassName($item['status']);?>"><?php echo getStatusName($item['status']);?></th>
                     <th>
                       <a href="<?php echo base_url();?>admin/question/update_question/<?php echo $item['id'];?>" class="btn btn-primary btn-sm">U</a>

@@ -16,7 +16,7 @@ Online platform to browse courses, take quizzes, and manage content through an a
 composer install
 cp env .env   # or use the committed .env defaults for local dev
 mariadb -u root -p < database/setup_course2quiz.sql
-php -S 0.0.0.0:8001 -t public public/index.php
+php -S 0.0.0.0:8001 -t public
 ```
 
 Open http://127.0.0.1:8001 — document root is **`public/`**.

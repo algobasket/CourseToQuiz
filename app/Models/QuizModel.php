@@ -27,6 +27,9 @@ class QuizModel extends Model
 
     function forkCourse($courseName,$userId){
        $courseId = $this->getCourseIdFromCourseName($courseName);
+       if ($courseId === null) {
+           return;
+       }
        $query = $this->db->table('user_course')->where('course_id',$courseId)->get();
        if($query->getNumRows() == 0){
           $this->db->table('user_course')->insert([
@@ -41,6 +44,9 @@ class QuizModel extends Model
 
     function isCourseForked($courseName,$userId){
       $courseId = $this->getCourseIdFromCourseName($courseName);
+      if ($courseId === null) {
+          return false;
+      }
       $query = $this->db->table('user_course')->where(['course_id' => $courseId,'user_id' => $userId])->get();
       if($query->getNumRows() == 1){
         return true;
@@ -49,13 +55,21 @@ class QuizModel extends Model
 
     function courseSubscribers($courseName){
       $courseId = $this->getCourseIdFromCourseName($courseName);
+      if ($courseId === null) {
+          return 0;
+      }
       $query = $this->db->table('user_course')->where('course_id',$courseId)->get();
       return $query->getNumRows();
     }
 
-   function getCourseIdFromCourseName($courseName){
-      $query = $this->db->query('select id from course where course_name = ?',array($courseName));
-      return $query->getResultArray()[0]['id'];
+   function getCourseIdFromCourseName($courseName)
+   {
+      if ($courseName === null || $courseName === '') {
+          return null;
+      }
+      $row = $this->db->query('SELECT id FROM course WHERE course_name = ?', [$courseName])->getRowArray();
+
+      return $row['id'] ?? null;
    }
 
     function getQuizData($start){
@@ -63,6 +77,9 @@ class QuizModel extends Model
        $level    = session()->get('level');
        $quizType = session()->get('quizType');
        $course_id = $this->getCourseIdFromCourseName($course);
+       if ($course_id === null) {
+           return ['questions' => [], 'answers' => []];
+       }
 
        $query = $this->db->table('questions')->select('questions.*')
                          ->where(['questions.course_id'=> $course_id,'questions.level' => $level,'real_or_test' => $quizType])
@@ -94,6 +111,9 @@ class QuizModel extends Model
 
     function total_questions($courseName){
        $course_id = $this->getCourseIdFromCourseName($courseName);
+       if ($course_id === null) {
+           return 0;
+       }
        $query = $this->db->table('questions')->where('course_id',$course_id)->get();
        return $query->getNumRows();
     }
@@ -106,7 +126,7 @@ class QuizModel extends Model
     }
 
     function isCorrectOption($optionId){
-       $query = $this->db->where(array('id' => $optionId,'is_answer' => 1))->get('options');
+       $query = $this->db->table('options')->where(['id' => $optionId, 'is_answer' => 1])->get();
        if($query->getNumRows() == 1){
          return 1;
        }else{
@@ -115,6 +135,7 @@ class QuizModel extends Model
     }
 
     function quizHistory($userId){
+        $data = [];
         $query = $this->db->query("select * from quiz where user_id = ?",array($userId));
         if($query->getNumRows() > 0){
            foreach($query->getResultArray() as $r){
@@ -144,6 +165,8 @@ class QuizModel extends Model
            }
            return $data;
         }
+
+        return [];
     }
 
     function quizHistoryReport($userId,$quizSessionId){
@@ -178,12 +201,14 @@ class QuizModel extends Model
            }
            return $data;
         }
+
+        return [];
     }
 
     function questionsAnswersFromSessionId($sessionId){
-      $query = $this->db->select('question_json,answer_json')
+      $query = $this->db->table('user_answers')
+                        ->select('question_json,answer_json')
                         ->where('quiz_session_id',$sessionId)
-                        ->from('user_answers')
                         ->get();
       return $query->getResultArray();
     }
@@ -198,14 +223,16 @@ class QuizModel extends Model
     }
 
     function correctAnswered($quiz_session_id){
-      $query = $this->db->where(['quiz_session_id' => $quiz_session_id,'is_correct' => 1])
-                        ->get('user_answers');
+      $query = $this->db->table('user_answers')
+                        ->where(['quiz_session_id' => $quiz_session_id,'is_correct' => 1])
+                        ->get();
       return $query->getNumRows();
     }
 
     function wrongAnswered($quiz_session_id){
-      $query = $this->db->where(['quiz_session_id' => $quiz_session_id,'is_correct' => 0])
-                        ->get('user_answers');
+      $query = $this->db->table('user_answers')
+                        ->where(['quiz_session_id' => $quiz_session_id,'is_correct' => 0])
+                        ->get();
       return $query->getNumRows();
     }
 
@@ -230,8 +257,12 @@ class QuizModel extends Model
 
     function updateNoOfQuestionWithLevels($level,$coursename){
       $courseid = $this->getCourseIdFromCourseName($coursename);
-      $q = $this->db->where(['course_id' => $courseid,'level' => $level])
-                    ->get('questions');
+      if ($courseid === null) {
+          return 0;
+      }
+      $q = $this->db->table('questions')
+                    ->where(['course_id' => $courseid,'level' => $level])
+                    ->get();
       //echo $this->db->last_query();
       return $q->getNumRows();
     }
@@ -270,10 +301,8 @@ class QuizModel extends Model
     }
 
     function deleteUserQuizData($quiz_session_id){
-      $this->db->where('quiz_session_id',$quiz_session_id);
-      $this->db->delete('quiz');
-      $this->db->where('quiz_session_id',$quiz_session_id);
-      $this->db->delete('user_answers');
+      $this->db->table('quiz')->where('quiz_session_id',$quiz_session_id)->delete();
+      $this->db->table('user_answers')->where('quiz_session_id',$quiz_session_id)->delete();
     }
 
     function saveUserQuizData(){

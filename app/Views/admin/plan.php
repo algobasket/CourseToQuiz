@@ -23,7 +23,7 @@
                     <th><?php echo $item['plan_title'];?></th>
                     <th>
                       <?php
-                        $json = json_decode($item['json'],true);
+                        $json = json_decode($item['json'] ?? '{}',true) ?: [];
                         //print_r($json);
                         foreach($json as $jkey => $j){
                           if(is_array($j)){

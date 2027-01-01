@@ -10,7 +10,11 @@ class Quiz extends SecureController
     public function index()
     {
         $this->ensureAdmin();
-        return $this->page(['page' => 'admin/quiz', 'list' => model(QuizModel::class)->getAllQuiz()]);
+        return $this->page([
+            'section' => 'list',
+            'page' => 'admin/quiz',
+            'list' => model(QuizModel::class)->getAllQuiz(),
+        ]);
     }
 
     private function ensureAdmin(): void

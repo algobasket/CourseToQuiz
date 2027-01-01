@@ -30,8 +30,8 @@
                     <th><?php echo $item['option_title'];?></th>
                     <th class="text-center <?php echo getStatusBgClassName($item['is_answer']);?>"><?php echo ($item['is_answer'] == 1) ? "Yes" : "No";?></th>
                     <th><?php echo $item['question_title'];?></th>
-                    <th><?php echo $item['created'];?></th>
-                    <th><?php echo $item['updated'];?></th>
+                    <th><?php echo $item['created'] ?? '';?></th>
+                    <th><?php echo $item['updated'] ?? '';?></th>
                     <th class="<?php echo getStatusBgClassName($item['status']);?> text-center"><?php echo ucfirst(getStatusName($item['status']));?></th>
                     <th>
                       <a href="<?php echo base_url();?>admin/answer/update_answer/<?php echo $item['id'];?>" class="btn btn-primary btn-sm">U</a>
