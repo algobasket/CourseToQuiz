@@ -1,4 +1,8 @@
 /* Scoped to homepage only — wrapper class .landing-page */
+.landing-page {
+  overflow-x: hidden;
+}
+
 .landing-page .landing-hero {
   position: relative;
   min-height: 28rem;
@@ -45,9 +49,48 @@
   margin-bottom: 1.75rem;
 }
 
+.landing-page .landing-hero__search {
+  max-width: 40rem;
+}
+
+.landing-page .landing-hero__search .form-control:focus {
+  box-shadow: none;
+}
+
 .landing-page .landing-hero__actions .btn {
   margin: 0.35rem 0.25rem;
   min-width: 10.5rem;
+}
+
+.landing-page .landing-category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid #e9ecef;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.landing-page .landing-category-card:hover {
+  border-color: #0d6efd;
+  box-shadow: 0 0.5rem 1rem rgba(13, 110, 253, 0.12);
+  color: inherit;
+}
+
+.landing-page .landing-category-card__icon {
+  font-size: 1.5rem;
+  color: #0d6efd;
+  margin-bottom: 0.5rem;
+}
+
+.landing-page .landing-category-card__title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
 }
 
 .landing-page .landing-stats {
@@ -150,8 +193,6 @@
 }
 
 .landing-page .landing-course-card__img-wrap {
-  position: relative;
-  height: 10rem;
   overflow: hidden;
   background: #dee2e6;
 }

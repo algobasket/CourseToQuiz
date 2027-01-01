@@ -35,8 +35,9 @@ class Home extends BaseController
             'page' => 'landing',
             'load_landing_css' => true,
             'courses' => $courses,
+            'categories' => $this->crudModel->getAllRecord('category'),
             'total_course' => $this->reportModel->total_course(),
-            'total_quiz' => $this->reportModel->total_quiz(),
+            'total_quiz' => $this->reportModel->total_practice_questions(),
             'total_member' => $this->reportModel->total_user(),
         ]);
     }
@@ -212,9 +213,10 @@ class Home extends BaseController
         $courseSlug = $this->request->getGet('course');
         $level = $this->request->getGet('level');
         $quizType = $this->request->getGet('QuizType');
-        $noOfQuestions = $this->request->getGet('noOfQuestions');
-        if (! $courseSlug || ! $level || $quizType === null || $quizType === '' || ! $noOfQuestions) {
-            session()->setFlashdata('alert', '<div class="alert alert-warning">Choose a course, level, and number of questions before starting a quiz.</div>');
+        $noOfQuestionsRaw = $this->request->getGet('noOfQuestions');
+        $noOfQuestions = filter_var($noOfQuestionsRaw, FILTER_VALIDATE_INT);
+        if (! $courseSlug || ! $level || $quizType === null || $quizType === '' || $noOfQuestions === false || $noOfQuestions < 1) {
+            session()->setFlashdata('alert', '<div class="alert alert-warning">Choose a course, level, and a valid number of questions before starting a quiz.</div>');
             return redirect()->to(site_url('browse-quiz'));
         }
         if ($this->quizModel->getCourseIdFromCourseName($courseSlug) === null) {

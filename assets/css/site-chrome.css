@@ -276,3 +276,83 @@
 .membership-card__feature .fa {
   margin-right: 0.5rem;
 }
+
+.membership-page__highlights {
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.static-page {
+  background: linear-gradient(180deg, #f8f9fb 0%, #fff 35%);
+}
+
+.static-page__contact-card {
+  background: #fff;
+}
+
+.static-page__actions .btn {
+  min-width: 10rem;
+}
+
+.public-course-page,
+.public-quiz-page {
+  background: #f4f6f9;
+  overflow-x: hidden;
+}
+
+.public-breadcrumb {
+  background: transparent;
+  padding: 0;
+}
+
+.public-course-page__thumb img,
+.public-quiz-page img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+.public-empty-state {
+  background: #fff;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  color: #6c757d;
+  border: 1px dashed #dee2e6;
+  text-align: center;
+}
+
+.public-quiz-page__config {
+  background: #fff;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.quiz-attempt-page__header {
+  background: #fff;
+}
+
+.quiz-attempt-page__stage {
+  min-height: 12rem;
+}
+
+.quiz-option {
+  cursor: pointer;
+  border: 1px solid #dee2e6;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.quiz-option:has(.chooseAnswer:checked) {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.2);
+}
+
+.browse-sidebar-offcanvas {
+  max-width: min(20rem, 88vw);
+}
+
+.browse-sidebar-mobile__toggle {
+  font-weight: 600;
+}

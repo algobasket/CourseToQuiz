@@ -206,7 +206,8 @@ if( ! function_exists('browseCourse')){
      $report = model(\App\Models\ReportModel::class);
      return [
        'total_course' => $report->total_course(),
-       'total_quiz'   => $report->total_quiz()
+       'total_quiz' => $report->total_quiz(),
+       'total_quiz_questions' => $report->total_practice_questions(),
      ];
    }
 }

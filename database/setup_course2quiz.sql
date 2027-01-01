@@ -184,11 +184,16 @@ INSERT INTO course (course_title, course_name, category_id, image_link, created,
 ('Linux Admin Basics', 'linuxadmin', 1, 'assets/img/course/linuxadmin_thumb.png', '01-01-2026', '01-01-2026', 1);
 
 INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status) VALUES
+('What command lists directory contents?', 1, 1, 'easy', 0, '01-01-2026', '01-01-2026', 1),
+('Which user is the superuser on Linux?', 1, 1, 'easy', 0, '01-01-2026', '01-01-2026', 1),
 ('What command lists directory contents?', 1, 1, 'easy', 1, '01-01-2026', '01-01-2026', 1),
 ('Which user is the superuser on Linux?', 1, 1, 'easy', 1, '01-01-2026', '01-01-2026', 1);
 
 INSERT INTO options (option_title, question_id, is_answer, status) VALUES
-('ls', 1, 1, 1), ('dir', 1, 0, 1), ('list', 1, 0, 1), ('root', 2, 1, 1);
+('ls', 1, 1, 1), ('dir', 1, 0, 1), ('list', 1, 0, 1),
+('root', 2, 1, 1), ('admin', 2, 0, 1), ('guest', 2, 0, 1),
+('ls', 3, 1, 1), ('dir', 3, 0, 1), ('list', 3, 0, 1),
+('root', 4, 1, 1), ('admin', 4, 0, 1), ('guest', 4, 0, 1);
 
 INSERT INTO setting (setting_type, setting_name, json_data) VALUES
 ('quiz_time', 'default', '{"quiz_time":"10:00","totalInSeconds":600}');

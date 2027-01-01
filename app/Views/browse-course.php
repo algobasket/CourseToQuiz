@@ -11,10 +11,15 @@
 </nav>
 
 <div class="row g-4 mt-1">
-  <div class="col-lg-3">
+  <div class="col-lg-3 d-none d-lg-block">
     <?php echo view('partials/browse-sidebar', ['browseActive' => 'course', 'categories' => $categories]); ?>
   </div>
   <div class="col-lg-9">
+    <?php echo view('partials/browse-sidebar-mobile', [
+        'browseActive' => 'course',
+        'categories' => $categories,
+        'offcanvasId' => 'browseCourseFilters',
+    ]); ?>
     <div class="browse-search mb-4">
       <div class="input-group input-group-lg">
         <span class="input-group-text"><i class="fa fa-search" aria-hidden="true"></i></span>

@@ -7,6 +7,15 @@
         <div class="container landing-hero__inner">
           <h1 class="landing-hero__title display-4 display-md-3">Learn With Fun</h1>
           <p class="landing-hero__lead">Study real courses, practice with quizzes, and work toward certification — all in one place.</p>
+          <form class="landing-hero__search mx-auto mb-3" action="<?php echo base_url(); ?>browse-course" method="get" role="search">
+            <label class="visually-hidden" for="landingSearch">Search courses</label>
+            <div class="input-group input-group-lg shadow">
+              <span class="input-group-text bg-white border-end-0"><i class="fa fa-search text-muted" aria-hidden="true"></i></span>
+              <input type="search" class="form-control border-start-0" id="landingSearch" name="q" placeholder="What do you want to learn today?">
+              <button class="btn btn-primary px-4" type="submit">Search</button>
+            </div>
+            <p class="small text-white-50 mt-2 mb-0">Try Linux administration or browse all <?php echo (int) $total_course; ?>+ courses.</p>
+          </form>
           <div class="landing-hero__actions">
             <a href="<?php echo base_url(); ?>browse-course" class="btn btn-primary btn-lg">Browse Courses <i class="fa fa-search" aria-hidden="true"></i></a>
             <a href="<?php echo base_url(); ?>browse-quiz" class="btn btn-success btn-lg">Free Fun Quiz <i class="fa fa-bell" aria-hidden="true"></i></a>
@@ -26,7 +35,7 @@
             <div class="col-4 col-md-4 landing-stat">
               <span class="landing-stat__icon"><i class="fa fa-code" aria-hidden="true"></i></span>
               <span class="landing-stat__value"><?php echo (int) $total_quiz; ?>+</span>
-              <span class="landing-stat__label">Quizzes</span>
+              <span class="landing-stat__label">Quiz questions</span>
             </div>
             <div class="col-4 col-md-4 landing-stat">
               <span class="landing-stat__icon"><i class="fa fa-users" aria-hidden="true"></i></span>
@@ -36,6 +45,26 @@
           </div>
         </div>
       </section>
+
+      <?php if (! empty($categories)) : ?>
+      <section class="landing-section landing-section--muted pt-4">
+        <div class="container">
+          <h2 class="landing-section__title text-center">Popular categories</h2>
+          <p class="landing-section__subtitle text-center">Jump into a topic and start learning right away.</p>
+          <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 justify-content-center">
+            <?php foreach ($categories as $category) : ?>
+            <div class="col">
+              <a class="landing-category-card" href="<?php echo base_url(); ?>browse-course/?category=<?php echo esc($category['category_name']); ?>">
+                <span class="landing-category-card__icon"><i class="fa fa-folder-open-o" aria-hidden="true"></i></span>
+                <span class="landing-category-card__title"><?php echo esc($category['category_title']); ?></span>
+                <span class="landing-category-card__meta text-muted small"><?php echo (int) getNoOfCourseInsideCategory($category['id']); ?> course<?php echo (int) getNoOfCourseInsideCategory($category['id']) === 1 ? '' : 's'; ?></span>
+              </a>
+            </div>
+            <?php endforeach; ?>
+          </div>
+        </div>
+      </section>
+      <?php endif; ?>
 
       <section class="landing-section">
         <div class="container">
@@ -86,11 +115,16 @@
           <?php else : ?>
             <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
               <?php foreach ($courses as $course) : ?>
-                <?php $image_link = ($course['is_google_autoload'] == 1) ? imageSearch('udemy+HD+' . $course['course_name']) : $course['image_link']; ?>
+                <?php
+                $imgSrc = course_card_image_src($course);
+                $placeholder = course_card_image_placeholder($course['course_title'] ?? 'Course');
+                ?>
                 <div class="col">
-                  <article class="card landing-course-card">
-                    <div class="landing-course-card__img-wrap">
-                      <img class="landing-course-card__img" src="<?php echo esc($image_link); ?>" alt="<?php echo esc($course['course_title']); ?>">
+                  <article class="card landing-course-card h-100">
+                    <div class="landing-course-card__img-wrap ratio ratio-16x9">
+                      <img class="landing-course-card__img" src="<?php echo esc($imgSrc !== '' ? $imgSrc : $placeholder); ?>"
+                        alt="<?php echo esc($course['course_title']); ?>"
+                        onerror="this.onerror=null;this.src='<?php echo htmlspecialchars($placeholder, ENT_QUOTES, 'UTF-8'); ?>';">
                     </div>
                     <div class="card-body d-flex flex-column">
                       <h3 class="h6 card-title"><?php echo esc($course['course_title']); ?></h3>

@@ -104,6 +104,11 @@ var myLineChart = new Chart(ctxL, {
 $(document).ready(function(){
   $('.openMenu').click(function(){
     var href = $(this).data('href');
+    var offcanvasEl = document.querySelector('.browse-sidebar-offcanvas.show, .browse-sidebar-offcanvas');
+    if (offcanvasEl && offcanvasEl.classList.contains('show')) {
+      var instance = bootstrap.Offcanvas.getInstance(offcanvasEl);
+      if (instance) { instance.hide(); }
+    }
     window.location.href= href;
   });
   $('.courseSelected').click(function(){
@@ -152,13 +157,22 @@ Holder.addTheme("bright", {
 
 
 </script>
-<script src="<?php echo base_url();?>bower_components/easytimer.js/dist/easytimer.min.js"></script>
+<script src="<?php echo base_url();?>assets/js/easytimer.min.js"></script>
+<script>
+window.Timer = window.Timer || (window.easytimer && window.easytimer.Timer);
+</script>
 <script>
 var starts = 0;
 var questionNo = 1;
 function getQuizContinue() {
     var currentCount = '<?php echo session()->get('noOfQuestions');?>';
-    var timer = new Timer();
+    var TimerClass = window.Timer || (window.easytimer && window.easytimer.Timer);
+    if (!TimerClass) {
+      console.error('Quiz timer script failed to load.');
+      alert('Quiz timer could not start. Please refresh the page.');
+      return;
+    }
+    var timer = new TimerClass();
     var questions_hidden = $('.questions_hidden').val();
     var answers_hidden   = $('.answers_hidden').val();
     var choosen_answer_option_id = $('.chooseAnswer:checked').val();

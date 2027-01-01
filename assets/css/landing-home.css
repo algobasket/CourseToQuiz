@@ -1,4 +1,8 @@
 /* Scoped to homepage only — wrapper class .landing-page */
+.landing-page {
+  overflow-x: hidden;
+}
+
 .landing-page .landing-hero {
   position: relative;
   min-height: 28rem;

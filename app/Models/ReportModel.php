@@ -30,7 +30,16 @@ class ReportModel extends Model
 
     public function total_questions(): int
     {
-        return $this->db->table('questions')->countAllResults();
+        return $this->db->table('questions')->where('status', 1)->countAllResults();
+    }
+
+    /** Practice-bank size (excludes graded-only duplicates in counts shown on browse/landing). */
+    public function total_practice_questions(): int
+    {
+        return $this->db->table('questions')
+            ->where('status', 1)
+            ->where('real_or_test', 0)
+            ->countAllResults();
     }
 
     public function total_answers_given(): int
