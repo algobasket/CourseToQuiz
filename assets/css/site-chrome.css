@@ -39,6 +39,76 @@
   opacity: 1;
 }
 
+.site-nav-offcanvas {
+  --bs-offcanvas-width: min(20rem, 88vw);
+  background-color: #212529;
+  color: #f8f9fa;
+}
+
+.site-nav-offcanvas .offcanvas-header {
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.85rem 1rem;
+}
+
+.site-nav-offcanvas__brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+}
+
+.site-nav-offcanvas .btn-close {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.site-nav-account__name {
+  color: #adb5bd;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.25rem 0.5rem;
+}
+
+@media (max-width: 991.98px) {
+  .site-navbar .site-nav-offcanvas .offcanvas-body {
+    padding: 0.75rem 1rem 1.25rem;
+  }
+
+  .site-navbar .site-nav-offcanvas .navbar-nav {
+    width: 100%;
+  }
+
+  .site-navbar .site-nav-offcanvas .nav-link {
+    padding: 0.7rem 0.25rem !important;
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .site-navbar .site-nav-offcanvas .nav-link.active,
+  .site-navbar .site-nav-offcanvas .nav-link:hover,
+  .site-navbar .site-nav-offcanvas .nav-link:focus {
+    color: #fff;
+  }
+
+  .site-navbar .site-nav-offcanvas .site-nav-signup {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 0.65rem;
+    padding: 0.55rem 0.85rem;
+    font-weight: 600;
+  }
+
+  .site-navbar .site-nav-account {
+    margin-top: 0.35rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+}
+
 .site-layout {
   min-height: 100vh;
   min-height: 100dvh;
