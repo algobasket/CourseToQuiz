@@ -1,15 +1,5 @@
 <?php
 $sections = [
-    'about' => [
-        'title' => 'About CourseToQuiz',
-        'lead'  => 'A focused place to study courses, practice with quizzes, and move toward certification.',
-        'body'  => [
-            'CourseToQuiz brings structured learning paths together with interactive quizzes so you can learn by doing. Browse categories, open a course, and challenge yourself with practice or graded quizzes when you are ready.',
-            'Learners can track progress after creating an account. Membership plans unlock additional quiz attempts and certification-oriented features described on the Membership page.',
-            'CourseToQuiz is developed by Algobasket as a learning platform for students, professionals, and teams who want clear paths from study to assessment.',
-        ],
-        'contact_card' => false,
-    ],
     'contact' => [
         'title' => 'Contact us',
         'lead'  => 'We are happy to help with courses, quizzes, accounts, and membership questions.',

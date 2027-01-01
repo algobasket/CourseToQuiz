@@ -285,7 +285,7 @@ class Home extends BaseController
 
     public function about()
     {
-        return view('template/content', ['page' => 'site', 'section' => 'about']);
+        return view('template/content', ['page' => 'about']);
     }
 
     public function contact()
