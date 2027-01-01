@@ -33,7 +33,7 @@ class SubscriptionModel extends Model
     public function paid_subscribers(): array
     {
         $rows = $this->db->table('subscription')
-            ->select('subscription.*, CONCAT(userDetail.first_name," ",userDetail.last_name) as fullName, status.status_name as statusName, subscription_plans.plan_title as plan_title')
+            ->select('subscription.*, CONCAT(userDetail.first_name," ",userDetail.last_name) as fullName, status.status_name, subscription_plans.plan_title as plan_title')
             ->join('userDetail', 'userDetail.user_id=subscription.user_id', 'left')
             ->join('subscription_plans', 'subscription_plans.id=subscription.plan_id', 'left')
             ->join('status', 'status.id=subscription.status', 'left')

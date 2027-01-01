@@ -118,7 +118,10 @@ class Setting extends SecureController
             $data['list'] = $this->one('setting', ['setting_type' => $type]);
         }
         if ($section === 'edit' || $section === 'view') {
-            $data['one'] = $this->one('setting', ['setting_type' => $type, 'id' => $id]);
+            $data['one'] = $id ? $this->one('setting', ['id' => $id]) : [];
+        }
+        if ($section === 'create') {
+            $data['list'] = $data['list'] ?? [];
         }
 
         return $this->page(array_merge([

@@ -20,6 +20,15 @@ class UserModel extends Model
         return $rows ?: [];
     }
 
+    public function getUserDetailOptions(): array
+    {
+        return $this->db->table('user')
+            ->select('user.id as user_id, user.email, CONCAT(userDetail.first_name, " ", userDetail.last_name) as fullName')
+            ->join('userDetail', 'user.id = userDetail.user_id', 'left')
+            ->get()
+            ->getResultArray();
+    }
+
     public function getAllUserInfo($status = null): array
     {
         $builder = $this->db->table('user')
