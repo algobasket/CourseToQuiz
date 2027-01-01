@@ -260,6 +260,19 @@
   color: #495057;
 }
 
+.auth-card .alert {
+  font-size: 0.925rem;
+  margin-bottom: 1rem;
+}
+
+.auth-form .form-control-lg {
+  font-size: 1rem;
+}
+
+.auth-card .btn-lg {
+  font-weight: 600;
+}
+
 .auth-divider {
   display: flex;
   align-items: center;

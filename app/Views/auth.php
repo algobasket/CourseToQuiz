@@ -49,14 +49,17 @@ $logoUrl = base_url('assets/img/coursetoquiz-logo.png');
         <p class="auth-card__footer text-center mb-0 mt-4">
           New here? <a class="auth-card__link fw-semibold" href="<?php echo base_url(); ?>auth/register">Create an account</a>
         </p>
-        <p class="text-center small text-muted mt-3 mb-0">
-          <a class="auth-card__link" href="<?php echo base_url(); ?>auth/facebook">Continue with Facebook</a>
-        </p>
+        <?php if (! empty($facebookConfigured)) : ?>
+          <div class="auth-divider"><span>or</span></div>
+          <a href="<?php echo base_url(); ?>auth/facebook" class="btn btn-outline-primary btn-lg w-100">
+            <i class="fa fa-facebook" aria-hidden="true"></i> Continue with Facebook
+          </a>
+        <?php endif; ?>
       <?php endif; ?>
 
       <?php if ($isRegister) : ?>
         <h1 class="auth-card__title h4 text-center">Create your account</h1>
-        <p class="auth-card__subtitle text-center">Join CourseToQuiz to take courses and practice quizzes.</p>
+        <p class="auth-card__subtitle text-center">Courses and practice quizzes in one account.</p>
         <?php echo session()->getFlashdata('alert'); ?>
 
         <?php echo form_open('auth/register', ['class' => 'auth-form']); ?>

@@ -34,33 +34,56 @@ class AuthGateController extends BaseController
         }
     }
 
+    protected function facebookConfigured(): bool
+    {
+        return $this->facebookCredentials() !== null;
+    }
+
+    /**
+     * @return array{api_key: string, api_secret: string, callback: string}|null
+     */
+    protected function facebookCredentials(): ?array
+    {
+        $host = (string) ($this->request->getServer('HTTP_HOST') ?? '');
+        $settingName = $host === 'course2quiz.algobasket.com' ? 'facebook-live' : 'facebook-local';
+        $rows = $this->crudModel->getOneRecord('setting', [
+            'setting_type' => 'social',
+            'setting_name' => $settingName,
+        ]);
+        $raw = $rows[0]['json_data'] ?? '{}';
+        $data = json_decode((string) $raw, true);
+        if (! is_array($data)) {
+            return null;
+        }
+        $apiKey = trim((string) ($data['api_key'] ?? ''));
+        $apiSecret = trim((string) ($data['api_secret'] ?? ''));
+        $callback = trim((string) ($data['callback'] ?? ''));
+        if ($apiKey === '' || $apiSecret === '' || $callback === '') {
+            return null;
+        }
+
+        return [
+            'api_key' => $apiKey,
+            'api_secret' => $apiSecret,
+            'callback' => $callback,
+        ];
+    }
+
     protected function facebookAuth()
     {
         $vendor = APPPATH . 'ThirdParty/facebook-sdk/autoload.php';
         if (! is_file($vendor)) {
             return null;
         }
+        $credentials = $this->facebookCredentials();
+        if ($credentials === null) {
+            return null;
+        }
         require $vendor;
 
-        if ($_SERVER['HTTP_HOST'] === 'course2quiz.algobasket.com') {
-            $facebookLive = $this->crudModel->getOneRecord('setting', [
-                'setting_type' => 'social',
-                'setting_name' => 'facebook-live',
-            ])[0]['json_data'] ?? '{}';
-            $facebookLive = json_decode($facebookLive, true);
-            $app_id = $facebookLive['api_key'];
-            $app_secret = $facebookLive['api_secret'];
-            $callbackurl = $facebookLive['callback'];
-        } else {
-            $facebookLocal = $this->crudModel->getOneRecord('setting', [
-                'setting_type' => 'social',
-                'setting_name' => 'facebook-local',
-            ])[0]['json_data'] ?? '{}';
-            $facebookLocal = json_decode($facebookLocal, true);
-            $app_id = $facebookLocal['api_key'];
-            $app_secret = $facebookLocal['api_secret'];
-            $callbackurl = $facebookLocal['callback'];
-        }
+        $app_id = $credentials['api_key'];
+        $app_secret = $credentials['api_secret'];
+        $callbackurl = $credentials['callback'];
 
         $fb = new \Facebook\Facebook([
             'app_id' => $app_id,

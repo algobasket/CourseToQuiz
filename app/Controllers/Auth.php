@@ -18,39 +18,55 @@ class Auth extends AuthGateController
                     return $this->establishSessionFromUser($rows[0]);
                 }
             }
-            session()->setFlashdata('alert', '<div class="alert alert-danger">Invalid Login</div>');
+            session()->setFlashdata('alert', '<div class="alert alert-danger">Invalid email or password.</div>');
         }
 
         return view('template/content', [
             'page' => 'auth',
             'googleConfigured' => GoogleOAuthClient::isConfigured(),
+            'facebookConfigured' => $this->facebookConfigured(),
         ]);
     }
 
     public function register()
     {
         if ($this->request->getPost('signup')) {
-            $array = [
-                'username' => $this->request->getPost('email'),
-                'email' => $this->request->getPost('email'),
-                'password' => md5($this->request->getPost('password')),
-                'rolename' => 'customer',
-                'created' => date('d-m-Y h:i:s'),
-                'updated' => date('d-m-Y h:i:s'),
-                'status' => 1,
-            ];
-            $array2 = [
-                'first_name' => $this->request->getPost('firstName'),
-                'last_name' => $this->request->getPost('lastName'),
-            ];
-            if ($this->authModel->register($array, $array2)) {
-                session()->setFlashdata('alert', '<div class="alert alert-success">Registration Done</div>');
+            $email = trim((string) $this->request->getPost('email'));
+            $password = (string) $this->request->getPost('password');
+            $repeat = (string) $this->request->getPost('re-password');
+            $firstName = trim((string) $this->request->getPost('firstName'));
+            $lastName = trim((string) $this->request->getPost('lastName'));
+
+            if ($firstName === '' || $lastName === '' || $email === '' || $password === '') {
+                session()->setFlashdata('alert', '<div class="alert alert-danger">Please fill in every field.</div>');
+            } elseif ($password !== $repeat) {
+                session()->setFlashdata('alert', '<div class="alert alert-danger">Passwords do not match.</div>');
+            } elseif ($this->authModel->isEmailAvailable($email) || $this->authModel->isUsernameAvailable($email)) {
+                session()->setFlashdata('alert', '<div class="alert alert-danger">An account with that email already exists. Sign in instead.</div>');
+            } else {
+                $array = [
+                    'username' => $email,
+                    'email' => $email,
+                    'password' => md5($password),
+                    'rolename' => 'customer',
+                    'created' => date('d-m-Y h:i:s'),
+                    'updated' => date('d-m-Y h:i:s'),
+                    'status' => 1,
+                ];
+                $array2 = [
+                    'first_name' => $firstName,
+                    'last_name' => $lastName,
+                ];
+                if ($this->authModel->register($array, $array2)) {
+                    session()->setFlashdata('alert', '<div class="alert alert-success">Account created. You can sign in now.</div>');
+                }
             }
         }
 
         return view('template/content', [
             'page' => 'auth',
             'googleConfigured' => GoogleOAuthClient::isConfigured(),
+            'facebookConfigured' => $this->facebookConfigured(),
         ]);
     }
 
@@ -59,9 +75,9 @@ class Auth extends AuthGateController
         $email = trim((string) $this->request->getPost('email'));
         if ($this->request->getPost('submit')) {
             if ($this->authModel->isEmailAvailable($email)) {
-                session()->setFlashdata('alert', '<div class="alert alert-success">If email exist in our system then you will get recovery email</div>');
+                session()->setFlashdata('alert', '<div class="alert alert-warning">This email is registered, but password-reset email is not configured on this server. Contact support if you cannot sign in.</div>');
             } else {
-                session()->setFlashdata('alert', '<div class="alert alert-danger">Email doesnt exists</div>');
+                session()->setFlashdata('alert', '<div class="alert alert-danger">No account uses that email address.</div>');
             }
         }
 
@@ -75,13 +91,20 @@ class Auth extends AuthGateController
         $email = trim(base64_decode((string) $encodedEmail));
         if ($this->authModel->checkPasswordRequestCode($code, $email)) {
             if ($this->request->getPost('submit')) {
-                $this->authModel->changePassword($email, $this->request->getPost('newPassword'));
-                session()->setFlashdata('alert', '<div class="alert alert-success">Password Changed</div>');
+                $newPassword = (string) $this->request->getPost('newPassword');
+                $repeat = (string) $this->request->getPost('re-newPassword');
+                if ($newPassword === '' || $newPassword !== $repeat) {
+                    session()->setFlashdata('alert', '<div class="alert alert-danger">Passwords do not match.</div>');
+                } else {
+                    $this->authModel->changePassword($email, $newPassword);
+                    session()->setFlashdata('alert', '<div class="alert alert-success">Password updated. You can sign in now.</div>');
+                }
             }
 
             return view('template/content', ['page' => 'forgot', 'section' => 'passwordForm']);
         }
-        return $this->response->setBody('Sorry something went wrong . Please check the url');
+
+        return view('template/content', ['page' => 'forgot', 'section' => 'invalidLink']);
     }
 
     public function signout()
@@ -92,15 +115,24 @@ class Auth extends AuthGateController
 
     public function facebook()
     {
+        if (! $this->facebookConfigured()) {
+            session()->setFlashdata('alert', '<div class="alert alert-warning">Facebook sign-in is not available right now. Use your email and password.</div>');
+            return redirect()->to(site_url('auth/login'));
+        }
         $output = $this->facebookAuth();
         if ($output) {
             return redirect()->to($output);
         }
+        session()->setFlashdata('alert', '<div class="alert alert-warning">Facebook sign-in is not available right now. Use your email and password.</div>');
         return redirect()->to(site_url('auth/login'));
     }
 
     public function facebookCallback()
     {
+        if (! $this->facebookConfigured()) {
+            session()->setFlashdata('alert', '<div class="alert alert-warning">Facebook sign-in is not available right now. Use your email and password.</div>');
+            return redirect()->to(site_url('auth/login'));
+        }
         $callback = $this->facebookAuth();
         if (is_array($callback)) {
             $user = $this->authModel->facebookOAuth($callback);
