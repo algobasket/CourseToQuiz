@@ -116,4 +116,36 @@ class Subscription extends SecureController
             'status' => $this->allNoJoin('status'),
         ]);
     }
+
+    public function paid_subscribers_update($id = null)
+    {
+        $id = $id ?? $this->adminSegment(4);
+        if ($this->request->getPost('update')) {
+            $this->update('subscription', ['id' => $id], [
+                'user_id' => $this->request->getPost('user'),
+                'plan_id' => $this->request->getPost('plan'),
+                'valid_upto' => $this->request->getPost('valid_upto'),
+                'status' => $this->request->getPost('status'),
+            ]);
+            session()->setFlashdata('alert', '<div class="alert alert-success">Membership updated</div>');
+            return redirect()->to(site_url('admin/subscription/paid_subscribers'));
+        }
+
+        return $this->page([
+            'section' => 'update',
+            'page' => 'admin/paid_subscribers',
+            'one' => $this->one('subscription', ['id' => $id]),
+            'user' => $this->userModel->getUserDetailOptions(),
+            'plan' => $this->all('subscription_plans'),
+            'status' => $this->allNoJoin('status'),
+        ]);
+    }
+
+    public function paid_subscribers_delete($id = null)
+    {
+        $id = $id ?? $this->adminSegment(4);
+        $this->remove('subscription', ['id' => $id]);
+        session()->setFlashdata('alert', '<div class="alert alert-danger">Membership removed</div>');
+        return redirect()->to(site_url('admin/subscription/paid_subscribers'));
+    }
 }
