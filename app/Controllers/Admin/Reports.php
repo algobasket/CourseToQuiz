@@ -10,15 +10,14 @@ use Psr\Log\LoggerInterface;
 
 class Reports extends SecureController
 {
+    use AdminTrait;
+
     protected ReportModel $reportModel;
 
     public function initController(RequestInterface $request, ResponseInterface $response, LoggerInterface $logger)
     {
         parent::initController($request, $response, $logger);
-        if (! session()->get('adminId')) {
-            redirect()->to(site_url('auth/login'))->send();
-            exit;
-        }
+        $this->ensureAdmin();
         $this->reportModel = model(ReportModel::class);
     }
 
@@ -45,5 +44,14 @@ class Reports extends SecureController
         ];
 
         return $this->page(array_merge(['page' => 'admin/dashboard', 'section' => 'list'], $data));
+    }
+
+    public function getUserReports()
+    {
+        return $this->response->setJSON([
+            'total_user' => $this->reportModel->total_user(),
+            'blocked_user' => $this->reportModel->blocked_user(),
+            'online_user' => $this->reportModel->online_user(),
+        ]);
     }
 }

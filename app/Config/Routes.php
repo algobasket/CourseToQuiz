@@ -63,12 +63,16 @@ $routes->match(['GET', 'POST'], 'courses/(:segment)', 'Courses::$1');
 
 $routes->get('logout', 'Logout::index');
 
-$routes->group('admin', ['namespace' => 'App\Controllers\Admin'], static function ($routes) {
+$adminControllers = ['category', 'courses', 'quiz', 'question', 'answer', 'user', 'payment', 'subscription', 'setting', 'reports'];
+$routes->group('admin', ['namespace' => 'App\Controllers\Admin'], static function ($routes) use ($adminControllers) {
     $routes->get('welcome', 'Welcome::index');
     $routes->get('logout', 'Logout::index');
-    foreach (['category', 'courses', 'quiz', 'question', 'answer', 'user', 'payment', 'subscription', 'setting', 'reports'] as $ctrl) {
-        $routes->match(['GET', 'POST'], $ctrl, ucfirst($ctrl) . '::index');
-        $routes->match(['GET', 'POST'], $ctrl . '/(:segment)', ucfirst($ctrl) . '::$1');
-        $routes->match(['GET', 'POST'], $ctrl . '/(:segment)/(:segment)', ucfirst($ctrl) . '::$1/$2');
+    foreach ($adminControllers as $ctrl) {
+        $class = ucfirst($ctrl);
+        $routes->match(['GET', 'POST'], $ctrl, "$class::index");
+        $routes->match(['GET', 'POST'], $ctrl . '/(:segment)', "$class::$1");
+        $routes->match(['GET', 'POST'], $ctrl . '/(:segment)/(:segment)', "$class::$1/$2");
+        $routes->match(['GET', 'POST'], $ctrl . '/(:segment)/(:segment)/(:segment)', "$class::$1/$2/$3");
+        $routes->match(['GET', 'POST'], $ctrl . '/(:segment)/(:segment)/(:segment)/(:segment)', "$class::$1/$2/$3/$4");
     }
 });

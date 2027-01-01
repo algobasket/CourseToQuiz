@@ -11,7 +11,7 @@ class QuizModel extends Model
 
    // Get User Info
     function getAllQuiz(){
-       $q = $this->db->table('quiz')->select('quiz.*,course.course_title')
+       $q = $this->db->table('quiz')->select('quiz.*, course.course_title, course.course_name')
                      ->join('course','course.id = quiz.course_id','left')
                      ->get();
      return $q->getResultArray();
