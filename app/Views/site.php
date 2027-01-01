@@ -13,7 +13,7 @@ $sections = [
         'title' => 'Contact us',
         'lead'  => 'Questions about courses, billing, or your account? Reach the Algobasket team using the details below.',
         'body'  => [
-            'Email: support@algobasket.example (replace with your production address)',
+            'Reach your site administrator by email using the address configured for your deployment.',
             'For membership or certification questions, mention your account email so we can find your profile quickly.',
             'This form is informational only — CourseToQuiz does not send mail from this page yet. Please use your email client to contact us.',
         ],
