@@ -1,0 +1,222 @@
+/* Scoped to homepage only — wrapper class .landing-page */
+.landing-page .landing-hero {
+  position: relative;
+  min-height: 28rem;
+  padding: 4rem 1rem 3rem;
+  text-align: center;
+  color: #fff;
+  background-image: url('../img/school.png');
+  background-size: cover;
+  background-position: center bottom;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.15);
+}
+
+@media (min-width: 768px) {
+  .landing-page .landing-hero {
+    min-height: 32rem;
+    padding: 5rem 1rem 4rem;
+  }
+}
+
+.landing-page .landing-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(13, 45, 80, 0.82), rgba(0, 0, 0, 0.45));
+  z-index: 1;
+}
+
+.landing-page .landing-hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.landing-page .landing-hero__title {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.landing-page .landing-hero__lead {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 1.15rem;
+  margin-bottom: 1.75rem;
+}
+
+.landing-page .landing-hero__actions .btn {
+  margin: 0.35rem 0.25rem;
+  min-width: 10.5rem;
+}
+
+.landing-page .landing-stats {
+  background: #fff;
+  border-bottom: 1px solid #e9ecef;
+  padding: 1.5rem 0;
+  margin-top: -1px;
+}
+
+.landing-page .landing-stat {
+  text-align: center;
+  padding: 0.75rem;
+}
+
+.landing-page .landing-stat__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: #e7f1ff;
+  color: #0d6efd;
+  margin-bottom: 0.5rem;
+  font-size: 1.35rem;
+}
+
+.landing-page .landing-stat__value {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #212529;
+}
+
+.landing-page .landing-stat__label {
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+.landing-page .landing-section {
+  padding: 3.5rem 0;
+}
+
+.landing-page .landing-section--muted {
+  background: #f8f9fa;
+}
+
+.landing-page .landing-section__title {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.landing-page .landing-section__subtitle {
+  color: #6c757d;
+  max-width: 36rem;
+  margin: 0 auto 2rem;
+}
+
+.landing-page .landing-step-card {
+  height: 100%;
+  border: 1px solid #e9ecef;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  background: #fff;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.landing-page .landing-step-card:hover {
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+  color: inherit;
+}
+
+.landing-page .landing-step-card__num {
+  display: inline-block;
+  width: 2rem;
+  height: 2rem;
+  line-height: 2rem;
+  border-radius: 50%;
+  background: #0d6efd;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.landing-page .landing-course-card {
+  height: 100%;
+  border: none;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.landing-page .landing-course-card:hover {
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.12);
+}
+
+.landing-page .landing-course-card__img-wrap {
+  position: relative;
+  height: 10rem;
+  overflow: hidden;
+  background: #dee2e6;
+}
+
+.landing-page .landing-course-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.landing-page .landing-benefit {
+  padding: 1.25rem;
+  height: 100%;
+}
+
+.landing-page .landing-benefit__icon {
+  font-size: 2rem;
+  color: #198754;
+  margin-bottom: 0.75rem;
+}
+
+.landing-page .landing-cta-band {
+  background: linear-gradient(120deg, #0d6efd, #0a58ca);
+  color: #fff;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  border-radius: 0.5rem;
+}
+
+.landing-page .landing-cta-band .btn-light {
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.landing-page .landing-app {
+  position: relative;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  padding: 2.5rem 1.5rem;
+  color: #fff;
+  background-image: url('../img/mobile-app.png');
+  background-size: cover;
+  background-position: center top;
+}
+
+.landing-page .landing-app__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  z-index: 1;
+}
+
+.landing-page .landing-app__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.landing-page .landing-app__stores img {
+  max-height: 52px;
+  width: auto;
+  margin: 0.5rem 0.75rem 0 0;
+}
+
+.landing-page .landing-empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #6c757d;
+}

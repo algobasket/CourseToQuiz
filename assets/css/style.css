@@ -27,6 +27,21 @@ hr.style13 {
     width: 100%;
     height:530px
 }
+.bgImageJumbotron.image-container .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+.bgImageJumbotron.image-container .container {
+  z-index: 2;
+}
+.jumbotron-heading {
+  color: #fff;
+}
 .href-normal{
   text-decoration:none !important;
   color:#fff !important

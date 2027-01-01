@@ -33,6 +33,7 @@ class Home extends BaseController
 
         return view('template/content', [
             'page' => 'landing',
+            'load_landing_css' => true,
             'courses' => $courses,
             'total_course' => $this->reportModel->total_course(),
             'total_quiz' => $this->reportModel->total_quiz(),

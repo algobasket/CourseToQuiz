@@ -17,6 +17,9 @@
 
     <!-- Custom css -->
     <link href="<?php echo base_url();?>assets/css/style.css" rel="stylesheet">
+    <?php if (! empty($load_landing_css)) : ?>
+    <link href="<?php echo base_url();?>assets/css/landing-home.css" rel="stylesheet">
+    <?php endif; ?>
     <link rel="stylesheet" href="<?php echo base_url();?>assets/vegas/vegas.min.css">
     <style>
       .btn{
