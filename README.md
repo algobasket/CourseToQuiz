@@ -1,109 +1,245 @@
-# Course To Quiz (Web App)
+# CourseToQuiz
 
-This webapp is an online platform to learn about various courses and also give fun quiz about the course.
+CourseToQuiz is an Algobasket learning platform. Learners browse courses, practice with quizzes, take graded quizzes, and review membership options. Administrators manage the catalog, question bank, users, subscriptions, payments, and site settings.
 
-![alt text](https://raw.githubusercontent.com/algobasket/CourseToQuiz/master/background.png) 
+![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4)
+![CodeIgniter 4.7.7](https://img.shields.io/badge/CodeIgniter-4.7.7-EF4223)
+![Bootstrap 5.3.9](https://img.shields.io/badge/Bootstrap-5.3.9-7952B3)
+![License MIT](https://img.shields.io/badge/license-MIT-2ea44f)
 
-## Features & Functionalities
+---
 
-* Login (email and password)
+## What the app does
 
-* Only Admins can Add/update/delete questions to database
+| Area | What you can do |
+| --- | --- |
+| **Browse courses** | Search the catalog, filter by category, and open a course page with quiz counts and sample questions. |
+| **Practice and graded quizzes** | Choose a level and question count, then start a practice quiz or a graded quiz. Practice stays informal. The quiz page notes that membership may be required for graded attempts. |
+| **Learner account** | Register or sign in, then use the dashboard for quiz history, saved courses, bookmarks, exams, and certifications. |
+| **Membership** | View the seeded Basic Plan and its listed features. Sign-in is required to continue. Online checkout is not enabled yet. |
+| **Admin** | Sign in as an administrator to manage categories, courses, quizzes, options, questions, users, subscribers, plans, payments, and settings. |
 
-* Users, after login, will be presented with the quiz options to choose
+Public pages include About, Contact, FAQ, and the legal pages linked in the site footer.
 
-** The options will include i) Number of Question ii) Domain (multiselect option)
+---
 
-* Based on the selection, users will be presented with questions one by one. Ex: If the user has chosen Number
- of Questions: 25 and Domain: Project Management, 25 random questions will be fetched from the database from the
- Project Management domain and the user will be presented the screen to take up the quiz test,
+## Tech stack
 
-* "Next" button will pose the next question and "Previous" Button will traverse to the previous question.
- "Show Answer" button should reveal the answer to the user. "Explanation" button will display the explanation
- related to the question from the database. "Submit" button will submit the options and the answers are compared
-in the database and the result will be displayed to the user.
+Versions below are taken from this repository.
 
-* Users quiz history will be saved in db and everytime the user logins, his history can be viewed by him in his dashboard
+| Layer | Version / detail | Source |
+| --- | --- | --- |
+| Framework | CodeIgniter **4.7.7** | `composer.lock` (`codeigniter4/framework` `v4.7.7`) |
+| Language | PHP **8.2+** | `composer.json` (`"php": "^8.2"`) and `public/index.php` |
+| UI | Bootstrap **5.3.9** | `public/assets/css/bootstrap.min.css` and `public/assets/js/bootstrap.min.js` |
+| Scripts | jQuery **2.1.4** | `public/assets/js/jquery.min.js` (kept for existing page scripts) |
+| Database | MariaDB or MySQL, database `course2quiz` | `env.local.example` and `database/setup_course2quiz.sql` |
+| Auth | Email and password (MD5 hashes, carried over from the CodeIgniter 3 app) | `app/Controllers/Auth.php` |
 
-* Number of visitors to the website is to be tracked
+Composer also requires the `intl` and `mbstring` PHP extensions through the framework package.
 
-* The website will have technical discussion panel, where users can ask questions and others can comment/reply
+---
 
-## Getting Started
+## Requirements
 
-These instructions will get you a copy of the project up and running on your local machine for development and testing purposes. See deployment for notes on how to deploy the project on a live system.
+- PHP 8.2 or newer, with `intl`, `mbstring`, and MySQLi
+- Composer
+- MariaDB or MySQL
+- A web server whose document root is `public/`, or PHP's built-in server pointed at `public/`
 
-### Prerequisites
+---
 
-What things you need to install the software and how to install them
+## Setup
 
-```
-Apache 2.4
-PHP 7.2
-MYSQL 5.7
-```
+### 1. Install dependencies
 
-### Installing
-
-A step by step series of process that tell you how to get a development env running
-
-```
-git clone https://github.com/algobasket/CourseToQuiz.git .
-```
-
-Go to application/config/database.php and do the changes below
-
-```
-	'username' => 'YOUR MYSQL USERNAME',
-	'password' => 'YOUR MYSQL PASSWORD',
-	'database' => 'YOUR MYSQL DATABASE NAME',
-```
-Then open your terminal and go to cloned folder
-```
-cd CourseToQuiz
-php -S localhost:8001  (It will run your server)
-
-```
-you can access it in your browser http://localhost:8001
-
-## Deployment To Production
-
-```
-SSH to your server - ssh user@<Your IP or domain> Then Password
-```
-Go to www/html/<To Your Domain Folder>
-
-```
-cd www/html/<To Your Domain Folder>
-git clone https://github.com/algobasket/CourseToQuiz.git .
+```bash
+composer install
 ```
 
+### 2. Create the environment file
 
-## Built With
+`.env` is gitignored. Copy the local example and adjust values if your port, host, or database credentials differ:
 
-* [Codeigniter-3](http://www.codeigniter.com/) - The web framework used
-* [MYSQL](https://mysql.com/) - Database
-* [Angular](https://angular/) - Used for frontend javascript framework
+```bash
+cp env.local.example .env
+```
 
-## Contributing
+Local defaults in `env.local.example`:
 
-Please read [CONTRIBUTING.md](https://gist.github.com/algobasket/b24679402957c63ec426) for details on our code of conduct, and the process for submitting pull requests to us.
+| Setting | Value |
+| --- | --- |
+| `app.baseURL` | `http://127.0.0.1:8001/` |
+| `database.default.hostname` | `127.0.0.1` |
+| `database.default.database` | `course2quiz` |
+| `database.default.username` / `password` | `root` / `root` |
+| `database.default.DBDriver` | `MySQLi` |
+| `database.default.port` | `3306` |
 
-## Versioning
+Set `app.baseURL` to the URL you actually open, including the port. The committed `env` file is CodeIgniter's commented template, not the local app defaults.
 
-We use [SemVer](http://semver.org/) for versioning. For the versions available, see the [tags on this repository](https://github.com/algobasket/CourseToQuiz/tags).
+Make sure the web server can write to `writable/` (cache, logs, session, and uploads).
 
-## Authors
+### 3. Create and seed the database
 
-* **Kripanidhi ** - *Initial work* - [CourseToQuiz](https://github.com/algobasket/CourseToQuiz/)
+For a new local database:
 
-See also the list of [contributors](https://github.com/algobasket/CourseToQuiz/contributors) who participated in this project.
+```bash
+mariadb -u root -proot < database/setup_course2quiz.sql
+```
+
+`database/setup_course2quiz.sql` creates `course2quiz`, the application tables, demo accounts, and the demo catalog. Use `mysql` instead of `mariadb` if that is the client installed on your machine. If the database user is not `root` / `root`, pass the credentials you put in `.env`.
+
+For an existing `course2quiz` database, do not re-import the full setup file. Apply the non-destructive patches instead:
+
+```bash
+mariadb -u root -proot course2quiz < database/patches/seed_catalog_expansion.sql
+mariadb -u root -proot course2quiz < database/patches/restore_demo_practice_questions.sql
+```
+
+- `seed_catalog_expansion.sql` adds missing categories, courses, questions, and options without dropping users or quiz attempts.
+- `restore_demo_practice_questions.sql` adds practice (`real_or_test = 0`) rows when only graded questions exist, and copies their options.
+
+### 4. Run the app
+
+The document root must be **`public/`**. Omit a custom router so `/assets/*` is served as static files.
+
+```bash
+php -S 0.0.0.0:8001 -t public
+```
+
+Open [http://127.0.0.1:8001](http://127.0.0.1:8001).
+
+Apache and nginx should point at `public/` as well. `public/.htaccess` rewrites requests that are not real files to `index.php`.
+
+---
+
+## Demo accounts
+
+These accounts are inserted by `database/setup_course2quiz.sql`. Passwords are stored as MD5 hashes.
+
+| Role | Email | Password | After sign-in |
+| --- | --- | --- | --- |
+| Learner | `demo@example.com` | `password123` | `/welcome` |
+| Admin | `admin@example.com` | `admin123` | `/admin/welcome` |
+
+Sign in at `/auth/login`. New registrations create learner accounts only.
+
+---
+
+## Demo catalog
+
+`database/setup_course2quiz.sql` currently seeds **9 categories**, **15 courses**, **150 question rows** (75 practice and 75 graded; the landing page counts **75** unique questions), and **450** answer options. Each course has five practice and graded question pairs.
+
+| Category | Courses |
+| --- | --- |
+| Linux Administration | Linux Admin Basics, Shell Scripting Fundamentals |
+| Web Development | Web Development Basics, HTML & CSS Essentials, JavaScript Foundations |
+| Databases | SQL Fundamentals, Database Design Basics |
+| Networking | TCP/IP Essentials, Network Security Basics |
+| Cloud | AWS Cloud Intro, Docker & Containers |
+| Cybersecurity | Cybersecurity Fundamentals |
+| Blockchain | Blockchain Fundamentals |
+| Artificial Intelligence | AI & Machine Learning Intro |
+| Cryptocurrency | Cryptocurrency Essentials |
+
+The same catalog is added by `database/patches/seed_catalog_expansion.sql` when those rows are missing.
+
+The seeded membership row is **Basic Plan**, **9.99 USD** per month, with features **10 Real Quiz**, **Unlimited Test Quiz**, **Preparation Notes**, and **Video Notes**. The membership page states that checkout appears when billing is enabled.
+
+---
+
+## Main routes
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Landing page |
+| `/browse-course` | Course catalog and search |
+| `/browse-quiz` | Quiz catalog |
+| `/show-course/{slug}` | Course detail |
+| `/show-quiz/{slug}` | Practice and graded quiz start |
+| `/start-quiz` | Signed-in quiz session |
+| `/membership-plan` | Membership plan |
+| `/auth/login`, `/auth/register`, `/auth/forgot` | Account access |
+| `/welcome` | Learner dashboard |
+| `/my-course`, `/my-quiz`, `/my-bookmark`, `/my-exam`, `/my-certification` | Learner lists |
+| `/about`, `/contact`, `/faq` | Public information pages |
+| `/admin/welcome` | Admin dashboard |
+
+---
+
+## Admin area
+
+Administrators use `/auth/login`. A successful admin sign-in opens `/admin/welcome`.
+
+The admin layout has a shared top bar, a sidebar, and a left menu on small screens. The dashboard shows live user, course, question, quiz, and payment totals, and links to the user, quiz, course, and payments reports.
+
+| Screen | Route |
+| --- | --- |
+| Dashboard | `/admin/welcome` |
+| Category | `/admin/category` |
+| Courses | `/admin/courses` |
+| Quiz | `/admin/quiz` |
+| Options | `/admin/answer` |
+| Question Bank | `/admin/question` |
+| Users | `/admin/user` |
+| Paid Subscribers | `/admin/subscription/paid_subscribers` |
+| Subscription Plan | `/admin/subscription/plans` |
+| Payment | `/admin/payment` |
+| Setting | `/admin/setting` (site, payment, maintenance, quiz, and social settings) |
+
+Admin pages use the admin layout only. Public pages keep the public layout even when an administrator is signed in.
+
+---
+
+## Optional sign-in providers
+
+### Google
+
+Add credentials to `.env`. Do not commit real values.
+
+```ini
+google.clientId = your-google-oauth-client-id
+google.clientSecret = your-google-oauth-client-secret
+```
+
+The local redirect URI is `http://127.0.0.1:8001/auth/googleCallback`. Match it to `app.baseURL`. When these values are empty, the login page still shows a Google button with a notice that sign-in is not configured. Email and password login continues to work.
+
+### Facebook
+
+Facebook login reads `setting` rows named `facebook-local`, or `facebook-live` on `course2quiz.algobasket.com`. Those rows are not part of the demo seed. When credentials are missing, Facebook login returns to the login page instead of failing.
+
+Password-reset email is not configured in the default local setup. `/auth/forgot` tells a registered user that reset mail is unavailable.
+
+---
+
+## Project structure
+
+```text
+app/
+  Config/          Routes, database, and app settings
+  Controllers/     Public, auth, quiz, and admin controllers
+  Controllers/Admin/
+  Models/          Catalog, quiz, user, payment, and report queries
+  Views/           Public pages, learner pages, and admin screens
+  Views/template/  Public and admin layout
+database/
+  setup_course2quiz.sql
+  patches/         Non-destructive catalog and practice-question updates
+public/            Document root
+  assets/          CSS, JavaScript, and images, including Bootstrap 5.3.9
+  index.php        Front controller
+writable/          Cache, logs, sessions, and uploads
+env                CodeIgniter environment template
+env.local.example  Local development defaults
+composer.json
+spark              CodeIgniter CLI
+```
+
+---
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details
+This project is released under the MIT License. See [LICENSE](LICENSE).
 
-## Donate
-
-* BTC : 36uSLDtaiBaRrQxgRdC3qdtevLhANBHfd6
-* PAYPAL : https://paypal.me/algobasket
+CourseToQuiz is published by **Algobasket Production**. The public site footer credits Algobasket Production.

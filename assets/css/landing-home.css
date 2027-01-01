@@ -1,0 +1,390 @@
+/* Scoped to homepage only — wrapper class .landing-page */
+.landing-page {
+  overflow-x: hidden;
+}
+
+.landing-page .landing-hero {
+  position: relative;
+  min-height: 28rem;
+  padding: 4rem 1rem 3rem;
+  text-align: center;
+  color: #fff;
+  background-image: url('../img/school.png');
+  background-size: cover;
+  background-position: center bottom;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.15);
+}
+
+@media (min-width: 768px) {
+  .landing-page .landing-hero {
+    min-height: 32rem;
+    padding: 5rem 1rem 4rem;
+  }
+}
+
+.landing-page .landing-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(13, 45, 80, 0.82), rgba(0, 0, 0, 0.45));
+  z-index: 1;
+}
+
+.landing-page .landing-hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.landing-page .landing-hero__title {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.landing-page .landing-hero__lead {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 1.15rem;
+  margin-bottom: 1.75rem;
+}
+
+.landing-page .landing-hero__search {
+  max-width: 40rem;
+}
+
+.landing-page .landing-hero__search .form-control:focus {
+  box-shadow: none;
+}
+
+.landing-page .landing-hero__actions .btn {
+  margin: 0.35rem 0.25rem;
+  min-width: 10.5rem;
+}
+
+.landing-page .landing-category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid #e9ecef;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.landing-page .landing-category-card:hover {
+  border-color: #0d6efd;
+  box-shadow: 0 0.5rem 1rem rgba(13, 110, 253, 0.12);
+  color: inherit;
+}
+
+.landing-page .landing-category-card__icon {
+  font-size: 1.5rem;
+  color: #0d6efd;
+  margin-bottom: 0.5rem;
+}
+
+.landing-page .landing-category-card__title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.landing-page .landing-stats {
+  position: relative;
+  z-index: 3;
+  margin-top: -2.15rem;
+  padding: 0 0 0.35rem;
+  background: linear-gradient(to bottom, transparent 2.15rem, #f8f9fa 2.15rem);
+}
+
+.landing-page .landing-stats__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing-page .landing-stat {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0.9rem 1.05rem 0.9rem 1.15rem;
+  text-align: left;
+  background: #fff;
+  border: 1px solid rgba(15, 39, 68, 0.08);
+  border-radius: 1rem;
+  box-shadow: 0 0.65rem 1.45rem rgba(15, 39, 68, 0.11);
+}
+
+.landing-page .landing-stat::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+}
+
+.landing-page .landing-stat--courses::before {
+  background: #0d6efd;
+}
+
+.landing-page .landing-stat--questions::before {
+  background: #198754;
+}
+
+.landing-page .landing-stat--members::before {
+  background: #4c5fd5;
+}
+
+.landing-page .landing-stat__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 3.05rem;
+  height: 3.05rem;
+  border-radius: 0.85rem;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.landing-page .landing-stat--courses .landing-stat__icon {
+  background: #e8f1ff;
+  color: #0b5ed7;
+}
+
+.landing-page .landing-stat--questions .landing-stat__icon {
+  background: #e7f6ee;
+  color: #157347;
+}
+
+.landing-page .landing-stat--members .landing-stat__icon {
+  background: #eef0ff;
+  color: #3d4db7;
+}
+
+.landing-page .landing-stat__copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.12rem;
+}
+
+.landing-page .landing-stat__value {
+  display: block;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #12263f;
+  font-variant-numeric: tabular-nums;
+}
+
+.landing-page .landing-stat__label {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #3e4c5e;
+}
+
+@media (min-width: 768px) {
+  .landing-page .landing-stats {
+    margin-top: -2.85rem;
+    padding-bottom: 0.5rem;
+    background: linear-gradient(to bottom, transparent 2.85rem, #f8f9fa 2.85rem);
+  }
+
+  .landing-page .landing-stats__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .landing-page .landing-stat {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.7rem;
+    padding: 1.35rem 1.15rem 1.2rem;
+    text-align: center;
+  }
+
+  .landing-page .landing-stat::before {
+    inset: 0 0 auto 0;
+    width: auto;
+    height: 4px;
+  }
+
+  .landing-page .landing-stat__icon {
+    width: 3.25rem;
+    height: 3.25rem;
+    font-size: 1.4rem;
+  }
+
+  .landing-page .landing-stat__copy {
+    align-items: center;
+  }
+
+  .landing-page .landing-stat__value {
+    font-size: 2.2rem;
+  }
+
+  .landing-page .landing-stat__label {
+    font-size: 0.98rem;
+  }
+}
+
+.landing-page .landing-section {
+  padding: 3.5rem 0;
+}
+
+.landing-page .landing-section--muted {
+  background: #f8f9fa;
+}
+
+.landing-page .landing-section__title {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.landing-page .landing-section__subtitle {
+  color: #6c757d;
+  max-width: 36rem;
+  margin: 0 auto 2rem;
+}
+
+.landing-page .landing-step-card {
+  height: 100%;
+  border: 1px solid #e9ecef;
+  border-radius: 0.5rem;
+  padding: 1.5rem 1.5rem 1.35rem;
+  background: #fff;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.landing-page .landing-step-card:hover {
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+  color: inherit;
+}
+
+.landing-page .landing-step-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #0d6efd;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.landing-page .landing-step-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  width: 100%;
+}
+
+.landing-page .landing-hero__hint {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.landing-page .landing-course-card {
+  height: 100%;
+  border: none;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.landing-page .landing-course-card:hover {
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.12);
+}
+
+.landing-page .landing-course-card__img-wrap {
+  overflow: hidden;
+  background: #dee2e6;
+}
+
+.landing-page .landing-course-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.landing-page .landing-benefit {
+  padding: 1.25rem;
+  height: 100%;
+}
+
+.landing-page .landing-benefit__icon {
+  font-size: 2rem;
+  color: #198754;
+  margin-bottom: 0.75rem;
+}
+
+.landing-page .landing-cta-band {
+  background: linear-gradient(120deg, #0d6efd, #0a58ca);
+  color: #fff;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  border-radius: 0.5rem;
+}
+
+.landing-page .landing-cta-band .btn-light {
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.landing-page .landing-app {
+  position: relative;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  padding: 2.5rem 1.5rem;
+  color: #fff;
+  background-image: url('../img/mobile-app.png');
+  background-size: cover;
+  background-position: center top;
+}
+
+.landing-page .landing-app__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  z-index: 1;
+}
+
+.landing-page .landing-app__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.landing-page .landing-app__stores img {
+  max-height: 52px;
+  width: auto;
+  margin: 0.5rem 0.75rem 0 0;
+}
+
+.landing-page .landing-empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #6c757d;
+}
