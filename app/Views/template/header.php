@@ -14,6 +14,9 @@
     <?php if (! empty($load_landing_css)) : ?>
     <link href="<?php echo base_url(); ?>assets/css/landing-home.css" rel="stylesheet">
     <?php endif; ?>
+    <?php if ((service('uri')->getSegment(1) ?? '') === 'membership-plan') : ?>
+    <link href="<?php echo base_url(); ?>assets/css/membership.css" rel="stylesheet">
+    <?php endif; ?>
     <link rel="stylesheet" href="<?php echo base_url(); ?>assets/vegas/vegas.min.css">
   </head>
   <body class="site-layout">
