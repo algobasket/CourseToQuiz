@@ -19,6 +19,9 @@ CATEGORIES = [
     ("Networking", "networking"),
     ("Cloud", "cloud"),
     ("Cybersecurity", "cybersecurity"),
+    ("Blockchain", "blockchain"),
+    ("Artificial Intelligence", "ai"),
+    ("Cryptocurrency", "crypto"),
 ]
 
 # (title, slug, category_name)
@@ -35,6 +38,9 @@ COURSES = [
     ("AWS Cloud Intro", "awscloudintro", "cloud"),
     ("Docker & Containers", "dockercontainers", "cloud"),
     ("Cybersecurity Fundamentals", "cybersecurityfundamentals", "cybersecurity"),
+    ("Blockchain Fundamentals", "blockchainfundamentals", "blockchain"),
+    ("AI & Machine Learning Intro", "aimlintro", "ai"),
+    ("Cryptocurrency Essentials", "cryptoessentials", "crypto"),
 ]
 
 # Per course: list of (question, level, [(option, is_answer), ...])
@@ -363,6 +369,87 @@ QUESTIONS_BY_SLUG: dict[str, list[tuple[str, str, list[tuple[str, int]]]]] = {
             [("Known weaknesses", 1), ("Guaranteed exploits only", 0), ("Employee passwords in clear text", 0)],
         ),
     ],
+    "blockchainfundamentals": [
+        (
+            "What is a blockchain at a high level?",
+            "easy",
+            [("A distributed ledger of linked records", 1), ("A single-company SQL database", 0), ("A browser cache", 0)],
+        ),
+        (
+            "What links one block to the previous block?",
+            "easy",
+            [("The previous block's hash", 1), ("The next miner name", 0), ("A random UUID only", 0)],
+        ),
+        (
+            "What is a common role of mining in proof-of-work chains?",
+            "medium",
+            [("Validating transactions and securing the network", 1), ("Printing paper money", 0), ("Deleting history", 0)],
+        ),
+        (
+            "What is a smart contract?",
+            "medium",
+            [("Self-executing code on a blockchain", 1), ("A legal PDF attachment", 0), ("An email template", 0)],
+        ),
+        (
+            "Immutability in a blockchain context means what?",
+            "easy",
+            [("Past records are extremely hard to alter", 1), ("Data expires every hour", 0), ("Anyone can erase all blocks", 0)],
+        ),
+    ],
+    "aimlintro": [
+        (
+            "What does ML stand for?",
+            "easy",
+            [("Machine Learning", 1), ("Manual Logic", 0), ("Managed Linux", 0)],
+        ),
+        (
+            "Supervised learning typically uses what kind of data?",
+            "easy",
+            [("Labeled examples", 1), ("Only unlabeled noise", 0), ("Encrypted hashes only", 0)],
+        ),
+        (
+            "What is overfitting?",
+            "medium",
+            [("The model memorizes training data and generalizes poorly", 1), ("The model always under-trains", 0), ("The dataset is too small to open", 0)],
+        ),
+        (
+            "Neural networks are loosely inspired by what?",
+            "easy",
+            [("Biological neurons", 1), ("Fiber-optic cables", 0), ("Spreadsheet formulas", 0)],
+        ),
+        (
+            "What is an inference step in ML?",
+            "medium",
+            [("Using a trained model to make predictions", 1), ("Deleting the training set", 0), ("Reinstalling the OS", 0)],
+        ),
+    ],
+    "cryptoessentials": [
+        (
+            "Under what pseudonym was Bitcoin introduced?",
+            "easy",
+            [("Satoshi Nakamoto", 1), ("Alan Turing", 0), ("Vitalik Buterin", 0)],
+        ),
+        (
+            "A cryptocurrency wallet primarily stores what?",
+            "easy",
+            [("Cryptographic keys", 1), ("Physical coins in a vault", 0), ("Plaintext passwords only", 0)],
+        ),
+        (
+            "Your public key or address is mainly used to do what?",
+            "easy",
+            [("Receive funds", 1), ("Mine blocks without software", 0), ("Shut down the network", 0)],
+        ),
+        (
+            "What does the term altcoin mean?",
+            "medium",
+            [("An alternative cryptocurrency besides Bitcoin", 1), ("A coin made only of aluminum", 0), ("A expired stock ticker", 0)],
+        ),
+        (
+            "What records Bitcoin ownership transfers?",
+            "medium",
+            [("The public distributed ledger", 1), ("A single private spreadsheet", 0), ("DNS TXT records only", 0)],
+        ),
+    ],
 }
 
 PALETTES = [
@@ -378,6 +465,9 @@ PALETTES = [
     "#5c4d7d",
     "#0f4c5c",
     "#6a040f",
+    "#2b2d42",
+    "#7209b7",
+    "#f77f00",
 ]
 
 

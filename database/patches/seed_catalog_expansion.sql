@@ -19,6 +19,15 @@ WHERE NOT EXISTS (SELECT 1 FROM category WHERE category_name = 'cloud');
 INSERT INTO category (category_title, category_name, parent_id, created, status)
 SELECT 'Cybersecurity', 'cybersecurity', 0, '01-01-2026', 1
 WHERE NOT EXISTS (SELECT 1 FROM category WHERE category_name = 'cybersecurity');
+INSERT INTO category (category_title, category_name, parent_id, created, status)
+SELECT 'Blockchain', 'blockchain', 0, '01-01-2026', 1
+WHERE NOT EXISTS (SELECT 1 FROM category WHERE category_name = 'blockchain');
+INSERT INTO category (category_title, category_name, parent_id, created, status)
+SELECT 'Artificial Intelligence', 'ai', 0, '01-01-2026', 1
+WHERE NOT EXISTS (SELECT 1 FROM category WHERE category_name = 'ai');
+INSERT INTO category (category_title, category_name, parent_id, created, status)
+SELECT 'Cryptocurrency', 'crypto', 0, '01-01-2026', 1
+WHERE NOT EXISTS (SELECT 1 FROM category WHERE category_name = 'crypto');
 
 INSERT INTO course (course_title, course_name, category_id, image_link, created, updated, status)
 SELECT 'Linux Admin Basics', 'linuxadmin', c.id, 'assets/img/course/linuxadmin_thumb.png', '01-01-2026', '01-01-2026', 1
@@ -68,6 +77,18 @@ INSERT INTO course (course_title, course_name, category_id, image_link, created,
 SELECT 'Cybersecurity Fundamentals', 'cybersecurityfundamentals', c.id, 'assets/img/course/cybersecurityfundamentals_thumb.png', '01-01-2026', '01-01-2026', 1
 FROM category c WHERE c.category_name = 'cybersecurity'
 AND NOT EXISTS (SELECT 1 FROM course WHERE course_name = 'cybersecurityfundamentals');
+INSERT INTO course (course_title, course_name, category_id, image_link, created, updated, status)
+SELECT 'Blockchain Fundamentals', 'blockchainfundamentals', c.id, 'assets/img/course/blockchainfundamentals_thumb.png', '01-01-2026', '01-01-2026', 1
+FROM category c WHERE c.category_name = 'blockchain'
+AND NOT EXISTS (SELECT 1 FROM course WHERE course_name = 'blockchainfundamentals');
+INSERT INTO course (course_title, course_name, category_id, image_link, created, updated, status)
+SELECT 'AI & Machine Learning Intro', 'aimlintro', c.id, 'assets/img/course/aimlintro_thumb.png', '01-01-2026', '01-01-2026', 1
+FROM category c WHERE c.category_name = 'ai'
+AND NOT EXISTS (SELECT 1 FROM course WHERE course_name = 'aimlintro');
+INSERT INTO course (course_title, course_name, category_id, image_link, created, updated, status)
+SELECT 'Cryptocurrency Essentials', 'cryptoessentials', c.id, 'assets/img/course/cryptoessentials_thumb.png', '01-01-2026', '01-01-2026', 1
+FROM category c WHERE c.category_name = 'crypto'
+AND NOT EXISTS (SELECT 1 FROM course WHERE course_name = 'cryptoessentials');
 
 UPDATE course co
 INNER JOIN category c ON c.category_name = 'webdev'
@@ -5750,5 +5771,1415 @@ WHERE co.course_name = 'cybersecurityfundamentals'
 AND NOT EXISTS (
   SELECT 1 FROM options o
   WHERE o.question_id = q.id AND o.option_title = 'Employee passwords in clear text'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'What is a blockchain at a high level?', co.id, cat.id, 'easy', 0, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'blockchain'
+WHERE co.course_name = 'blockchainfundamentals'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'What is a blockchain at a high level?'
+    AND q.level = 'easy' AND q.real_or_test = 0
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'A distributed ledger of linked records', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What is a blockchain at a high level?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'A distributed ledger of linked records'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'A single-company SQL database', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What is a blockchain at a high level?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'A single-company SQL database'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'A browser cache', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What is a blockchain at a high level?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'A browser cache'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'What is a blockchain at a high level?', co.id, cat.id, 'easy', 1, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'blockchain'
+WHERE co.course_name = 'blockchainfundamentals'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'What is a blockchain at a high level?'
+    AND q.level = 'easy' AND q.real_or_test = 1
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'A distributed ledger of linked records', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What is a blockchain at a high level?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'A distributed ledger of linked records'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'A single-company SQL database', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What is a blockchain at a high level?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'A single-company SQL database'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'A browser cache', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What is a blockchain at a high level?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'A browser cache'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'What links one block to the previous block?', co.id, cat.id, 'easy', 0, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'blockchain'
+WHERE co.course_name = 'blockchainfundamentals'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'What links one block to the previous block?'
+    AND q.level = 'easy' AND q.real_or_test = 0
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'The previous block''s hash', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What links one block to the previous block?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'The previous block''s hash'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'The next miner name', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What links one block to the previous block?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'The next miner name'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'A random UUID only', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What links one block to the previous block?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'A random UUID only'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'What links one block to the previous block?', co.id, cat.id, 'easy', 1, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'blockchain'
+WHERE co.course_name = 'blockchainfundamentals'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'What links one block to the previous block?'
+    AND q.level = 'easy' AND q.real_or_test = 1
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'The previous block''s hash', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What links one block to the previous block?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'The previous block''s hash'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'The next miner name', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What links one block to the previous block?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'The next miner name'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'A random UUID only', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What links one block to the previous block?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'A random UUID only'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'What is a common role of mining in proof-of-work chains?', co.id, cat.id, 'medium', 0, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'blockchain'
+WHERE co.course_name = 'blockchainfundamentals'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'What is a common role of mining in proof-of-work chains?'
+    AND q.level = 'medium' AND q.real_or_test = 0
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Validating transactions and securing the network', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What is a common role of mining in proof-of-work chains?'
+  AND q.level = 'medium' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Validating transactions and securing the network'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Printing paper money', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What is a common role of mining in proof-of-work chains?'
+  AND q.level = 'medium' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Printing paper money'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Deleting history', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What is a common role of mining in proof-of-work chains?'
+  AND q.level = 'medium' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Deleting history'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'What is a common role of mining in proof-of-work chains?', co.id, cat.id, 'medium', 1, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'blockchain'
+WHERE co.course_name = 'blockchainfundamentals'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'What is a common role of mining in proof-of-work chains?'
+    AND q.level = 'medium' AND q.real_or_test = 1
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Validating transactions and securing the network', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What is a common role of mining in proof-of-work chains?'
+  AND q.level = 'medium' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Validating transactions and securing the network'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Printing paper money', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What is a common role of mining in proof-of-work chains?'
+  AND q.level = 'medium' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Printing paper money'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Deleting history', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What is a common role of mining in proof-of-work chains?'
+  AND q.level = 'medium' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Deleting history'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'What is a smart contract?', co.id, cat.id, 'medium', 0, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'blockchain'
+WHERE co.course_name = 'blockchainfundamentals'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'What is a smart contract?'
+    AND q.level = 'medium' AND q.real_or_test = 0
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Self-executing code on a blockchain', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What is a smart contract?'
+  AND q.level = 'medium' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Self-executing code on a blockchain'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'A legal PDF attachment', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What is a smart contract?'
+  AND q.level = 'medium' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'A legal PDF attachment'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'An email template', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What is a smart contract?'
+  AND q.level = 'medium' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'An email template'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'What is a smart contract?', co.id, cat.id, 'medium', 1, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'blockchain'
+WHERE co.course_name = 'blockchainfundamentals'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'What is a smart contract?'
+    AND q.level = 'medium' AND q.real_or_test = 1
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Self-executing code on a blockchain', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What is a smart contract?'
+  AND q.level = 'medium' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Self-executing code on a blockchain'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'A legal PDF attachment', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What is a smart contract?'
+  AND q.level = 'medium' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'A legal PDF attachment'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'An email template', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'What is a smart contract?'
+  AND q.level = 'medium' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'An email template'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'Immutability in a blockchain context means what?', co.id, cat.id, 'easy', 0, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'blockchain'
+WHERE co.course_name = 'blockchainfundamentals'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'Immutability in a blockchain context means what?'
+    AND q.level = 'easy' AND q.real_or_test = 0
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Past records are extremely hard to alter', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'Immutability in a blockchain context means what?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Past records are extremely hard to alter'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Data expires every hour', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'Immutability in a blockchain context means what?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Data expires every hour'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Anyone can erase all blocks', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'Immutability in a blockchain context means what?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Anyone can erase all blocks'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'Immutability in a blockchain context means what?', co.id, cat.id, 'easy', 1, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'blockchain'
+WHERE co.course_name = 'blockchainfundamentals'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'Immutability in a blockchain context means what?'
+    AND q.level = 'easy' AND q.real_or_test = 1
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Past records are extremely hard to alter', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'Immutability in a blockchain context means what?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Past records are extremely hard to alter'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Data expires every hour', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'Immutability in a blockchain context means what?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Data expires every hour'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Anyone can erase all blocks', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'blockchainfundamentals'
+  AND q.question_title = 'Immutability in a blockchain context means what?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Anyone can erase all blocks'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'What does ML stand for?', co.id, cat.id, 'easy', 0, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'ai'
+WHERE co.course_name = 'aimlintro'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'What does ML stand for?'
+    AND q.level = 'easy' AND q.real_or_test = 0
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Machine Learning', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'What does ML stand for?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Machine Learning'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Manual Logic', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'What does ML stand for?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Manual Logic'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Managed Linux', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'What does ML stand for?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Managed Linux'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'What does ML stand for?', co.id, cat.id, 'easy', 1, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'ai'
+WHERE co.course_name = 'aimlintro'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'What does ML stand for?'
+    AND q.level = 'easy' AND q.real_or_test = 1
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Machine Learning', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'What does ML stand for?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Machine Learning'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Manual Logic', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'What does ML stand for?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Manual Logic'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Managed Linux', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'What does ML stand for?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Managed Linux'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'Supervised learning typically uses what kind of data?', co.id, cat.id, 'easy', 0, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'ai'
+WHERE co.course_name = 'aimlintro'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'Supervised learning typically uses what kind of data?'
+    AND q.level = 'easy' AND q.real_or_test = 0
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Labeled examples', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'Supervised learning typically uses what kind of data?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Labeled examples'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Only unlabeled noise', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'Supervised learning typically uses what kind of data?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Only unlabeled noise'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Encrypted hashes only', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'Supervised learning typically uses what kind of data?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Encrypted hashes only'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'Supervised learning typically uses what kind of data?', co.id, cat.id, 'easy', 1, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'ai'
+WHERE co.course_name = 'aimlintro'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'Supervised learning typically uses what kind of data?'
+    AND q.level = 'easy' AND q.real_or_test = 1
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Labeled examples', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'Supervised learning typically uses what kind of data?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Labeled examples'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Only unlabeled noise', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'Supervised learning typically uses what kind of data?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Only unlabeled noise'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Encrypted hashes only', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'Supervised learning typically uses what kind of data?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Encrypted hashes only'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'What is overfitting?', co.id, cat.id, 'medium', 0, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'ai'
+WHERE co.course_name = 'aimlintro'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'What is overfitting?'
+    AND q.level = 'medium' AND q.real_or_test = 0
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'The model memorizes training data and generalizes poorly', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'What is overfitting?'
+  AND q.level = 'medium' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'The model memorizes training data and generalizes poorly'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'The model always under-trains', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'What is overfitting?'
+  AND q.level = 'medium' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'The model always under-trains'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'The dataset is too small to open', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'What is overfitting?'
+  AND q.level = 'medium' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'The dataset is too small to open'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'What is overfitting?', co.id, cat.id, 'medium', 1, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'ai'
+WHERE co.course_name = 'aimlintro'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'What is overfitting?'
+    AND q.level = 'medium' AND q.real_or_test = 1
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'The model memorizes training data and generalizes poorly', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'What is overfitting?'
+  AND q.level = 'medium' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'The model memorizes training data and generalizes poorly'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'The model always under-trains', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'What is overfitting?'
+  AND q.level = 'medium' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'The model always under-trains'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'The dataset is too small to open', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'What is overfitting?'
+  AND q.level = 'medium' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'The dataset is too small to open'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'Neural networks are loosely inspired by what?', co.id, cat.id, 'easy', 0, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'ai'
+WHERE co.course_name = 'aimlintro'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'Neural networks are loosely inspired by what?'
+    AND q.level = 'easy' AND q.real_or_test = 0
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Biological neurons', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'Neural networks are loosely inspired by what?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Biological neurons'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Fiber-optic cables', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'Neural networks are loosely inspired by what?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Fiber-optic cables'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Spreadsheet formulas', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'Neural networks are loosely inspired by what?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Spreadsheet formulas'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'Neural networks are loosely inspired by what?', co.id, cat.id, 'easy', 1, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'ai'
+WHERE co.course_name = 'aimlintro'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'Neural networks are loosely inspired by what?'
+    AND q.level = 'easy' AND q.real_or_test = 1
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Biological neurons', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'Neural networks are loosely inspired by what?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Biological neurons'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Fiber-optic cables', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'Neural networks are loosely inspired by what?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Fiber-optic cables'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Spreadsheet formulas', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'Neural networks are loosely inspired by what?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Spreadsheet formulas'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'What is an inference step in ML?', co.id, cat.id, 'medium', 0, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'ai'
+WHERE co.course_name = 'aimlintro'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'What is an inference step in ML?'
+    AND q.level = 'medium' AND q.real_or_test = 0
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Using a trained model to make predictions', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'What is an inference step in ML?'
+  AND q.level = 'medium' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Using a trained model to make predictions'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Deleting the training set', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'What is an inference step in ML?'
+  AND q.level = 'medium' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Deleting the training set'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Reinstalling the OS', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'What is an inference step in ML?'
+  AND q.level = 'medium' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Reinstalling the OS'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'What is an inference step in ML?', co.id, cat.id, 'medium', 1, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'ai'
+WHERE co.course_name = 'aimlintro'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'What is an inference step in ML?'
+    AND q.level = 'medium' AND q.real_or_test = 1
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Using a trained model to make predictions', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'What is an inference step in ML?'
+  AND q.level = 'medium' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Using a trained model to make predictions'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Deleting the training set', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'What is an inference step in ML?'
+  AND q.level = 'medium' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Deleting the training set'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Reinstalling the OS', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'aimlintro'
+  AND q.question_title = 'What is an inference step in ML?'
+  AND q.level = 'medium' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Reinstalling the OS'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'Under what pseudonym was Bitcoin introduced?', co.id, cat.id, 'easy', 0, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'crypto'
+WHERE co.course_name = 'cryptoessentials'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'Under what pseudonym was Bitcoin introduced?'
+    AND q.level = 'easy' AND q.real_or_test = 0
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Satoshi Nakamoto', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'Under what pseudonym was Bitcoin introduced?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Satoshi Nakamoto'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Alan Turing', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'Under what pseudonym was Bitcoin introduced?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Alan Turing'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Vitalik Buterin', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'Under what pseudonym was Bitcoin introduced?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Vitalik Buterin'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'Under what pseudonym was Bitcoin introduced?', co.id, cat.id, 'easy', 1, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'crypto'
+WHERE co.course_name = 'cryptoessentials'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'Under what pseudonym was Bitcoin introduced?'
+    AND q.level = 'easy' AND q.real_or_test = 1
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Satoshi Nakamoto', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'Under what pseudonym was Bitcoin introduced?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Satoshi Nakamoto'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Alan Turing', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'Under what pseudonym was Bitcoin introduced?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Alan Turing'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Vitalik Buterin', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'Under what pseudonym was Bitcoin introduced?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Vitalik Buterin'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'A cryptocurrency wallet primarily stores what?', co.id, cat.id, 'easy', 0, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'crypto'
+WHERE co.course_name = 'cryptoessentials'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'A cryptocurrency wallet primarily stores what?'
+    AND q.level = 'easy' AND q.real_or_test = 0
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Cryptographic keys', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'A cryptocurrency wallet primarily stores what?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Cryptographic keys'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Physical coins in a vault', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'A cryptocurrency wallet primarily stores what?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Physical coins in a vault'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Plaintext passwords only', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'A cryptocurrency wallet primarily stores what?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Plaintext passwords only'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'A cryptocurrency wallet primarily stores what?', co.id, cat.id, 'easy', 1, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'crypto'
+WHERE co.course_name = 'cryptoessentials'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'A cryptocurrency wallet primarily stores what?'
+    AND q.level = 'easy' AND q.real_or_test = 1
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Cryptographic keys', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'A cryptocurrency wallet primarily stores what?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Cryptographic keys'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Physical coins in a vault', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'A cryptocurrency wallet primarily stores what?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Physical coins in a vault'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Plaintext passwords only', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'A cryptocurrency wallet primarily stores what?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Plaintext passwords only'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'Your public key or address is mainly used to do what?', co.id, cat.id, 'easy', 0, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'crypto'
+WHERE co.course_name = 'cryptoessentials'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'Your public key or address is mainly used to do what?'
+    AND q.level = 'easy' AND q.real_or_test = 0
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Receive funds', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'Your public key or address is mainly used to do what?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Receive funds'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Mine blocks without software', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'Your public key or address is mainly used to do what?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Mine blocks without software'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Shut down the network', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'Your public key or address is mainly used to do what?'
+  AND q.level = 'easy' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Shut down the network'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'Your public key or address is mainly used to do what?', co.id, cat.id, 'easy', 1, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'crypto'
+WHERE co.course_name = 'cryptoessentials'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'Your public key or address is mainly used to do what?'
+    AND q.level = 'easy' AND q.real_or_test = 1
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Receive funds', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'Your public key or address is mainly used to do what?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Receive funds'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Mine blocks without software', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'Your public key or address is mainly used to do what?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Mine blocks without software'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'Shut down the network', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'Your public key or address is mainly used to do what?'
+  AND q.level = 'easy' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'Shut down the network'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'What does the term altcoin mean?', co.id, cat.id, 'medium', 0, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'crypto'
+WHERE co.course_name = 'cryptoessentials'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'What does the term altcoin mean?'
+    AND q.level = 'medium' AND q.real_or_test = 0
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'An alternative cryptocurrency besides Bitcoin', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'What does the term altcoin mean?'
+  AND q.level = 'medium' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'An alternative cryptocurrency besides Bitcoin'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'A coin made only of aluminum', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'What does the term altcoin mean?'
+  AND q.level = 'medium' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'A coin made only of aluminum'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'A expired stock ticker', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'What does the term altcoin mean?'
+  AND q.level = 'medium' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'A expired stock ticker'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'What does the term altcoin mean?', co.id, cat.id, 'medium', 1, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'crypto'
+WHERE co.course_name = 'cryptoessentials'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'What does the term altcoin mean?'
+    AND q.level = 'medium' AND q.real_or_test = 1
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'An alternative cryptocurrency besides Bitcoin', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'What does the term altcoin mean?'
+  AND q.level = 'medium' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'An alternative cryptocurrency besides Bitcoin'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'A coin made only of aluminum', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'What does the term altcoin mean?'
+  AND q.level = 'medium' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'A coin made only of aluminum'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'A expired stock ticker', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'What does the term altcoin mean?'
+  AND q.level = 'medium' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'A expired stock ticker'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'What records Bitcoin ownership transfers?', co.id, cat.id, 'medium', 0, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'crypto'
+WHERE co.course_name = 'cryptoessentials'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'What records Bitcoin ownership transfers?'
+    AND q.level = 'medium' AND q.real_or_test = 0
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'The public distributed ledger', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'What records Bitcoin ownership transfers?'
+  AND q.level = 'medium' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'The public distributed ledger'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'A single private spreadsheet', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'What records Bitcoin ownership transfers?'
+  AND q.level = 'medium' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'A single private spreadsheet'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'DNS TXT records only', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'What records Bitcoin ownership transfers?'
+  AND q.level = 'medium' AND q.real_or_test = 0
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'DNS TXT records only'
+);
+
+INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)
+SELECT 'What records Bitcoin ownership transfers?', co.id, cat.id, 'medium', 1, '01-01-2026', '01-01-2026', 1
+FROM course co
+INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = 'crypto'
+WHERE co.course_name = 'cryptoessentials'
+AND NOT EXISTS (
+  SELECT 1 FROM questions q
+  WHERE q.course_id = co.id AND q.question_title = 'What records Bitcoin ownership transfers?'
+    AND q.level = 'medium' AND q.real_or_test = 1
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'The public distributed ledger', q.id, 1, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'What records Bitcoin ownership transfers?'
+  AND q.level = 'medium' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'The public distributed ledger'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'A single private spreadsheet', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'What records Bitcoin ownership transfers?'
+  AND q.level = 'medium' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'A single private spreadsheet'
+);
+
+INSERT INTO options (option_title, question_id, is_answer, status)
+SELECT 'DNS TXT records only', q.id, 0, 1
+FROM course co
+INNER JOIN questions q ON q.course_id = co.id
+WHERE co.course_name = 'cryptoessentials'
+  AND q.question_title = 'What records Bitcoin ownership transfers?'
+  AND q.level = 'medium' AND q.real_or_test = 1
+AND NOT EXISTS (
+  SELECT 1 FROM options o
+  WHERE o.question_id = q.id AND o.option_title = 'DNS TXT records only'
 );
 
