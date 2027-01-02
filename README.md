@@ -95,11 +95,13 @@ For an existing `course2quiz` database, do not re-import the full setup file. Ap
 ```bash
 mariadb -u root -proot course2quiz < database/patches/seed_catalog_expansion.sql
 mariadb -u root -proot course2quiz < database/patches/seed_gamedev_courses.sql
+mariadb -u root -proot course2quiz < database/patches/seed_gamedev_more_courses.sql
 mariadb -u root -proot course2quiz < database/patches/restore_demo_practice_questions.sql
 ```
 
 - `seed_catalog_expansion.sql` adds missing categories, courses, questions, and options without dropping users or quiz attempts.
-- `seed_gamedev_courses.sql` adds the Game Development category and its courses, questions, and options when those rows are missing.
+- `seed_gamedev_courses.sql` adds the Game Development category and its first courses, questions, and options when those rows are missing.
+- `seed_gamedev_more_courses.sql` adds the remaining Game Development courses, questions, and options when those rows are missing.
 - `restore_demo_practice_questions.sql` adds practice (`real_or_test = 0`) rows when only graded questions exist, and copies their options.
 
 ### 4. Run the app
@@ -131,7 +133,7 @@ Sign in at `/auth/login`. New registrations create learner accounts only.
 
 ## Demo catalog
 
-`database/setup_course2quiz.sql` currently seeds **10 categories**, **23 courses**, **230 question rows** (115 practice and 115 graded; the landing page counts **115** unique questions), and **690** answer options. Each course has five practice and graded question pairs.
+`database/setup_course2quiz.sql` currently seeds **10 categories**, **39 courses**, **390 question rows** (195 practice and 195 graded; the landing page counts **195** unique questions), and **1170** answer options. Each course has five practice and graded question pairs.
 
 | Category | Courses |
 | --- | --- |
@@ -144,9 +146,9 @@ Sign in at `/auth/login`. New registrations create learner accounts only.
 | Blockchain | Blockchain Fundamentals |
 | Artificial Intelligence | AI & Machine Learning Intro |
 | Cryptocurrency | Cryptocurrency Essentials |
-| Game Development | Unity, Unreal Engine, Lua, Roblox, Game Design Basics, Godot Engine, C# for Game Development, 2D Game Development |
+| Game Development | Unity, Unreal Engine, Lua, Roblox, Game Design Basics, Godot Engine, C# for Game Development, 2D Game Development, Motion Graphics, Computer Graphics, C++ for Gaming, Three.js, Web Games, Mobile Games, Game Physics, Level Design, Pixel Art, Blender for Games, Game Shaders, Game Audio, Multiplayer Games, Phaser, Character Animation, Narrative Design |
 
-`database/patches/seed_catalog_expansion.sql` adds the original nine categories and 15 courses when those rows are missing. `database/patches/seed_gamedev_courses.sql` adds Game Development the same way.
+`database/patches/seed_catalog_expansion.sql` adds the original nine categories and 15 courses when those rows are missing. `database/patches/seed_gamedev_courses.sql` adds the Game Development category and its first eight courses the same way. `database/patches/seed_gamedev_more_courses.sql` adds the other Game Development courses.
 
 The seeded membership row is **Basic Plan**, **9.99 USD** per month, with features **10 Real Quiz**, **Unlimited Test Quiz**, **Preparation Notes**, and **Video Notes**. The membership page states that checkout appears when billing is enabled.
 
