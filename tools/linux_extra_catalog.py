@@ -1,0 +1,197 @@
+"""Extra Linux Administration courses for the demo catalog.
+
+Keep Linux Admin Basics and Shell Scripting Fundamentals in generate_catalog_seed.py.
+This module adds 22 more so the category has 24 courses in total.
+"""
+
+from __future__ import annotations
+
+LINUX_EXTRA_COURSES: list[tuple[str, str, str]] = [
+    ("Linux File System", "linuxfilesystem", "linux"),
+    ("Linux File Permissions", "linuxpermissions", "linux"),
+    ("Linux Users and Groups", "linuxusersgroups", "linux"),
+    ("Linux Process Management", "linuxprocesses", "linux"),
+    ("Linux Package Management", "linuxpackages", "linux"),
+    ("Linux Disk and Storage", "linuxdiskstorage", "linux"),
+    ("Linux System Logs", "linuxsystemlogs", "linux"),
+    ("Linux Networking Commands", "linuxnetcommands", "linux"),
+    ("Linux SSH Access", "linuxsshaccess", "linux"),
+    ("Linux Cron and Scheduling", "linuxcronschedule", "linux"),
+    ("Linux Text Processing", "linuxtextprocessing", "linux"),
+    ("Linux System Services", "linuxservices", "linux"),
+    ("Linux Boot Process", "linuxbootprocess", "linux"),
+    ("Linux Environment Variables", "linuxenvvars", "linux"),
+    ("Linux Archive and Compression", "linuxarchives", "linux"),
+    ("Linux Find and Search", "linuxfindsearch", "linux"),
+    ("Linux Editors Basics", "linuxeditors", "linux"),
+    ("Linux System Monitoring", "linuxsysmonitoring", "linux"),
+    ("Linux Kernel Modules", "linuxkernelmodules", "linux"),
+    ("Linux Swap and Memory", "linuxswapmemory", "linux"),
+    ("Linux Hostname and Time", "linuxhostnametime", "linux"),
+    ("Linux Troubleshooting Basics", "linuxtroubleshoot", "linux"),
+]
+
+LINUX_TRENDING_SLUGS: tuple[str, ...] = (
+    "linuxadmin",
+    "shellscripting",
+    "linuxfilesystem",
+    "linuxpermissions",
+    "linuxprocesses",
+)
+
+LINUX_EXTRA_QUESTIONS: dict[str, list[tuple[str, str, list[tuple[str, int]]]]] = {
+    "linuxfilesystem": [
+        ("What does the Linux file system start from?", "easy", [("The root directory /", 1), ("A drive letter such as C:", 0), ("The home folder only", 0)]),
+        ("Which directory commonly holds user home folders?", "easy", [("/home", 1), ("/boot", 0), ("/proc", 0)]),
+        ("What does /etc mainly store?", "medium", [("System configuration files", 1), ("User downloads only", 0), ("Temporary browser caches", 0)]),
+        ("Why is /proc useful to an administrator?", "medium", [("It exposes process and kernel information as files", 1), ("It stores only old backups", 0), ("It replaces the package manager", 0)]),
+        ("An absolute path begins with what?", "easy", [("A leading slash", 1), ("A relative folder name", 0), ("A file extension", 0)]),
+    ],
+    "linuxpermissions": [
+        ("Linux permission bits describe access for whom?", "easy", [("The owner, the group, and others", 1), ("Only the web browser", 0), ("Only the package manager", 0)]),
+        ("What does the execute bit allow on a directory?", "medium", [("Entering or searching that directory", 1), ("Renaming the kernel", 0), ("Formatting the disk", 0)]),
+        ("Which command changes the owner of a file?", "easy", [("chown", 1), ("chmod", 0), ("pwd", 0)]),
+        ("Why avoid granting world-writable permissions casually?", "medium", [("Any local user could change the file", 1), ("World-writable files cannot be read", 0), ("Permissions do not affect access", 0)]),
+        ("Numeric mode 644 typically means what?", "easy", [("Owner can read and write; others can read", 1), ("Everyone can execute the file", 0), ("The file is deleted", 0)]),
+    ],
+    "linuxusersgroups": [
+        ("Where does Linux commonly store local user account names?", "easy", [("/etc/passwd", 1), ("/etc/hosts", 0), ("/var/log only", 0)]),
+        ("What is a primary group used for?", "medium", [("The default group ownership of files a user creates", 1), ("The hostname of the machine", 0), ("The kernel version", 0)]),
+        ("Which command adds a local user account?", "easy", [("useradd", 1), ("chmod", 0), ("df", 0)]),
+        ("Why disable a departed user's account?", "medium", [("The account should no longer be able to sign in", 1), ("Disabled accounts free all disk space", 0), ("Linux cannot lock an account", 0)]),
+        ("The id command shows what?", "easy", [("User and group identifiers", 1), ("Disk free space", 0), ("Open network ports", 0)]),
+    ],
+    "linuxprocesses": [
+        ("What identifies a running Linux process?", "easy", [("A process ID", 1), ("A file extension", 0), ("A MAC address", 0)]),
+        ("Which command lists running processes?", "easy", [("ps", 1), ("mkdir", 0), ("touch", 0)]),
+        ("What does a parent process usually do when it starts work?", "medium", [("Create child processes", 1), ("Rewrite the bootloader", 0), ("Delete /etc", 0)]),
+        ("Why inspect CPU and memory use before killing a process?", "medium", [("The process may be busy for a valid reason", 1), ("kill always restarts the machine", 0), ("Process lists cannot show resource use", 0)]),
+        ("A background job in a shell continues how?", "easy", [("Without holding the terminal prompt", 1), ("Only after a reboot", 0), ("Only as the root user", 0)]),
+    ],
+    "linuxpackages": [
+        ("A Linux package manager installs software from what?", "easy", [("Configured repositories", 1), ("Only USB printers", 0), ("Only DNS servers", 0)]),
+        ("Why refresh the package index before installing?", "medium", [("The local list of available packages may be stale", 1), ("Refreshing deletes installed software", 0), ("Indexes are unused by package tools", 0)]),
+        ("What does removing a package usually take away?", "easy", [("The installed program files for that package", 1), ("The entire operating system", 0), ("All user home folders", 0)]),
+        ("Why check a package signature or repository trust?", "medium", [("The system should install software from an expected source", 1), ("Signatures change file permissions", 0), ("Repositories cannot be identified", 0)]),
+        ("Dependency resolution means the package tool does what?", "easy", [("Installs other packages the software needs", 1), ("Renames the hostname", 0), ("Formats a disk", 0)]),
+    ],
+    "linuxdiskstorage": [
+        ("The df command reports what?", "easy", [("Free and used space on mounted file systems", 1), ("Open SSH sessions only", 0), ("User passwords", 0)]),
+        ("What does mounting do?", "medium", [("Attaches a file system to a directory", 1), ("Deletes a partition", 0), ("Changes the kernel version", 0)]),
+        ("Why check inode usage as well as disk space?", "medium", [("A file system can run out of inodes while space remains", 1), ("Inodes store only hostnames", 0), ("Disk space and inodes are the same counter", 0)]),
+        ("A block device usually represents what?", "easy", [("A disk or partition", 1), ("A shell variable", 0), ("A DNS record", 0)]),
+        ("Unmounting a file system should happen when?", "easy", [("Before removing a disk that is still in use", 1), ("Before every ls command", 0), ("Only after deleting /home", 0)]),
+    ],
+    "linuxsystemlogs": [
+        ("Linux system logs record what?", "easy", [("Events from the kernel, services, and applications", 1), ("Only desktop wallpapers", 0), ("Only package names", 0)]),
+        ("Why read logs after a service fails to start?", "medium", [("The log often states the error", 1), ("Logs replace configuration files", 0), ("Failed services never write messages", 0)]),
+        ("journalctl is commonly used to do what?", "easy", [("Read systemd journal entries", 1), ("Create user accounts", 0), ("Format a disk", 0)]),
+        ("Why rotate log files?", "medium", [("Old logs should not fill the disk forever", 1), ("Rotation deletes the operating system", 0), ("Logs cannot grow", 0)]),
+        ("A log timestamp helps an administrator do what?", "easy", [("Order events and match them to an incident", 1), ("Change file ownership", 0), ("Assign an IP address", 0)]),
+    ],
+    "linuxnetcommands": [
+        ("Which Linux command is commonly used to test reachability?", "easy", [("ping", 1), ("chmod", 0), ("mkdir", 0)]),
+        ("What does the ip command inspect or change?", "medium", [("Network interfaces, addresses, and routes", 1), ("Only file permissions", 0), ("Only cron jobs", 0)]),
+        ("Why check listening ports on a Linux server?", "easy", [("To see which services are accepting connections", 1), ("To rename the hostname", 0), ("To compress log files", 0)]),
+        ("What does /etc/resolv.conf usually configure?", "medium", [("DNS resolver settings", 1), ("Disk partitions", 0), ("User passwords", 0)]),
+        ("A default route tells Linux where to send what?", "easy", [("Traffic for destinations without a more specific route", 1), ("Only local file copies", 0), ("Only print jobs", 0)]),
+    ],
+    "linuxsshaccess": [
+        ("SSH is used to do what?", "easy", [("Open an encrypted remote shell session", 1), ("Format a local disk", 0), ("Edit CSS files only", 0)]),
+        ("Why prefer SSH keys over a shared password?", "medium", [("A key can authenticate without sending the private key", 1), ("Keys disable encryption", 0), ("Passwords cannot be used on Linux", 0)]),
+        ("Where are a user's authorized SSH public keys often stored?", "easy", [("In ~/.ssh/authorized_keys", 1), ("In /etc/fstab", 0), ("In /boot", 0)]),
+        ("Why restrict which users may log in over SSH?", "medium", [("Remote access should be limited to intended accounts", 1), ("SSH cannot authenticate users", 0), ("Every account must accept remote login", 0)]),
+        ("The ssh command needs what to reach a server?", "easy", [("A host name or address and a user account", 1), ("A local printer queue", 0), ("A spreadsheet file", 0)]),
+    ],
+    "linuxcronschedule": [
+        ("cron is used to do what?", "easy", [("Run commands on a schedule", 1), ("Mount disks by hand", 0), ("Edit file permissions", 0)]),
+        ("A crontab line specifies what?", "medium", [("When a command should run and which command to run", 1), ("Only the hostname", 0), ("Only the kernel version", 0)]),
+        ("Why redirect cron job output?", "easy", [("Scheduled commands may fail without a terminal to show errors", 1), ("cron cannot run commands otherwise", 0), ("Output redirection deletes the schedule", 0)]),
+        ("What does the @reboot cron shortcut mean?", "medium", [("Run the command when the system starts", 1), ("Delete the crontab", 0), ("Reboot after every command", 0)]),
+        ("User crontabs are separate so that what is true?", "easy", [("Each user can schedule that user's own jobs", 1), ("Only root can ever schedule work", 0), ("cron ignores user identity", 0)]),
+    ],
+    "linuxtextprocessing": [
+        ("grep is commonly used to do what?", "easy", [("Find lines that match a pattern", 1), ("Create user accounts", 0), ("Mount a file system", 0)]),
+        ("Why pipe one command into another?", "medium", [("The second command can process the first command's output", 1), ("Pipes delete the source file", 0), ("Linux commands cannot share data", 0)]),
+        ("What does sort do to input lines?", "easy", [("Orders them", 1), ("Encrypts them", 0), ("Deletes them", 0)]),
+        ("Why use cut or awk on structured text?", "medium", [("They can extract selected fields", 1), ("They format disks", 0), ("They change the hostname", 0)]),
+        ("wc -l reports what?", "easy", [("The number of lines", 1), ("The file owner", 0), ("The process ID", 0)]),
+    ],
+    "linuxservices": [
+        ("A Linux system service is what?", "easy", [("A background program managed by the system", 1), ("A user home folder", 0), ("A disk partition only", 0)]),
+        ("Which tool commonly starts and stops services on modern Linux?", "medium", [("systemctl", 1), ("chmod", 0), ("pwd", 0)]),
+        ("Why enable a service?", "easy", [("So it starts automatically at boot", 1), ("So the disk is formatted", 0), ("So all users are deleted", 0)]),
+        ("What should an administrator check if a service is inactive?", "medium", [("Its status and recent logs", 1), ("Only the desktop theme", 0), ("Only the file extension", 0)]),
+        ("Restarting a service does what?", "easy", [("Stops it and starts it again", 1), ("Deletes its package", 0), ("Changes the machine hostname", 0)]),
+    ],
+    "linuxbootprocess": [
+        ("What does the bootloader do?", "easy", [("Loads the Linux kernel", 1), ("Creates user passwords", 0), ("Formats every disk", 0)]),
+        ("Why does the kernel mount a root file system?", "medium", [("The system needs its files before services can start", 1), ("The root file system is unused after boot", 0), ("Bootloaders cannot load a kernel otherwise", 0)]),
+        ("What is the role of an init system such as systemd?", "easy", [("Start and manage system services", 1), ("Replace the CPU", 0), ("Assign MAC addresses only", 0)]),
+        ("Why review boot messages after a failed start?", "medium", [("They can show which step failed", 1), ("Boot messages are only decorative", 0), ("Failed boots never record messages", 0)]),
+        ("A rescue or emergency target is used when?", "easy", [("Normal multi-user startup cannot proceed", 1), ("A user opens a text editor", 0), ("A package index is refreshed", 0)]),
+    ],
+    "linuxenvvars": [
+        ("An environment variable stores what?", "easy", [("A named value available to processes", 1), ("A disk partition", 0), ("A network cable", 0)]),
+        ("What does PATH control?", "medium", [("Where the shell looks for commands", 1), ("The file permission mask only", 0), ("The system clock", 0)]),
+        ("How does a child process receive environment variables?", "easy", [("They are inherited from the parent process", 1), ("They are read only from DNS", 0), ("They are stored only in /boot", 0)]),
+        ("Why avoid putting secrets in a world-readable profile file?", "medium", [("Other users on the system could read them", 1), ("Profile files cannot store text", 0), ("Environment variables are never inherited", 0)]),
+        ("The export command in Bash does what?", "easy", [("Marks a variable for the environment of child processes", 1), ("Deletes the variable", 0), ("Mounts a disk", 0)]),
+    ],
+    "linuxarchives": [
+        ("tar is commonly used to do what?", "easy", [("Combine files into an archive", 1), ("Start a system service", 0), ("Change a hostname", 0)]),
+        ("Why compress an archive?", "medium", [("The stored files can take less space", 1), ("Compression changes file ownership", 0), ("Archives cannot be copied otherwise", 0)]),
+        ("gzip is used for what?", "easy", [("Compressing a file", 1), ("Listing processes", 0), ("Editing crontab entries", 0)]),
+        ("Why list archive contents before extracting?", "medium", [("Extraction may overwrite files or unpack unexpected paths", 1), ("Archives cannot be listed", 0), ("Listing deletes the archive", 0)]),
+        ("A compressed archive should be checked for what before use?", "easy", [("That it extracts to the expected files", 1), ("That it changes the kernel", 0), ("That it assigns an IP address", 0)]),
+    ],
+    "linuxfindsearch": [
+        ("The find command searches for what?", "easy", [("Files and directories that match given tests", 1), ("Only running processes", 0), ("Only DNS records", 0)]),
+        ("Why limit a find search to one directory tree?", "medium", [("A search from / can be slow and noisy", 1), ("find cannot search a single directory", 0), ("Directory trees cannot contain files", 0)]),
+        ("What does locate use to find files quickly?", "easy", [("A previously built file index", 1), ("A live disk format", 0), ("A user password", 0)]),
+        ("Why can locate miss a newly created file?", "medium", [("The index may not have been updated yet", 1), ("locate deletes new files", 0), ("New files cannot be indexed", 0)]),
+        ("find -name matches what?", "easy", [("File names against a pattern", 1), ("Only process IDs", 0), ("Only IP addresses", 0)]),
+    ],
+    "linuxeditors": [
+        ("A Linux text editor is used to change what?", "easy", [("Configuration and other text files", 1), ("The CPU microcode only", 0), ("Network cable labels", 0)]),
+        ("Why keep a backup before editing a critical config file?", "medium", [("A mistaken edit can stop a service", 1), ("Editors cannot save files", 0), ("Backups change file permissions automatically", 0)]),
+        ("In vi or vim, what does insert mode allow?", "easy", [("Typing new text into the file", 1), ("Formatting the disk", 0), ("Starting cron jobs", 0)]),
+        ("Why use a pager such as less to read a file?", "medium", [("Long files can be viewed without editing them", 1), ("Pagers rewrite the file", 0), ("less deletes configuration", 0)]),
+        ("Saving a file in an editor writes what?", "easy", [("The edited text back to storage", 1), ("A new kernel image always", 0), ("A DNS zone", 0)]),
+    ],
+    "linuxsysmonitoring": [
+        ("Linux system monitoring watches what?", "easy", [("CPU, memory, disk, and process activity", 1), ("Only desktop icons", 0), ("Only package descriptions", 0)]),
+        ("What does the uptime command show?", "easy", [("How long the system has been running and recent load", 1), ("The list of installed packages", 0), ("The SSH host key", 0)]),
+        ("Why watch free memory and swap together?", "medium", [("Heavy swapping can mean memory pressure", 1), ("Swap usage never relates to memory", 0), ("Monitoring cannot see memory", 0)]),
+        ("top or a similar tool refreshes what?", "medium", [("A live view of processes and resource use", 1), ("The bootloader configuration", 0), ("The hostname only", 0)]),
+        ("A sudden rise in disk use should prompt an administrator to do what?", "easy", [("Find which files or logs are growing", 1), ("Delete /etc immediately", 0), ("Disable all logging", 0)]),
+    ],
+    "linuxkernelmodules": [
+        ("A kernel module is what?", "easy", [("Code that can be loaded into the running kernel", 1), ("A user password file", 0), ("A shell alias", 0)]),
+        ("Why load a module instead of building every driver into the kernel?", "medium", [("Hardware support can be added when needed", 1), ("Modules replace the kernel", 0), ("Linux cannot use drivers otherwise", 0)]),
+        ("lsmod lists what?", "easy", [("Currently loaded kernel modules", 1), ("Only user accounts", 0), ("Only mounted ISO names", 0)]),
+        ("Why check module dependencies before unloading one?", "medium", [("Another loaded module may still need it", 1), ("Modules cannot depend on each other", 0), ("Unloading always reboots the machine", 0)]),
+        ("modprobe is commonly used to do what?", "easy", [("Load a module and its dependencies", 1), ("Edit a crontab", 0), ("Create a home directory", 0)]),
+    ],
+    "linuxswapmemory": [
+        ("Swap space is used for what?", "easy", [("Holding memory pages when RAM is under pressure", 1), ("Storing the hostname", 0), ("Replacing the package manager", 0)]),
+        ("Why can heavy swap use slow a system?", "medium", [("Disk access is slower than RAM", 1), ("Swap increases CPU clock speed", 0), ("Swap disables all processes", 0)]),
+        ("free -h reports what?", "easy", [("Memory and swap usage in readable units", 1), ("Only open files", 0), ("Only cron schedules", 0)]),
+        ("Why size swap with the workload in mind?", "medium", [("Too little swap can lead to out-of-memory kills", 1), ("Swap size never matters", 0), ("Linux cannot use swap", 0)]),
+        ("The OOM killer may act when what happens?", "easy", [("The system cannot satisfy a memory allocation", 1), ("A user lists a directory", 0), ("A package index is refreshed", 0)]),
+    ],
+    "linuxhostnametime": [
+        ("The hostname identifies what?", "easy", [("The system on a network", 1), ("A single file permission", 0), ("A cron schedule", 0)]),
+        ("Why keep system time accurate?", "medium", [("Logs, certificates, and scheduled jobs depend on the clock", 1), ("Time only affects the desktop wallpaper", 0), ("Linux ignores the clock", 0)]),
+        ("timedatectl can show what?", "easy", [("Local time, time zone, and clock synchronization status", 1), ("Only disk partitions", 0), ("Only package versions", 0)]),
+        ("Why set the correct time zone?", "medium", [("Displayed local time and some schedules depend on it", 1), ("Time zones change file ownership", 0), ("Linux has no time zone setting", 0)]),
+        ("hostnamectl is used to do what?", "easy", [("View or change the system hostname", 1), ("Compress archives", 0), ("List kernel modules", 0)]),
+    ],
+    "linuxtroubleshoot": [
+        ("Linux troubleshooting starts by doing what?", "easy", [("Confirming the symptom and gathering facts", 1), ("Reinstalling the operating system immediately", 0), ("Deleting all logs", 0)]),
+        ("Why check disk space when a service will not write files?", "medium", [("A full file system can cause write failures", 1), ("Disk space never affects services", 0), ("Services cannot write files", 0)]),
+        ("What should be compared after a configuration change?", "easy", [("The new behavior against the previous known-good state", 1), ("Only the desktop theme", 0), ("Only the hostname length", 0)]),
+        ("Why reproduce a problem with one change at a time?", "medium", [("The failing step is easier to identify", 1), ("Multiple changes always fix the issue faster", 0), ("Reproduction is unused on Linux", 0)]),
+        ("A useful troubleshooting note records what?", "easy", [("The symptom, checks performed, and the result", 1), ("Only unrelated passwords", 0), ("Only the office address", 0)]),
+    ],
+}

@@ -57,7 +57,7 @@ class CoursesModel extends Model
         return $this->db->table('course')
             ->select('course.*, category.category_title')
             ->join('category', 'category.id = course.category_id', 'left')
-            ->like('category.category_name', $name, 'both')
+            ->where('category.category_name', $name)
             ->get()
             ->getResultArray();
     }

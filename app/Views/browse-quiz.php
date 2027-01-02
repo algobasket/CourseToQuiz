@@ -1,7 +1,7 @@
 <div class="browse-page">
 <div class="container py-3 py-md-4">
-<nav aria-label="breadcrumb">
-<ol class="breadcrumb browse-breadcrumb mb-0">
+<nav class="public-breadcrumb-nav" aria-label="breadcrumb">
+<ol class="breadcrumb public-breadcrumb browse-breadcrumb">
   <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
   <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>browse-quiz">Quizzes</a></li>
   <?php if (! empty($_GET['category'])) : ?>
@@ -19,6 +19,10 @@
         'browseActive' => 'quiz',
         'categories' => $categories,
         'offcanvasId' => 'browseQuizFilters',
+    ]); ?>
+    <?php echo view('partials/browse-category-heading', [
+        'categories' => $categories,
+        'allLabel'   => 'All quizzes',
     ]); ?>
     <div class="browse-search mb-4">
       <div class="input-group input-group-lg">
@@ -41,14 +45,17 @@
   <?php endforeach ?>
     </div>
     <?php
-    $hasQuiz = false;
+    $quizCardCount = 0;
     foreach ($courses as $c) {
         if (isCourseQuizAvailable($c['id'])) {
-            $hasQuiz = true;
-            break;
+            $quizCardCount++;
         }
     }
-    if (! $hasQuiz) : ?>
+    if ($quizCardCount > 0) :
+    ?>
+      <?php echo view('partials/browse-load-more'); ?>
+    <?php endif; ?>
+    <?php if ($quizCardCount === 0) : ?>
       <p class="text-muted text-center py-5">No quizzes are available yet. Check back after more courses are published.</p>
     <?php endif; ?>
   </div>

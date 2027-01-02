@@ -315,4 +315,18 @@ if (! function_exists('course_detail_image_src')) {
     }
 }
 
+if (! function_exists('is_trending')) {
+    /**
+     * True when a course or category row is marked trending.
+     */
+    function is_trending($row): bool
+    {
+        if (! is_array($row)) {
+            return false;
+        }
+
+        return (int) ($row['trending'] ?? 0) === 1;
+    }
+}
+
  ?>

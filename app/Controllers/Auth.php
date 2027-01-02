@@ -153,49 +153,69 @@ class Auth extends AuthGateController
 
     public function google()
     {
-        $client = new GoogleOAuthClient();
+        $this->rememberGoogleReturnPage();
         if (! GoogleOAuthClient::isConfigured()) {
-            session()->setFlashdata('alert', '<div class="alert alert-warning">Google sign-in is not configured on this server.</div>');
-            return redirect()->to(site_url('auth/login'));
+            return $this->redirectGoogleAuth('<div class="alert alert-warning">Google login is not configured yet.</div>');
         }
+        $client = new GoogleOAuthClient();
         $state = bin2hex(random_bytes(16));
         session()->set('google_oauth_state', $state);
         $url = $client->getAuthorizationUrl($state);
+        if ($url === null) {
+            return $this->redirectGoogleAuth('<div class="alert alert-warning">Google login is not configured yet.</div>');
+        }
 
         return redirect()->to($url);
     }
 
     public function googleCallback()
     {
-        $client = new GoogleOAuthClient();
         if (! GoogleOAuthClient::isConfigured()) {
-            session()->setFlashdata('alert', '<div class="alert alert-warning">Google sign-in is not configured on this server.</div>');
-            return redirect()->to(site_url('auth/login'));
+            return $this->redirectGoogleAuth('<div class="alert alert-warning">Google login is not configured yet.</div>');
         }
+        $client = new GoogleOAuthClient();
         $state = (string) $this->request->getGet('state');
         $expected = (string) session()->get('google_oauth_state');
         session()->remove('google_oauth_state');
         if ($state === '' || $expected === '' || ! hash_equals($expected, $state)) {
-            session()->setFlashdata('alert', '<div class="alert alert-danger">Invalid Google sign-in response. Please try again.</div>');
-            return redirect()->to(site_url('auth/login'));
+            return $this->redirectGoogleAuth('<div class="alert alert-danger">Invalid Google sign-in response. Please try again.</div>');
         }
         $code = (string) $this->request->getGet('code');
         if ($code === '') {
-            session()->setFlashdata('alert', '<div class="alert alert-danger">Google sign-in was cancelled.</div>');
-            return redirect()->to(site_url('auth/login'));
+            return $this->redirectGoogleAuth('<div class="alert alert-danger">Google sign-in was cancelled.</div>');
         }
         $profile = $client->fetchUserFromCode($code);
         if ($profile === null) {
-            session()->setFlashdata('alert', '<div class="alert alert-danger">Could not verify your Google account.</div>');
-            return redirect()->to(site_url('auth/login'));
+            return $this->redirectGoogleAuth('<div class="alert alert-danger">Could not verify your Google account.</div>');
         }
         $user = $this->authModel->googleOAuth($profile);
         if ($user === null) {
-            session()->setFlashdata('alert', '<div class="alert alert-danger">Could not sign in with Google.</div>');
-            return redirect()->to(site_url('auth/login'));
+            return $this->redirectGoogleAuth('<div class="alert alert-danger">Could not sign in with Google.</div>');
         }
 
+        session()->remove('google_oauth_from');
+
         return $this->establishSessionFromUser($user);
+    }
+
+    protected function rememberGoogleReturnPage(): void
+    {
+        $from = $this->request->getGet('from') === 'register' ? 'register' : 'login';
+        session()->set('google_oauth_from', $from);
+    }
+
+    protected function googleReturnPath(): string
+    {
+        return session()->get('google_oauth_from') === 'register' ? 'auth/register' : 'auth/login';
+    }
+
+    protected function redirectGoogleAuth(string $alertHtml): RedirectResponse
+    {
+        $path = $this->googleReturnPath();
+        session()->remove('google_oauth_from');
+        session()->setFlashdata('alert', $alertHtml);
+
+        return redirect()->to(site_url($path));
     }
 
     protected function establishSessionFromUser(array $userData): RedirectResponse

@@ -17,8 +17,8 @@ $questionTotal = (int) $total_questions;
 ?>
 <div class="public-quiz-page">
   <div class="container public-quiz-page__inner">
-    <nav aria-label="breadcrumb">
-      <ol class="breadcrumb public-breadcrumb mb-3">
+    <nav class="public-breadcrumb-nav" aria-label="breadcrumb">
+      <ol class="breadcrumb public-breadcrumb mb-0">
         <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
         <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>browse-quiz">Quizzes</a></li>
         <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>show-course/<?php echo esc($course_name); ?>"><?php echo esc($course_title); ?></a></li>

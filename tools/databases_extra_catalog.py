@@ -1,0 +1,197 @@
+"""Extra Databases courses for the demo catalog.
+
+Keep SQL Fundamentals and Database Design Basics in generate_catalog_seed.py.
+This module adds 22 more so the category has 24 courses in total.
+"""
+
+from __future__ import annotations
+
+DATABASES_EXTRA_COURSES: list[tuple[str, str, str]] = [
+    ("PostgreSQL Essentials", "postgresqlessentials", "databases"),
+    ("MySQL Administration", "mysqladmin", "databases"),
+    ("SQL Joins and Queries", "sqljoinsqueries", "databases"),
+    ("Database Indexing", "databaseindexing", "databases"),
+    ("Transactions and Locking", "databasetransactions", "databases"),
+    ("Query Optimization", "queryoptimization", "databases"),
+    ("NoSQL Data Stores", "nosqldatastores", "databases"),
+    ("MongoDB Document Basics", "mongodbdocs", "databases"),
+    ("Redis Caching Basics", "rediscaching", "databases"),
+    ("Database Normalization", "databasenormalforms", "databases"),
+    ("Stored Procedures and Views", "proceduresviews", "databases"),
+    ("ACID Properties", "acidproperties", "databases"),
+    ("Database Replication", "databasereplication", "databases"),
+    ("Backup and Recovery", "dbbackuprecovery", "databases"),
+    ("Data Warehousing", "datawarehousing", "databases"),
+    ("ETL Pipeline Basics", "etlpipelines", "databases"),
+    ("SQLite for Applications", "sqliteapps", "databases"),
+    ("Window Functions", "windowfunctions", "databases"),
+    ("Schema Migrations", "schemamigrations", "databases"),
+    ("Connection Pooling", "connectionpooling", "databases"),
+    ("Graph Database Basics", "graphdatabases", "databases"),
+    ("Database Administration", "dbadministration", "databases"),
+]
+
+DATABASES_TRENDING_SLUGS: tuple[str, ...] = (
+    "sqlfundamentals",
+    "databasedesign",
+    "postgresqlessentials",
+    "databaseindexing",
+    "databasetransactions",
+)
+
+DATABASES_EXTRA_QUESTIONS: dict[str, list[tuple[str, str, list[tuple[str, int]]]]] = {
+    "postgresqlessentials": [
+        ("PostgreSQL is primarily what kind of database?", "easy", [("A relational database", 1), ("A spreadsheet only", 0), ("A DNS server", 0)]),
+        ("Which PostgreSQL feature stores structured JSON?", "medium", [("JSONB columns", 1), ("Only text files", 0), ("CSS stylesheets", 0)]),
+        ("What does a PostgreSQL schema group?", "easy", [("Tables and other database objects", 1), ("Only printer queues", 0), ("Browser cookies", 0)]),
+        ("Why use EXPLAIN in PostgreSQL?", "medium", [("To inspect a query plan", 1), ("To rename the database", 0), ("To format a disk", 0)]),
+        ("A PostgreSQL sequence is commonly used for what?", "easy", [("Generating numeric identifiers", 1), ("Sending email", 0), ("Compressing images", 0)]),
+    ],
+    "mysqladmin": [
+        ("MySQL administration commonly includes what?", "easy", [("Users, backups, and server settings", 1), ("Only website colors", 0), ("Only CSS files", 0)]),
+        ("Why create a dedicated MySQL application user?", "medium", [("The app should not use the unrestricted admin account", 1), ("MySQL cannot store tables otherwise", 0), ("User accounts replace indexes", 0)]),
+        ("What does mysqldump typically produce?", "easy", [("A SQL backup of database contents", 1), ("A network cable map", 0), ("A compiled binary", 0)]),
+        ("Why monitor slow queries on MySQL?", "medium", [("They can delay application responses", 1), ("Slow queries increase monitor brightness", 0), ("MySQL deletes slow queries automatically", 0)]),
+        ("A MySQL storage engine controls what?", "easy", [("How table data is stored and locked", 1), ("The office Wi-Fi name", 0), ("The browser theme", 0)]),
+    ],
+    "sqljoinsqueries": [
+        ("An INNER JOIN returns rows that what?", "easy", [("Match in both tables", 1), ("Exist only in a spreadsheet", 0), ("Have no keys at all", 0)]),
+        ("A LEFT JOIN keeps unmatched rows from which side?", "medium", [("The left table", 1), ("Only the right table", 0), ("Neither table", 0)]),
+        ("Why qualify column names in a multi-table query?", "easy", [("The same column name can appear in more than one table", 1), ("SQL cannot read unqualified names ever", 0), ("Joins delete column names", 0)]),
+        ("What does a self join compare?", "medium", [("Rows from a table with other rows in the same table", 1), ("Two unrelated servers only", 0), ("File permissions", 0)]),
+        ("A join condition usually compares what?", "easy", [("Related key columns", 1), ("Monitor sizes", 0), ("Folder icons", 0)]),
+    ],
+    "databaseindexing": [
+        ("A database index is used mainly to do what?", "easy", [("Speed up lookups on chosen columns", 1), ("Encrypt every row", 0), ("Replace the table", 0)]),
+        ("Why can too many indexes slow writes?", "medium", [("Each insert or update may also maintain those indexes", 1), ("Indexes delete new rows", 0), ("Writes ignore indexes entirely", 0)]),
+        ("A composite index covers what?", "easy", [("More than one column in a defined order", 1), ("Only the table name", 0), ("Only backup files", 0)]),
+        ("Why might a query ignore an index?", "medium", [("The planner may find a table scan cheaper for that query", 1), ("Indexes are never used", 0), ("SQL cannot read indexes", 0)]),
+        ("A unique index also enforces what?", "easy", [("No duplicate values in the indexed columns", 1), ("A longer cable", 0), ("A larger font", 0)]),
+    ],
+    "databasetransactions": [
+        ("A database transaction groups statements so they can be what?", "easy", [("Committed or rolled back together", 1), ("Printed only", 0), ("Sent as email", 0)]),
+        ("Row locking helps prevent what?", "medium", [("Conflicting updates to the same row at the same time", 1), ("All reads forever", 0), ("Index creation", 0)]),
+        ("What does COMMIT do to a transaction?", "easy", [("Makes its changes durable", 1), ("Undoes every change", 0), ("Drops the database", 0)]),
+        ("Why can a long transaction cause problems?", "medium", [("It may hold locks and delay other work", 1), ("It always speeds up every query", 0), ("Transactions cannot last more than one statement", 0)]),
+        ("A deadlock happens when transactions do what?", "easy", [("Wait on locks held by each other", 1), ("Finish in the same second", 0), ("Share one password", 0)]),
+    ],
+    "queryoptimization": [
+        ("Query optimization aims to do what?", "easy", [("Return correct results with less work", 1), ("Change the website logo", 0), ("Delete unused tables automatically", 0)]),
+        ("Why inspect a query plan?", "medium", [("It shows how the database intends to run the query", 1), ("Plans rename columns", 0), ("Plans replace backups", 0)]),
+        ("Selecting only needed columns can help because it does what?", "easy", [("Avoids reading and returning unused data", 1), ("Disables indexes", 0), ("Locks every table", 0)]),
+        ("Why can a function on an indexed column hurt performance?", "medium", [("The database may be unable to use that index directly", 1), ("Functions always use indexes", 0), ("Columns cannot store functions", 0)]),
+        ("Updating table statistics helps the optimizer do what?", "easy", [("Estimate row counts more accurately", 1), ("Change the server clock", 0), ("Rewrite application code", 0)]),
+    ],
+    "nosqldatastores": [
+        ("NoSQL data stores often relax what compared with relational databases?", "easy", [("A fixed table schema", 1), ("The need for any data", 0), ("All network access", 0)]),
+        ("Why choose a document store for some applications?", "medium", [("Records can keep nested fields together", 1), ("Documents cannot be queried", 0), ("Relational tables cannot store text", 0)]),
+        ("A key-value store retrieves data mainly by what?", "easy", [("A lookup key", 1), ("A CSS selector", 0), ("A printer name", 0)]),
+        ("Why plan access patterns before choosing a NoSQL model?", "medium", [("Many stores are shaped around how data will be read", 1), ("Access patterns never matter", 0), ("NoSQL stores ignore keys", 0)]),
+        ("Eventual consistency means replicas may do what for a time?", "easy", [("Show different values until updates propagate", 1), ("Delete the cluster", 0), ("Stop accepting all reads forever", 0)]),
+    ],
+    "mongodbdocs": [
+        ("MongoDB stores records primarily as what?", "easy", [("Documents", 1), ("Only spreadsheet tabs", 0), ("Only image files", 0)]),
+        ("A MongoDB collection is closest to what relational idea?", "medium", [("A table of related documents", 1), ("A single cell", 0), ("A network port", 0)]),
+        ("Why embed related data in one MongoDB document?", "easy", [("A read can fetch the nested data together", 1), ("Embedding deletes the collection", 0), ("Documents cannot contain arrays", 0)]),
+        ("What does a MongoDB _id field identify?", "medium", [("One document in a collection", 1), ("The server hostname only", 0), ("A CSS class", 0)]),
+        ("A MongoDB query filter selects what?", "easy", [("Documents that match the given conditions", 1), ("Only index names", 0), ("Only backup files", 0)]),
+    ],
+    "rediscaching": [
+        ("Redis is commonly used as what?", "easy", [("An in-memory data store and cache", 1), ("A paper ledger", 0), ("A CSS preprocessor", 0)]),
+        ("Why set an expiration on a cached Redis key?", "medium", [("Stale values should not live forever", 1), ("Expiration encrypts the key", 0), ("Redis cannot store values without expiry", 0)]),
+        ("A cache miss means what?", "easy", [("The requested value was not in the cache", 1), ("The database was deleted", 0), ("The key was printed", 0)]),
+        ("Why avoid caching data that must always be exact?", "medium", [("A cached copy can be older than the source", 1), ("Caches always match the source instantly", 0), ("Redis cannot expire keys", 0)]),
+        ("Redis strings, hashes, and lists are examples of what?", "easy", [("Data structures", 1), ("Network cables", 0), ("HTML tags", 0)]),
+    ],
+    "databasenormalforms": [
+        ("Normalization organizes tables to reduce what?", "easy", [("Unnecessary duplication", 1), ("All relationships", 0), ("Every index", 0)]),
+        ("Second normal form addresses what?", "medium", [("Partial dependence on part of a composite key", 1), ("Monitor resolution", 0), ("Backup schedules only", 0)]),
+        ("Third normal form removes what?", "easy", [("Non-key columns that depend on other non-key columns", 1), ("All primary keys", 0), ("All foreign keys", 0)]),
+        ("Why can over-normalization make some reads harder?", "medium", [("More joins may be needed to rebuild a record", 1), ("Normalized tables cannot be queried", 0), ("Normalization deletes rows", 0)]),
+        ("A repeating group in one cell violates which design goal?", "easy", [("Storing one fact in a predictable place", 1), ("Using longer table names", 0), ("Adding more fonts", 0)]),
+    ],
+    "proceduresviews": [
+        ("A database view is what?", "easy", [("A saved query that can be read like a table", 1), ("A physical disk", 0), ("A network switch", 0)]),
+        ("Why restrict users to a view instead of a base table?", "medium", [("The view can hide columns or rows they should not see", 1), ("Views always store a second full copy", 0), ("Base tables cannot be queried", 0)]),
+        ("A stored procedure runs where?", "easy", [("Inside the database server", 1), ("Only in a web browser", 0), ("Only on a printer", 0)]),
+        ("Why keep complex data rules in a procedure carefully?", "medium", [("Callers need to know what the procedure changes", 1), ("Procedures cannot change data", 0), ("Views replace all procedures", 0)]),
+        ("Updating a simple view may update what?", "easy", [("The underlying table, if the view allows it", 1), ("Only the monitor settings", 0), ("The DNS zone", 0)]),
+    ],
+    "acidproperties": [
+        ("ACID atomicity means a transaction is treated how?", "easy", [("As all-or-nothing", 1), ("As optional decoration", 0), ("As a network route", 0)]),
+        ("Consistency in ACID means committed data should do what?", "medium", [("Satisfy the database rules", 1), ("Ignore constraints", 0), ("Match a random sample", 0)]),
+        ("Isolation controls what?", "easy", [("How concurrent transactions see each other's work", 1), ("The color of query results", 0), ("Disk brand names", 0)]),
+        ("Durability means a committed change should survive what?", "medium", [("A restart or crash after commit", 1), ("Only a page refresh", 0), ("A change of wallpaper", 0)]),
+        ("Why do applications still handle transaction errors?", "easy", [("A statement can fail and need a rollback", 1), ("ACID removes all errors", 0), ("Commits never fail", 0)]),
+    ],
+    "databasereplication": [
+        ("Database replication copies data to what?", "easy", [("One or more other database servers", 1), ("Only a local text editor", 0), ("A printer queue", 0)]),
+        ("Why read from a replica?", "medium", [("Read traffic can be spread away from the primary", 1), ("Replicas cannot answer reads", 0), ("Primaries cannot store data", 0)]),
+        ("Replication lag means a replica may show what?", "easy", [("Data that is slightly behind the primary", 1), ("A different schema name only", 0), ("No tables at all", 0)]),
+        ("Why promote a replica carefully during failover?", "medium", [("The new primary must have the needed committed data", 1), ("Any replica is always identical instantly", 0), ("Failover deletes backups", 0)]),
+        ("Synchronous replication waits for what?", "easy", [("A replica to acknowledge the change", 1), ("A user to close the browser", 0), ("An index to be dropped", 0)]),
+    ],
+    "dbbackuprecovery": [
+        ("A database backup is kept so operators can do what?", "easy", [("Restore data after loss or damage", 1), ("Speed up every SELECT", 0), ("Replace indexes", 0)]),
+        ("Why test a restore, not only the backup job?", "medium", [("An untested backup may not restore correctly", 1), ("Restores always succeed if a file exists", 0), ("Backups cannot be copied", 0)]),
+        ("Point-in-time recovery uses what besides a base backup?", "easy", [("Change logs recorded after that backup", 1), ("Only the table names", 0), ("Only the login page", 0)]),
+        ("Why store backups away from the primary server?", "medium", [("A server failure should not destroy the only copy", 1), ("Remote copies cannot be restored", 0), ("Backups must stay on the same disk", 0)]),
+        ("A recovery plan should state what?", "easy", [("How much data loss and downtime is acceptable", 1), ("The office paint color", 0), ("The length of a cable", 0)]),
+    ],
+    "datawarehousing": [
+        ("A data warehouse is built mainly for what?", "easy", [("Reporting and analysis across historical data", 1), ("Sending chat messages", 0), ("Hosting CSS files", 0)]),
+        ("Why separate analytical workloads from the operational database?", "medium", [("Heavy reports should not slow day-to-day transactions", 1), ("Warehouses cannot store numbers", 0), ("Operational databases cannot be queried", 0)]),
+        ("A fact table typically stores what?", "easy", [("Measurable events or metrics", 1), ("Only user passwords", 0), ("Only image files", 0)]),
+        ("A dimension table describes what?", "medium", [("Attributes used to group or filter facts", 1), ("Network cable lengths", 0), ("Browser cookies", 0)]),
+        ("Warehouse loads are often scheduled because source systems do what?", "easy", [("Produce new data over time", 1), ("Delete all history hourly", 0), ("Reject every extract", 0)]),
+    ],
+    "etlpipelines": [
+        ("ETL stands for which sequence?", "easy", [("Extract, transform, load", 1), ("Edit, test, launch", 0), ("Encrypt, transfer, lock", 0)]),
+        ("Why transform data before loading a warehouse?", "medium", [("Sources may use different formats and codes", 1), ("Transforms delete the source", 0), ("Loads cannot accept clean data", 0)]),
+        ("An extract step reads data from where?", "easy", [("A source system", 1), ("Only the destination index", 0), ("Only a CSS file", 0)]),
+        ("Why make an ETL job restartable?", "medium", [("A failed run should be safe to resume or repeat", 1), ("Jobs never fail", 0), ("Restarts delete the warehouse", 0)]),
+        ("Load validation checks what?", "easy", [("That expected rows and totals arrived", 1), ("The monitor brightness", 0), ("The office address", 0)]),
+    ],
+    "sqliteapps": [
+        ("SQLite is often embedded because it stores data how?", "easy", [("In a local file used by the application", 1), ("Only on a remote cluster", 0), ("Only in browser cookies", 0)]),
+        ("Why is SQLite a poor fit for many concurrent writers?", "medium", [("Writes are serialized for the database file", 1), ("SQLite cannot run SQL", 0), ("SQLite requires a separate server process always", 0)]),
+        ("What does an application open to use SQLite?", "easy", [("A database file or in-memory database", 1), ("A network switch", 0), ("A CSS stylesheet", 0)]),
+        ("Why still use transactions in SQLite?", "medium", [("Related changes should commit or roll back together", 1), ("SQLite ignores transactions", 0), ("Files cannot store more than one row", 0)]),
+        ("SQLite is a good choice when the app needs what?", "easy", [("A small local relational store without a separate server", 1), ("A global multi-region cluster", 0), ("A replacement for DNS", 0)]),
+    ],
+    "windowfunctions": [
+        ("A SQL window function computes a value across what?", "easy", [("A set of rows related to the current row", 1), ("Only the table name", 0), ("Only backup files", 0)]),
+        ("How does a window function differ from GROUP BY?", "medium", [("It can return a value for each row instead of collapsing groups", 1), ("Window functions cannot use ORDER BY", 0), ("GROUP BY returns one row per input row", 0)]),
+        ("ROW_NUMBER assigns what?", "easy", [("A sequential number within a window", 1), ("A random table name", 0), ("A network port", 0)]),
+        ("Why partition a window?", "medium", [("Calculations restart for each group of rows", 1), ("Partitions delete the table", 0), ("Windows cannot be partitioned", 0)]),
+        ("A running total is a typical use of what?", "easy", [("A window function over ordered rows", 1), ("A DROP TABLE statement", 0), ("A CSS rule", 0)]),
+    ],
+    "schemamigrations": [
+        ("A schema migration changes what?", "easy", [("The structure of database objects", 1), ("Only the website logo", 0), ("Only the office network name", 0)]),
+        ("Why apply migrations in a recorded order?", "medium", [("Later changes may depend on earlier ones", 1), ("Order never matters", 0), ("Migrations rewrite application passwords", 0)]),
+        ("A backward-compatible migration avoids what?", "easy", [("Breaking the currently running application", 1), ("Adding any new column", 0), ("Keeping old data", 0)]),
+        ("Why test a migration on a copy of production data?", "medium", [("Real data can reveal locks, time, or constraint problems", 1), ("Empty databases match every production case", 0), ("Migrations cannot fail", 0)]),
+        ("A migration history table records what?", "easy", [("Which schema changes have already been applied", 1), ("User shopping carts only", 0), ("DNS records", 0)]),
+    ],
+    "connectionpooling": [
+        ("A connection pool reuses what?", "easy", [("Open database connections", 1), ("SQL keywords", 0), ("Table names", 0)]),
+        ("Why is creating a new database connection expensive?", "medium", [("Authentication and session setup take time and resources", 1), ("Connections cannot be opened twice", 0), ("Pools delete idle servers", 0)]),
+        ("What should an application do after finishing with a pooled connection?", "easy", [("Return it to the pool", 1), ("Drop the database", 0), ("Close the whole server", 0)]),
+        ("Why set a maximum pool size?", "medium", [("Too many connections can overload the database", 1), ("Pools must be unlimited", 0), ("Pool size changes column types", 0)]),
+        ("A leaked connection is a problem because it does what?", "easy", [("Stays checked out and unavailable to others", 1), ("Creates a new index", 0), ("Speeds up every query", 0)]),
+    ],
+    "graphdatabases": [
+        ("A graph database models data as what?", "easy", [("Nodes and relationships", 1), ("Only spreadsheet rows", 0), ("Only image pixels", 0)]),
+        ("Why use a graph store for highly connected data?", "medium", [("Traversing relationships can be more direct than many joins", 1), ("Graphs cannot store properties", 0), ("Relational databases cannot store links", 0)]),
+        ("A relationship in a graph usually connects what?", "easy", [("Two nodes, often with a direction and type", 1), ("Two CSS files", 0), ("Two monitor ports", 0)]),
+        ("Why index node properties in a graph database?", "medium", [("Lookups by property should not scan every node", 1), ("Indexes remove relationships", 0), ("Graphs cannot be queried", 0)]),
+        ("A path query asks for what?", "easy", [("Nodes reached by following relationships", 1), ("Only the database filename", 0), ("Only a backup timestamp", 0)]),
+    ],
+    "dbadministration": [
+        ("Database administration includes which ongoing work?", "easy", [("Capacity, access, backups, and health checks", 1), ("Only writing marketing copy", 0), ("Only designing logos", 0)]),
+        ("Why grant the least privilege a job needs?", "medium", [("A mistake or compromise then has a smaller blast radius", 1), ("Every user should be an administrator", 0), ("Privileges do not affect data", 0)]),
+        ("What should an administrator watch for disk space?", "easy", [("Data, logs, and backup growth", 1), ("The color of the login page", 0), ("The length of table names only", 0)]),
+        ("Why schedule maintenance windows?", "medium", [("Some changes need reduced traffic or exclusive access", 1), ("Databases never need maintenance", 0), ("Maintenance deletes all users", 0)]),
+        ("An administration runbook records what?", "easy", [("Repeatable steps for common operations", 1), ("Only random passwords", 0), ("Only unused hostnames", 0)]),
+    ],
+}

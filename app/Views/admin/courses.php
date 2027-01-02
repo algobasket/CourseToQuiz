@@ -18,6 +18,7 @@
           <th>Course name</th>
           <th>Category</th>
           <th>Created</th>
+          <th>Trending</th>
           <th>Status</th>
           <th>Actions</th>
         </tr>
@@ -30,6 +31,7 @@
             <td><?php echo esc($item['course_name']); ?></td>
             <td><?php echo esc($item['category_title']); ?></td>
             <td><?php echo esc($item['created']); ?></td>
+            <td><?php echo is_trending($item) ? 'Yes' : 'No'; ?></td>
             <td><span class="admin-status <?php echo getStatusBgClassName($item['status']) === 'bg-success' ? 'admin-status--ok' : (getStatusBgClassName($item['status']) === 'bg-warning' ? 'admin-status--warn' : 'admin-status--bad'); ?>"><?php echo ucfirst(getStatusName($item['status'])); ?></span></td>
             <td>
               <div class="admin-actions">
@@ -83,6 +85,13 @@
         <option value="0">Disable</option>
       </select>
     </div>
+    <div class="mb-3">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" name="trending" value="1" id="courseTrendingCreate">
+        <label class="form-check-label" for="courseTrendingCreate">Trending</label>
+      </div>
+      <p class="admin-help">Show a Trending ribbon on public cards for this course.</p>
+    </div>
     <div class="admin-form-actions">
       <input type="submit" name="create" value="Create" class="btn btn-primary">
     </div>
@@ -132,6 +141,13 @@
         <option value="1" <?php echo ($item['status'] == 1) ? 'selected' : ''; ?>>Active</option>
         <option value="0" <?php echo ($item['status'] == 0) ? 'selected' : ''; ?>>Disable</option>
       </select>
+    </div>
+    <div class="mb-3">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" name="trending" value="1" id="courseTrendingUpdate" <?php echo is_trending($item) ? 'checked' : ''; ?>>
+        <label class="form-check-label" for="courseTrendingUpdate">Trending</label>
+      </div>
+      <p class="admin-help">Show a Trending ribbon on public cards for this course.</p>
     </div>
     <div class="admin-form-actions">
       <input type="submit" name="update" value="Update" class="btn btn-primary">

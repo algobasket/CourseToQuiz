@@ -382,6 +382,17 @@
   color: #334155;
 }
 
+.admin-form-card .form-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin-form-card .form-check-label {
+  display: inline;
+  margin-bottom: 0;
+}
+
 .admin-form-actions {
   display: flex;
   flex-wrap: wrap;
