@@ -12,6 +12,11 @@ from ai_extra_catalog import (
     AI_EXTRA_QUESTIONS,
     AI_TRENDING_SLUGS,
 )
+from cyber_extra_catalog import (
+    CYBER_EXTRA_COURSES,
+    CYBER_EXTRA_QUESTIONS,
+    CYBER_TRENDING_SLUGS,
+)
 from crypto_extra_catalog import (
     CRYPTO_EXTRA_COURSES,
     CRYPTO_EXTRA_QUESTIONS,
@@ -23,7 +28,9 @@ from webdev_extra_catalog import (
     WEBDEV_EXTRA_QUESTIONS,
 )
 
-TRENDING_COURSE_SLUGS = WEBDEV_TRENDING_SLUGS + CRYPTO_TRENDING_SLUGS + AI_TRENDING_SLUGS
+TRENDING_COURSE_SLUGS = (
+    WEBDEV_TRENDING_SLUGS + CRYPTO_TRENDING_SLUGS + AI_TRENDING_SLUGS + CYBER_TRENDING_SLUGS
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 IMG_DIR = ROOT / "public" / "assets" / "img" / "course"
@@ -62,6 +69,7 @@ COURSES = [
     *WEBDEV_EXTRA_COURSES,
     *CRYPTO_EXTRA_COURSES,
     *AI_EXTRA_COURSES,
+    *CYBER_EXTRA_COURSES,
 ]
 
 # Per course: list of (question, level, [(option, is_answer), ...])
@@ -474,6 +482,7 @@ QUESTIONS_BY_SLUG: dict[str, list[tuple[str, str, list[tuple[str, int]]]]] = {
     **WEBDEV_EXTRA_QUESTIONS,
     **CRYPTO_EXTRA_QUESTIONS,
     **AI_EXTRA_QUESTIONS,
+    **CYBER_EXTRA_QUESTIONS,
 }
 
 PALETTES = [
@@ -513,7 +522,7 @@ def make_images() -> None:
         font_lg = ImageFont.load_default()
         font_sm = ImageFont.load_default()
 
-    extra_slugs = {slug for _title, slug, _cat in (*WEBDEV_EXTRA_COURSES, *CRYPTO_EXTRA_COURSES, *AI_EXTRA_COURSES)}
+    extra_slugs = {slug for _title, slug, _cat in (*WEBDEV_EXTRA_COURSES, *CRYPTO_EXTRA_COURSES, *AI_EXTRA_COURSES, *CYBER_EXTRA_COURSES)}
     for idx, (title, slug, _cat) in enumerate(COURSES):
         color = PALETTES[idx % len(PALETTES)]
         for size, suffix in ((800, ""), (320, "_thumb")):
@@ -1007,6 +1016,113 @@ def emit_ai_patch_sql() -> str:
     return "\n".join(lines)
 
 
+def emit_cyber_patch_sql() -> str:
+    """Add extra Cybersecurity courses and trending flags without dropping data."""
+    lines: list[str] = [
+        "-- Add Cybersecurity catalog courses, quiz rows, and trending flags.",
+        "-- Non-destructive: does not drop users, courses, or quiz attempts.",
+        "-- Safe to run more than once.",
+        "USE course2quiz;",
+        "",
+        "SET @db := DATABASE();",
+        "",
+        "SET @course_trending := (",
+        "  SELECT COUNT(*)",
+        "  FROM information_schema.COLUMNS",
+        "  WHERE TABLE_SCHEMA = @db",
+        "    AND TABLE_NAME = 'course'",
+        "    AND COLUMN_NAME = 'trending'",
+        ");",
+        "SET @course_sql := IF(",
+        "  @course_trending = 0,",
+        "  'ALTER TABLE course ADD COLUMN trending TINYINT(1) NOT NULL DEFAULT 0',",
+        "  'SELECT 1'",
+        ");",
+        "PREPARE course_stmt FROM @course_sql;",
+        "EXECUTE course_stmt;",
+        "DEALLOCATE PREPARE course_stmt;",
+        "",
+        "SET @category_trending := (",
+        "  SELECT COUNT(*)",
+        "  FROM information_schema.COLUMNS",
+        "  WHERE TABLE_SCHEMA = @db",
+        "    AND TABLE_NAME = 'category'",
+        "    AND COLUMN_NAME = 'trending'",
+        ");",
+        "SET @category_sql := IF(",
+        "  @category_trending = 0,",
+        "  'ALTER TABLE category ADD COLUMN trending TINYINT(1) NOT NULL DEFAULT 0',",
+        "  'SELECT 1'",
+        ");",
+        "PREPARE category_stmt FROM @category_sql;",
+        "EXECUTE category_stmt;",
+        "DEALLOCATE PREPARE category_stmt;",
+        "",
+    ]
+    extra_slugs = {slug for _title, slug, _cat in CYBER_EXTRA_COURSES}
+    for title, slug, cat_slug in COURSES:
+        if slug not in extra_slugs:
+            continue
+        img = f"assets/img/course/{slug}_thumb.png"
+        lines.append(
+            f"INSERT INTO course (course_title, course_name, category_id, image_link, created, updated, status, trending)\n"
+            f"SELECT '{escape_sql(title)}', '{escape_sql(slug)}', c.id, '{img}', '{DATE}', '{DATE}', 1, {trending_flag(slug)}\n"
+            f"FROM category c WHERE c.category_name = '{escape_sql(cat_slug)}'\n"
+            f"AND NOT EXISTS (SELECT 1 FROM course WHERE course_name = '{escape_sql(slug)}');"
+        )
+        lines.append("")
+        lines.append(
+            f"UPDATE course\n"
+            f"SET image_link = '{img}', status = 1, updated = '{DATE}'\n"
+            f"WHERE course_name = '{escape_sql(slug)}'\n"
+            f"  AND (image_link IS NULL OR image_link = '' OR image_link <> '{img}');"
+        )
+        lines.append("")
+
+    for _title, slug, cat_slug in COURSES:
+        if slug not in extra_slugs:
+            continue
+        for q_title, level, options in QUESTIONS_BY_SLUG[slug]:
+            for real_or_test in (0, 1):
+                lines.append(
+                    f"INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)\n"
+                    f"SELECT '{escape_sql(q_title)}', co.id, cat.id, '{level}', {real_or_test}, '{DATE}', '{DATE}', 1\n"
+                    f"FROM course co\n"
+                    f"INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = '{escape_sql(cat_slug)}'\n"
+                    f"WHERE co.course_name = '{escape_sql(slug)}'\n"
+                    f"AND NOT EXISTS (\n"
+                    f"  SELECT 1 FROM questions q\n"
+                    f"  WHERE q.course_id = co.id AND q.question_title = '{escape_sql(q_title)}'\n"
+                    f"    AND q.level = '{level}' AND q.real_or_test = {real_or_test}\n"
+                    f");"
+                )
+                lines.append("")
+                for opt_title, is_answer in options:
+                    lines.append(
+                        f"INSERT INTO options (option_title, question_id, is_answer, status)\n"
+                        f"SELECT '{escape_sql(opt_title)}', q.id, {is_answer}, 1\n"
+                        f"FROM course co\n"
+                        f"INNER JOIN questions q ON q.course_id = co.id\n"
+                        f"WHERE co.course_name = '{escape_sql(slug)}'\n"
+                        f"  AND q.question_title = '{escape_sql(q_title)}'\n"
+                        f"  AND q.level = '{level}' AND q.real_or_test = {real_or_test}\n"
+                        f"AND NOT EXISTS (\n"
+                        f"  SELECT 1 FROM options o\n"
+                        f"  WHERE o.question_id = q.id AND o.option_title = '{escape_sql(opt_title)}'\n"
+                        f");"
+                    )
+                    lines.append("")
+
+    trending_list = ", ".join(f"'{escape_sql(slug)}'" for slug in CYBER_TRENDING_SLUGS)
+    lines.append(
+        "UPDATE course\n"
+        "SET trending = 1\n"
+        f"WHERE course_name IN ({trending_list});"
+    )
+    lines.append("")
+    return "\n".join(lines)
+
+
 def splice_setup_sql(catalog_sql: str) -> None:
     setup_path = ROOT / "database" / "setup_course2quiz.sql"
     text = setup_path.read_text(encoding="utf-8")
@@ -1037,22 +1153,26 @@ def main() -> None:
     webdev_patch = emit_webdev_patch_sql()
     crypto_patch = emit_crypto_patch_sql()
     ai_patch = emit_ai_patch_sql()
+    cyber_patch = emit_cyber_patch_sql()
     setup_path = ROOT / "database" / "_catalog_seed_fragment.sql"
     patch_path = ROOT / "database" / "patches" / "seed_catalog_expansion.sql"
     webdev_patch_path = ROOT / "database" / "patches" / "seed_webdev_courses.sql"
     crypto_patch_path = ROOT / "database" / "patches" / "seed_crypto_courses.sql"
     ai_patch_path = ROOT / "database" / "patches" / "seed_ai_courses.sql"
+    cyber_patch_path = ROOT / "database" / "patches" / "seed_cyber_courses.sql"
     setup_path.write_text(setup_part + "\n", encoding="utf-8")
     patch_path.write_text(patch_sql + "\n", encoding="utf-8")
     webdev_patch_path.write_text(webdev_patch + "\n", encoding="utf-8")
     crypto_patch_path.write_text(crypto_patch + "\n", encoding="utf-8")
     ai_patch_path.write_text(ai_patch + "\n", encoding="utf-8")
+    cyber_patch_path.write_text(cyber_patch + "\n", encoding="utf-8")
     splice_setup_sql(setup_part)
     print(f"Wrote {setup_path}")
     print(f"Wrote {patch_path}")
     print(f"Wrote {webdev_patch_path}")
     print(f"Wrote {crypto_patch_path}")
     print(f"Wrote {ai_patch_path}")
+    print(f"Wrote {cyber_patch_path}")
 
 
 if __name__ == "__main__":
