@@ -540,6 +540,43 @@
   border-top: 1px solid #f1f3f5;
 }
 
+.browse-card.is-trending,
+.landing-course-card.is-trending,
+.landing-category-card.is-trending {
+  position: relative;
+  overflow: hidden;
+}
+
+.trending-ribbon {
+  position: absolute;
+  top: 0.85rem;
+  right: -2.35rem;
+  z-index: 4;
+  width: 8.4rem;
+  padding: 0.28rem 0;
+  background: #c82333;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(45deg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+}
+
+@media (max-width: 420px) {
+  .trending-ribbon {
+    top: 0.7rem;
+    right: -2.15rem;
+    width: 7.6rem;
+    font-size: 0.62rem;
+    padding: 0.24rem 0;
+  }
+}
+
 .static-page {
   background: #fff;
 }
