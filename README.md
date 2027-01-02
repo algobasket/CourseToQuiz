@@ -9,6 +9,9 @@ CourseToQuiz is an Algobasket learning platform. Learners browse courses, practi
 ![Bootstrap 5.3.9](https://img.shields.io/badge/Bootstrap-5.3.9-7952B3)
 ![License MIT](https://img.shields.io/badge/license-MIT-2ea44f)
 
+[![Sponsor / Donate](https://img.shields.io/badge/Sponsor%20%2F%20Donate-PayPal-00457C?logo=paypal&logoColor=white)](https://paypal.me/algobasket)
+[![Sponsor / Donate](https://img.shields.io/badge/Sponsor%20%2F%20Donate-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/algobasket)
+
 ---
 
 ## What the app does
@@ -77,6 +80,21 @@ flowchart LR
     Learner --> db
     Admin --> db
 ```
+
+---
+
+## Premium and Enterprise
+
+Premium and Enterprise versions are available by contacting the owner at [support@algobasket.com](mailto:support@algobasket.com).
+
+## Donate
+
+[![Sponsor / Donate](https://img.shields.io/badge/Sponsor%20%2F%20Donate-PayPal-00457C?logo=paypal&logoColor=white)](https://paypal.me/algobasket)
+[![Sponsor / Donate](https://img.shields.io/badge/Sponsor%20%2F%20Donate-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/algobasket)
+
+- PayPal: [https://paypal.me/algobasket](https://paypal.me/algobasket)
+- Ko-fi: [https://ko-fi.com/algobasket](https://ko-fi.com/algobasket)
+- BTC: `36uSLDtaiBaRrQxgRdC3qdtevLhANBHfd6`
 
 ---
 
