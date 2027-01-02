@@ -5,7 +5,7 @@
     <div class="row g-4 g-lg-5 align-items-start">
       <div class="col-lg-4">
         <a class="site-footer__brand site-footer__brand--logo" href="<?php echo base_url(); ?>">
-          <img class="site-footer__brand-logo" src="<?php echo base_url('assets/img/coursetoquiz-logo.png'); ?>" width="220" height="75" alt="CourseToQuiz">
+          <img class="site-footer__brand-logo" src="<?php echo base_url('assets/img/coursetoquiz-logo-footer.png'); ?>" width="277" height="80" alt="CourseToQuiz">
         </a>
         <p class="site-footer__tagline">Browse courses, practice with quizzes, and explore certification paths on one Algobasket learning platform.</p>
         <div class="site-footer__cta d-flex flex-wrap gap-2 mt-3">
