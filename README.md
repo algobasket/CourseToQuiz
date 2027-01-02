@@ -203,7 +203,7 @@ google.clientId = your-google-oauth-client-id
 google.clientSecret = your-google-oauth-client-secret
 ```
 
-The local redirect URI is `http://127.0.0.1:8001/auth/googleCallback`. Match it to `app.baseURL`. When these values are empty, the login page still shows a Google button with a notice that sign-in is not configured. Email and password login continues to work.
+The local redirect URI is `http://127.0.0.1:8001/auth/googleCallback`. Match it to `app.baseURL`. Login and register both show a Google button. When these values are empty, clicking the button returns to the same auth page with a notice that Google login is not configured yet. Email and password login continues to work.
 
 ### Facebook
 
