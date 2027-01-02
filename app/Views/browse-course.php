@@ -1,7 +1,7 @@
 <div class="browse-page">
 <div class="container py-3 py-md-4">
-<nav aria-label="breadcrumb">
-<ol class="breadcrumb browse-breadcrumb mb-0">
+<nav class="public-breadcrumb-nav" aria-label="breadcrumb">
+<ol class="breadcrumb public-breadcrumb browse-breadcrumb">
   <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
   <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>browse-course">Courses</a></li>
   <?php if (! empty($_GET['category'])) : ?>

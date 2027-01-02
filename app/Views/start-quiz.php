@@ -4,8 +4,8 @@ $typeLabel = ((string) ($quizData['quizType'] ?? '0')) === '1' ? 'Graded' : 'Pra
 ?>
 <div class="public-quiz-page quiz-attempt-page">
 <div class="container py-3 py-md-4">
-  <nav aria-label="breadcrumb">
-    <ol class="breadcrumb public-breadcrumb mb-3">
+  <nav class="public-breadcrumb-nav" aria-label="breadcrumb">
+    <ol class="breadcrumb public-breadcrumb mb-0">
       <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
       <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>browse-quiz">Quizzes</a></li>
       <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>show-quiz/<?php echo esc($quizData['course']); ?>"><?php echo esc($quizData['course']); ?></a></li>

@@ -70,8 +70,8 @@ if (! $quizAvailable) {
 <div class="public-course-page">
   <section class="public-course-hero">
     <div class="container">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb public-breadcrumb public-course-hero__breadcrumb mb-3">
+      <nav class="public-breadcrumb-nav" aria-label="breadcrumb">
+        <ol class="breadcrumb public-breadcrumb public-course-hero__breadcrumb mb-0">
           <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>">Home</a></li>
           <li class="breadcrumb-item"><a href="<?php echo base_url(); ?>browse-course">Courses</a></li>
           <li class="breadcrumb-item active" aria-current="page"><?php echo esc($courseTitle); ?></li>
