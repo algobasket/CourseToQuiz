@@ -47,6 +47,9 @@
     ]); ?>
   <?php endforeach ?>
     </div>
+    <?php if (! empty($courses)) : ?>
+      <?php echo view('partials/browse-load-more'); ?>
+    <?php endif; ?>
     <?php if (empty($courses)) : ?>
       <p class="text-muted text-center py-5">
         <?php if (! empty($searchQuery)) : ?>

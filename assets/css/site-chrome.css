@@ -409,6 +409,10 @@
   min-height: 60vh;
 }
 
+.browse-loadmore-item--hidden {
+  display: none !important;
+}
+
 .browse-breadcrumb {
   margin-bottom: 0;
 }

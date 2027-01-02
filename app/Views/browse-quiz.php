@@ -45,14 +45,17 @@
   <?php endforeach ?>
     </div>
     <?php
-    $hasQuiz = false;
+    $quizCardCount = 0;
     foreach ($courses as $c) {
         if (isCourseQuizAvailable($c['id'])) {
-            $hasQuiz = true;
-            break;
+            $quizCardCount++;
         }
     }
-    if (! $hasQuiz) : ?>
+    if ($quizCardCount > 0) :
+    ?>
+      <?php echo view('partials/browse-load-more'); ?>
+    <?php endif; ?>
+    <?php if ($quizCardCount === 0) : ?>
       <p class="text-muted text-center py-5">No quizzes are available yet. Check back after more courses are published.</p>
     <?php endif; ?>
   </div>
