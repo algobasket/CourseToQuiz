@@ -85,7 +85,7 @@ flowchart LR
 
 ## Premium and Enterprise
 
-Premium and Enterprise versions are available by contacting the owner at [support@algobasket.com](mailto:support@algobasket.com).
+Premium and Enterprise versions are available by contacting the owner at [developer@algobasket.com](mailto:developer@algobasket.com).
 
 ## Donate
 
