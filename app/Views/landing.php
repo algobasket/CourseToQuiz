@@ -61,7 +61,8 @@
           <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 justify-content-center">
             <?php foreach ($categories as $category) : ?>
             <div class="col">
-              <a class="landing-category-card" href="<?php echo base_url(); ?>browse-course/?category=<?php echo esc($category['category_name']); ?>">
+              <a class="landing-category-card<?php echo is_trending($category) ? ' is-trending' : ''; ?>" href="<?php echo base_url(); ?>browse-course/?category=<?php echo esc($category['category_name']); ?>">
+                <?php echo view('partials/trending-ribbon', ['item' => $category]); ?>
                 <span class="landing-category-card__icon"><i class="fa fa-folder-open-o" aria-hidden="true"></i></span>
                 <span class="landing-category-card__title"><?php echo esc($category['category_title']); ?></span>
                 <span class="landing-category-card__meta text-muted small"><?php echo (int) getNoOfCourseInsideCategory($category['id']); ?> course<?php echo (int) getNoOfCourseInsideCategory($category['id']) === 1 ? '' : 's'; ?></span>
@@ -127,7 +128,8 @@
                 $placeholder = course_card_image_placeholder($course['course_title'] ?? 'Course');
                 ?>
                 <div class="col">
-                  <article class="card landing-course-card h-100">
+                  <article class="card landing-course-card h-100<?php echo is_trending($course) ? ' is-trending' : ''; ?>">
+                    <?php echo view('partials/trending-ribbon', ['item' => $course]); ?>
                     <div class="landing-course-card__img-wrap ratio ratio-16x9">
                       <img class="landing-course-card__img" src="<?php echo esc($imgSrc !== '' ? $imgSrc : $placeholder); ?>"
                         alt="<?php echo esc($course['course_title']); ?>"

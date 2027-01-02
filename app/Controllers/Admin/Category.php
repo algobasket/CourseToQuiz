@@ -38,6 +38,7 @@ class Category extends SecureController
                 'parent_id' => $this->request->getPost('parent_id'),
                 'updated' => date('d-m-Y h:i:s'),
                 'status' => $this->request->getPost('status'),
+                'trending' => $this->request->getPost('trending') ? 1 : 0,
             ]);
             session()->setFlashdata('alert', '<div class="alert alert-success">Category Updated</div>');
         }
@@ -59,6 +60,7 @@ class Category extends SecureController
                 'parent_id' => $this->request->getPost('parent_id'),
                 'created' => date('d-m-Y h:i:s'),
                 'status' => $this->request->getPost('status'),
+                'trending' => $this->request->getPost('trending') ? 1 : 0,
             ]);
             session()->setFlashdata('alert', '<div class="alert alert-success">Category Created</div>');
             return redirect()->to(site_url('admin/category'));

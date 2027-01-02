@@ -6,7 +6,8 @@ $placeholder = course_card_image_placeholder($course['course_title'] ?? 'Course'
 $showQuiz = $showQuiz ?? isCourseQuizAvailable($course['id']);
 ?>
 <div class="col-12 col-sm-6 col-xl-4">
-  <article class="card browse-card h-100 shadow-sm">
+  <article class="card browse-card h-100 shadow-sm<?php echo is_trending($course) ? ' is-trending' : ''; ?>">
+    <?php echo view('partials/trending-ribbon', ['item' => $course]); ?>
     <a href="<?php echo esc($courseHref); ?>" class="browse-card__media ratio ratio-16x9">
       <?php if ($imgSrc !== '') : ?>
       <img src="<?php echo esc($imgSrc); ?>" class="browse-card__img"

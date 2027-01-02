@@ -43,6 +43,7 @@ class Courses extends SecureController
                 'is_google_autoload' => 0,
                 'created' => date('d-m-Y h:i:s'),
                 'status' => $this->request->getPost('status'),
+                'trending' => $this->request->getPost('trending') ? 1 : 0,
             ]);
             session()->setFlashdata('alert', '<div class="alert alert-success">Course Created</div>');
             return redirect()->to(site_url('admin/courses'));
@@ -65,6 +66,7 @@ class Courses extends SecureController
                 'category_id' => $this->request->getPost('category_id'),
                 'updated' => date('d-m-Y h:i:s'),
                 'status' => $this->request->getPost('status'),
+                'trending' => $this->request->getPost('trending') ? 1 : 0,
             ];
             if ($this->request->getPost('image_link_external')) {
                 $updateData['image_link'] = $this->request->getPost('image_link_external');
