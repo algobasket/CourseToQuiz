@@ -121,13 +121,14 @@
               <a href="<?php echo base_url(); ?>browse-course" class="btn btn-outline-primary">Browse courses</a>
             </div>
           <?php else : ?>
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-              <?php foreach ($courses as $course) : ?>
+            <?php $featuredCourses = array_slice($courses, 0, 20); ?>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 landing-featured-courses">
+              <?php foreach ($featuredCourses as $course) : ?>
                 <?php
                 $imgSrc = course_card_image_src($course);
                 $placeholder = course_card_image_placeholder($course['course_title'] ?? 'Course');
                 ?>
-                <div class="col">
+                <div class="col landing-featured-course">
                   <article class="card landing-course-card h-100<?php echo is_trending($course) ? ' is-trending' : ''; ?>">
                     <?php echo view('partials/trending-ribbon', ['item' => $course]); ?>
                     <div class="landing-course-card__img-wrap ratio ratio-16x9">
@@ -169,7 +170,7 @@
               <?php endforeach; ?>
             </div>
             <div class="text-center mt-4">
-              <a href="<?php echo base_url(); ?>browse-course" class="btn btn-outline-secondary btn-lg">Browse all courses</a>
+              <a href="<?php echo base_url(); ?>browse-course" class="btn btn-outline-secondary btn-lg">See All Courses</a>
             </div>
           <?php endif; ?>
         </div>

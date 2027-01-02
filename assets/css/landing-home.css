@@ -388,3 +388,24 @@
   text-align: center;
   color: #6c757d;
 }
+
+/* Featured courses: 5 rows. 1 column shows 5, 2 columns from 576px show 10, 4 columns from 992px show 20. */
+.landing-page .landing-featured-courses > .landing-featured-course:nth-child(n + 6) {
+  display: none;
+}
+
+@media (min-width: 576px) {
+  .landing-page .landing-featured-courses > .landing-featured-course:nth-child(n + 6) {
+    display: block;
+  }
+
+  .landing-page .landing-featured-courses > .landing-featured-course:nth-child(n + 11) {
+    display: none;
+  }
+}
+
+@media (min-width: 992px) {
+  .landing-page .landing-featured-courses > .landing-featured-course:nth-child(n + 11) {
+    display: block;
+  }
+}
