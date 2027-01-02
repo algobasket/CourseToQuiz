@@ -22,9 +22,9 @@
 
 .site-footer__brand-logo {
   display: block;
-  height: 2.75rem;
+  height: 3.5rem;
   width: auto;
-  max-width: min(13.75rem, 72vw);
+  max-width: min(17.5rem, 72vw);
   object-fit: contain;
 }
 
