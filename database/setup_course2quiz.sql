@@ -41,7 +41,8 @@ CREATE TABLE IF NOT EXISTS category (
   parent_id INT DEFAULT 0,
   created VARCHAR(50),
   updated VARCHAR(50) NULL,
-  status INT DEFAULT 1
+  status INT DEFAULT 1,
+  trending TINYINT(1) NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS course (
@@ -53,7 +54,8 @@ CREATE TABLE IF NOT EXISTS course (
   is_google_autoload TINYINT DEFAULT 0,
   created VARCHAR(50),
   updated VARCHAR(50) NULL,
-  status INT DEFAULT 1
+  status INT DEFAULT 1,
+  trending TINYINT(1) NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS questions (

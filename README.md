@@ -95,10 +95,12 @@ For an existing `course2quiz` database, do not re-import the full setup file. Ap
 ```bash
 mariadb -u root -proot course2quiz < database/patches/seed_catalog_expansion.sql
 mariadb -u root -proot course2quiz < database/patches/restore_demo_practice_questions.sql
+mariadb -u root -proot course2quiz < database/patches/add_trending_columns.sql
 ```
 
 - `seed_catalog_expansion.sql` adds missing categories, courses, questions, and options without dropping users or quiz attempts.
 - `restore_demo_practice_questions.sql` adds practice (`real_or_test = 0`) rows when only graded questions exist, and copies their options.
+- `add_trending_columns.sql` adds a `trending` flag to `course` and `category` (default 0) so existing rows keep their data.
 
 ### 4. Run the app
 
