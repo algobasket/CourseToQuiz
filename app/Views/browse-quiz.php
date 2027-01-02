@@ -20,6 +20,10 @@
         'categories' => $categories,
         'offcanvasId' => 'browseQuizFilters',
     ]); ?>
+    <?php echo view('partials/browse-category-heading', [
+        'categories' => $categories,
+        'allLabel'   => 'All quizzes',
+    ]); ?>
     <div class="browse-search mb-4">
       <div class="input-group input-group-lg">
         <span class="input-group-text"><i class="fa fa-search" aria-hidden="true"></i></span>
