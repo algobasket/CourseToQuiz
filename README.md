@@ -98,6 +98,7 @@ mariadb -u root -proot course2quiz < database/patches/restore_demo_practice_ques
 mariadb -u root -proot course2quiz < database/patches/add_trending_columns.sql
 mariadb -u root -proot course2quiz < database/patches/seed_webdev_courses.sql
 mariadb -u root -proot course2quiz < database/patches/seed_crypto_courses.sql
+mariadb -u root -proot course2quiz < database/patches/seed_ai_courses.sql
 ```
 
 - `seed_catalog_expansion.sql` adds missing categories, courses, questions, and options without dropping users or quiz attempts.
@@ -105,6 +106,7 @@ mariadb -u root -proot course2quiz < database/patches/seed_crypto_courses.sql
 - `add_trending_columns.sql` adds a `trending` flag to `course` and `category` (default 0) so existing rows keep their data.
 - `seed_webdev_courses.sql` adds the extra Web Development courses, their quiz rows, and trending flags. It is safe to run twice and does not drop users, courses, or quiz attempts.
 - `seed_crypto_courses.sql` adds the extra Cryptocurrency courses, their quiz rows, and trending flags. It is safe to run twice and does not drop users, courses, or quiz attempts.
+- `seed_ai_courses.sql` adds the extra Artificial Intelligence courses, their quiz rows, and trending flags. It is safe to run twice and does not drop users, courses, or quiz attempts.
 
 ### 4. Run the app
 
@@ -135,7 +137,7 @@ Sign in at `/auth/login`. New registrations create learner accounts only.
 
 ## Demo catalog
 
-`database/setup_course2quiz.sql` currently seeds **9 categories**, **59 courses**, **590 question rows** (295 practice and 295 graded; the landing page counts **295** unique questions), and **1770** answer options. Each course has five practice and graded question pairs. Ten courses are marked trending: HTML & CSS Essentials, JavaScript Foundations, React Fundamentals, TypeScript for the Web, Next.js App Development, Cryptocurrency Essentials, Bitcoin Basics, Ethereum Fundamentals, Stablecoins Explained, and Crypto Wallets and Keys.
+`database/setup_course2quiz.sql` currently seeds **9 categories**, **88 courses**, **880 question rows** (440 practice and 440 graded; the landing page counts **440** unique questions), and **2640** answer options. Each course has five practice and graded question pairs. Fifteen courses are marked trending: HTML & CSS Essentials, JavaScript Foundations, React Fundamentals, TypeScript for the Web, Next.js App Development, Cryptocurrency Essentials, Bitcoin Basics, Ethereum Fundamentals, Stablecoins Explained, Crypto Wallets and Keys, AI & Machine Learning Intro, Deep Learning Fundamentals, Generative AI Intro, Large Language Models, and Computer Vision Basics.
 
 | Category | Courses |
 | --- | --- |
@@ -146,10 +148,10 @@ Sign in at `/auth/login`. New registrations create learner accounts only.
 | Cloud | AWS Cloud Intro, Docker & Containers |
 | Cybersecurity | Cybersecurity Fundamentals |
 | Blockchain | Blockchain Fundamentals |
-| Artificial Intelligence | AI & Machine Learning Intro |
+| Artificial Intelligence | AI & Machine Learning Intro, Neural Network Basics, Deep Learning Fundamentals, Generative AI Intro, Prompt Engineering, Computer Vision Basics, Natural Language Processing, Supervised Learning Methods, Unsupervised Learning Methods, Reinforcement Learning, Model Evaluation Metrics, Feature Engineering, Decision Trees and Forests, Recommendation Systems, Speech Recognition Basics, AI Ethics and Bias, Large Language Models, Retrieval Augmented Generation, MLOps Basics, Time Series Forecasting, Clustering Methods, Dimensionality Reduction, Transfer Learning, AI Chatbot Design, Object Detection, Embeddings and Vectors, AI Search Ranking, Responsible AI Deployment, Fine-Tuning Models, AI Agents and Tools |
 | Cryptocurrency | Cryptocurrency Essentials, Bitcoin Basics, Ethereum Fundamentals, Crypto Wallets and Keys, Stablecoins Explained, Crypto Trading Basics, DeFi Introduction, NFT Fundamentals, Crypto Smart Contracts, Crypto Mining Basics, Proof of Stake Essentials, Crypto Security Practices, Tokenomics Basics, Crypto Exchanges, Layer 2 Scaling, Crypto Regulation Overview, On-Chain Analysis, Crypto Payments, DAO Governance, Tokens and Meme Coins, Crypto Tax Basics, Hardware Wallets, Cross-Chain Bridges, Web3 Identity |
 
-The same catalog is added by `database/patches/seed_catalog_expansion.sql` when those rows are missing. Existing databases that already have the original 15 courses can add the extra Web Development rows with `database/patches/seed_webdev_courses.sql` and the extra Cryptocurrency rows with `database/patches/seed_crypto_courses.sql`.
+The same catalog is added by `database/patches/seed_catalog_expansion.sql` when those rows are missing. Existing databases that already have the original 15 courses can add the extra Web Development rows with `database/patches/seed_webdev_courses.sql`, the extra Cryptocurrency rows with `database/patches/seed_crypto_courses.sql`, and the extra Artificial Intelligence rows with `database/patches/seed_ai_courses.sql`.
 
 The seeded membership row is **Basic Plan**, **9.99 USD** per month, with features **10 Real Quiz**, **Unlimited Test Quiz**, **Preparation Notes**, and **Video Notes**. The membership page states that checkout appears when billing is enabled.
 
