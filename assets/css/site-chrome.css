@@ -372,6 +372,23 @@
   margin-bottom: 0;
 }
 
+.browse-heading {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #212529;
+  margin: 0 0 0.85rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 575.98px) {
+  .browse-heading {
+    font-size: 1.25rem;
+    margin-bottom: 0.7rem;
+  }
+}
+
 .browse-sidebar__panel {
   background: #fff;
   border-radius: 0.5rem;

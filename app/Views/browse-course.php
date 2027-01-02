@@ -22,6 +22,10 @@
         'categories' => $categories,
         'offcanvasId' => 'browseCourseFilters',
     ]); ?>
+    <?php echo view('partials/browse-category-heading', [
+        'categories' => $categories,
+        'allLabel'   => 'All courses',
+    ]); ?>
     <?php if (! empty($searchQuery)) : ?>
       <p class="mb-3 text-muted">Showing results for <strong><?php echo esc($searchQuery); ?></strong></p>
     <?php endif; ?>
