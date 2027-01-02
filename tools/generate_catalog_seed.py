@@ -3,13 +3,19 @@
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from webdev_extra_catalog import (
+    TRENDING_COURSE_SLUGS,
+    WEBDEV_EXTRA_COURSES,
+    WEBDEV_EXTRA_QUESTIONS,
+)
+
 ROOT = Path(__file__).resolve().parents[1]
 IMG_DIR = ROOT / "public" / "assets" / "img" / "course"
+IMG_DIR_LEGACY = ROOT / "assets" / "img" / "course"
 DATE = "01-01-2026"
 
 CATEGORIES = [
@@ -41,6 +47,7 @@ COURSES = [
     ("Blockchain Fundamentals", "blockchainfundamentals", "blockchain"),
     ("AI & Machine Learning Intro", "aimlintro", "ai"),
     ("Cryptocurrency Essentials", "cryptoessentials", "crypto"),
+    *WEBDEV_EXTRA_COURSES,
 ]
 
 # Per course: list of (question, level, [(option, is_answer), ...])
@@ -450,6 +457,7 @@ QUESTIONS_BY_SLUG: dict[str, list[tuple[str, str, list[tuple[str, int]]]]] = {
             [("The public distributed ledger", 1), ("A single private spreadsheet", 0), ("DNS TXT records only", 0)],
         ),
     ],
+    **WEBDEV_EXTRA_QUESTIONS,
 }
 
 PALETTES = [
@@ -475,8 +483,13 @@ def escape_sql(s: str) -> str:
     return s.replace("\\", "\\\\").replace("'", "''")
 
 
+def trending_flag(slug: str) -> int:
+    return 1 if slug in TRENDING_COURSE_SLUGS else 0
+
+
 def make_images() -> None:
     IMG_DIR.mkdir(parents=True, exist_ok=True)
+    IMG_DIR_LEGACY.mkdir(parents=True, exist_ok=True)
     try:
         font_lg = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 28)
         font_sm = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 18)
@@ -484,9 +497,16 @@ def make_images() -> None:
         font_lg = ImageFont.load_default()
         font_sm = ImageFont.load_default()
 
+    extra_slugs = {slug for _title, slug, _cat in WEBDEV_EXTRA_COURSES}
     for idx, (title, slug, _cat) in enumerate(COURSES):
         color = PALETTES[idx % len(PALETTES)]
         for size, suffix in ((800, ""), (320, "_thumb")):
+            path = IMG_DIR / f"{slug}{suffix}.png"
+            if slug not in extra_slugs and path.exists():
+                legacy = IMG_DIR_LEGACY / path.name
+                if not legacy.exists():
+                    legacy.write_bytes(path.read_bytes())
+                continue
             w, h = (800, 450) if suffix == "" else (320, 180)
             img = Image.new("RGB", (w, h), color)
             draw = ImageDraw.Draw(img)
@@ -497,8 +517,8 @@ def make_images() -> None:
             draw.text((w // 2, h // 2 - (12 if line2 else 0)), line1, fill="white", font=font_lg, anchor="mm")
             if line2:
                 draw.text((w // 2, h // 2 + 28), line2, fill="#e0e0e0", font=font_sm, anchor="mm")
-            path = IMG_DIR / f"{slug}{suffix}.png"
             img.save(path, "PNG")
+            (IMG_DIR_LEGACY / path.name).write_bytes(path.read_bytes())
             print(f"Wrote {path}")
 
 
@@ -515,14 +535,14 @@ def emit_setup_sql() -> str:
     lines.append(",\n".join(cat_rows) + ";")
     lines.append("")
 
-    lines.append("INSERT INTO course (id, course_title, course_name, category_id, image_link, created, updated, status) VALUES")
+    lines.append("INSERT INTO course (id, course_title, course_name, category_id, image_link, created, updated, status, trending) VALUES")
     course_rows = []
     cat_id_by_slug = {slug: i for i, (_, slug) in enumerate(CATEGORIES, start=1)}
     for i, (title, slug, cat_slug) in enumerate(COURSES, start=1):
         cid = cat_id_by_slug[cat_slug]
         img = f"assets/img/course/{slug}_thumb.png"
         course_rows.append(
-            f"({i}, '{escape_sql(title)}', '{escape_sql(slug)}', {cid}, '{img}', '{DATE}', '{DATE}', 1)"
+            f"({i}, '{escape_sql(title)}', '{escape_sql(slug)}', {cid}, '{img}', '{DATE}', '{DATE}', 1, {trending_flag(slug)})"
         )
     lines.append(",\n".join(course_rows) + ";")
     lines.append("")
@@ -650,16 +670,151 @@ def emit_patch_sql() -> str:
     return "\n".join(lines)
 
 
+def emit_webdev_patch_sql() -> str:
+    """Add extra Web Development courses and trending flags without dropping data."""
+    lines: list[str] = [
+        "-- Add Web Development catalog courses, quiz rows, and trending flags.",
+        "-- Non-destructive: does not drop users, courses, or quiz attempts.",
+        "-- Safe to run more than once.",
+        "USE course2quiz;",
+        "",
+        "SET @db := DATABASE();",
+        "",
+        "SET @course_trending := (",
+        "  SELECT COUNT(*)",
+        "  FROM information_schema.COLUMNS",
+        "  WHERE TABLE_SCHEMA = @db",
+        "    AND TABLE_NAME = 'course'",
+        "    AND COLUMN_NAME = 'trending'",
+        ");",
+        "SET @course_sql := IF(",
+        "  @course_trending = 0,",
+        "  'ALTER TABLE course ADD COLUMN trending TINYINT(1) NOT NULL DEFAULT 0',",
+        "  'SELECT 1'",
+        ");",
+        "PREPARE course_stmt FROM @course_sql;",
+        "EXECUTE course_stmt;",
+        "DEALLOCATE PREPARE course_stmt;",
+        "",
+        "SET @category_trending := (",
+        "  SELECT COUNT(*)",
+        "  FROM information_schema.COLUMNS",
+        "  WHERE TABLE_SCHEMA = @db",
+        "    AND TABLE_NAME = 'category'",
+        "    AND COLUMN_NAME = 'trending'",
+        ");",
+        "SET @category_sql := IF(",
+        "  @category_trending = 0,",
+        "  'ALTER TABLE category ADD COLUMN trending TINYINT(1) NOT NULL DEFAULT 0',",
+        "  'SELECT 1'",
+        ");",
+        "PREPARE category_stmt FROM @category_sql;",
+        "EXECUTE category_stmt;",
+        "DEALLOCATE PREPARE category_stmt;",
+        "",
+    ]
+    extra_slugs = {slug for _title, slug, _cat in WEBDEV_EXTRA_COURSES}
+    for title, slug, cat_slug in COURSES:
+        if slug not in extra_slugs:
+            continue
+        img = f"assets/img/course/{slug}_thumb.png"
+        lines.append(
+            f"INSERT INTO course (course_title, course_name, category_id, image_link, created, updated, status, trending)\n"
+            f"SELECT '{escape_sql(title)}', '{escape_sql(slug)}', c.id, '{img}', '{DATE}', '{DATE}', 1, {trending_flag(slug)}\n"
+            f"FROM category c WHERE c.category_name = '{escape_sql(cat_slug)}'\n"
+            f"AND NOT EXISTS (SELECT 1 FROM course WHERE course_name = '{escape_sql(slug)}');"
+        )
+        lines.append("")
+        lines.append(
+            f"UPDATE course\n"
+            f"SET image_link = '{img}', status = 1, updated = '{DATE}'\n"
+            f"WHERE course_name = '{escape_sql(slug)}'\n"
+            f"  AND (image_link IS NULL OR image_link = '' OR image_link <> '{img}');"
+        )
+        lines.append("")
+
+    for _title, slug, cat_slug in COURSES:
+        if slug not in extra_slugs:
+            continue
+        for q_title, level, options in QUESTIONS_BY_SLUG[slug]:
+            for real_or_test in (0, 1):
+                lines.append(
+                    f"INSERT INTO questions (question_title, course_id, category_id, level, real_or_test, created, updated, status)\n"
+                    f"SELECT '{escape_sql(q_title)}', co.id, cat.id, '{level}', {real_or_test}, '{DATE}', '{DATE}', 1\n"
+                    f"FROM course co\n"
+                    f"INNER JOIN category cat ON cat.id = co.category_id AND cat.category_name = '{escape_sql(cat_slug)}'\n"
+                    f"WHERE co.course_name = '{escape_sql(slug)}'\n"
+                    f"AND NOT EXISTS (\n"
+                    f"  SELECT 1 FROM questions q\n"
+                    f"  WHERE q.course_id = co.id AND q.question_title = '{escape_sql(q_title)}'\n"
+                    f"    AND q.level = '{level}' AND q.real_or_test = {real_or_test}\n"
+                    f");"
+                )
+                lines.append("")
+                for opt_title, is_answer in options:
+                    lines.append(
+                        f"INSERT INTO options (option_title, question_id, is_answer, status)\n"
+                        f"SELECT '{escape_sql(opt_title)}', q.id, {is_answer}, 1\n"
+                        f"FROM course co\n"
+                        f"INNER JOIN questions q ON q.course_id = co.id\n"
+                        f"WHERE co.course_name = '{escape_sql(slug)}'\n"
+                        f"  AND q.question_title = '{escape_sql(q_title)}'\n"
+                        f"  AND q.level = '{level}' AND q.real_or_test = {real_or_test}\n"
+                        f"AND NOT EXISTS (\n"
+                        f"  SELECT 1 FROM options o\n"
+                        f"  WHERE o.question_id = q.id AND o.option_title = '{escape_sql(opt_title)}'\n"
+                        f");"
+                    )
+                    lines.append("")
+
+    trending_list = ", ".join(f"'{escape_sql(slug)}'" for slug in TRENDING_COURSE_SLUGS)
+    lines.append(
+        "UPDATE course\n"
+        "SET trending = 1\n"
+        f"WHERE course_name IN ({trending_list});"
+    )
+    lines.append("")
+    return "\n".join(lines)
+
+
+def splice_setup_sql(catalog_sql: str) -> None:
+    setup_path = ROOT / "database" / "setup_course2quiz.sql"
+    text = setup_path.read_text(encoding="utf-8")
+    start = text.find("-- Demo catalog:")
+    end = text.find("INSERT INTO setting")
+    if start < 0 or end < 0 or end <= start:
+        raise RuntimeError("Could not find catalog section in setup_course2quiz.sql")
+    updated = text[:start] + catalog_sql.rstrip() + "\n\n\n" + text[end:]
+    setup_path.write_text(updated, encoding="utf-8")
+    print(f"Updated {setup_path}")
+
+
 def main() -> None:
+    missing = [slug for _t, slug, _c in COURSES if slug not in QUESTIONS_BY_SLUG]
+    if missing:
+        raise RuntimeError(f"Missing questions for: {', '.join(missing)}")
+    for slug, questions in QUESTIONS_BY_SLUG.items():
+        if len(questions) != 5:
+            raise RuntimeError(f"{slug} must have 5 questions, found {len(questions)}")
+        for q_title, _level, options in questions:
+            answers = [flag for _opt, flag in options if flag == 1]
+            if len(answers) != 1:
+                raise RuntimeError(f"{slug!r} question {q_title!r} must have exactly one correct option")
+
     make_images()
     setup_part = emit_setup_sql()
     patch_sql = emit_patch_sql()
+    webdev_patch = emit_webdev_patch_sql()
     setup_path = ROOT / "database" / "_catalog_seed_fragment.sql"
     patch_path = ROOT / "database" / "patches" / "seed_catalog_expansion.sql"
+    webdev_patch_path = ROOT / "database" / "patches" / "seed_webdev_courses.sql"
     setup_path.write_text(setup_part + "\n", encoding="utf-8")
     patch_path.write_text(patch_sql + "\n", encoding="utf-8")
+    webdev_patch_path.write_text(webdev_patch + "\n", encoding="utf-8")
+    splice_setup_sql(setup_part)
     print(f"Wrote {setup_path}")
     print(f"Wrote {patch_path}")
+    print(f"Wrote {webdev_patch_path}")
 
 
 if __name__ == "__main__":

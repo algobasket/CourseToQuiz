@@ -96,11 +96,13 @@ For an existing `course2quiz` database, do not re-import the full setup file. Ap
 mariadb -u root -proot course2quiz < database/patches/seed_catalog_expansion.sql
 mariadb -u root -proot course2quiz < database/patches/restore_demo_practice_questions.sql
 mariadb -u root -proot course2quiz < database/patches/add_trending_columns.sql
+mariadb -u root -proot course2quiz < database/patches/seed_webdev_courses.sql
 ```
 
 - `seed_catalog_expansion.sql` adds missing categories, courses, questions, and options without dropping users or quiz attempts.
 - `restore_demo_practice_questions.sql` adds practice (`real_or_test = 0`) rows when only graded questions exist, and copies their options.
 - `add_trending_columns.sql` adds a `trending` flag to `course` and `category` (default 0) so existing rows keep their data.
+- `seed_webdev_courses.sql` adds the extra Web Development courses, their quiz rows, and trending flags. It is safe to run twice and does not drop users, courses, or quiz attempts.
 
 ### 4. Run the app
 
@@ -131,12 +133,12 @@ Sign in at `/auth/login`. New registrations create learner accounts only.
 
 ## Demo catalog
 
-`database/setup_course2quiz.sql` currently seeds **9 categories**, **15 courses**, **150 question rows** (75 practice and 75 graded; the landing page counts **75** unique questions), and **450** answer options. Each course has five practice and graded question pairs.
+`database/setup_course2quiz.sql` currently seeds **9 categories**, **36 courses**, **360 question rows** (180 practice and 180 graded; the landing page counts **180** unique questions), and **1080** answer options. Each course has five practice and graded question pairs. Five courses are marked trending: HTML & CSS Essentials, JavaScript Foundations, React Fundamentals, TypeScript for the Web, and Next.js App Development.
 
 | Category | Courses |
 | --- | --- |
 | Linux Administration | Linux Admin Basics, Shell Scripting Fundamentals |
-| Web Development | Web Development Basics, HTML & CSS Essentials, JavaScript Foundations |
+| Web Development | Web Development Basics, HTML & CSS Essentials, JavaScript Foundations, React Fundamentals, TypeScript for the Web, Next.js App Development, Node.js Backend Basics, Responsive Web Design, CSS Grid and Flexbox, REST API Design, Web Accessibility Basics, Vue.js Essentials, PHP for Web Apps, Git for Web Developers, Bootstrap UI Toolkit, Tailwind CSS Practice, Express.js APIs, Web Performance Basics, Progressive Web Apps, GraphQL for Frontends, Web Security Essentials, Sass and CSS Architecture, Webpack and Frontend Tooling, Full-Stack Web Projects |
 | Databases | SQL Fundamentals, Database Design Basics |
 | Networking | TCP/IP Essentials, Network Security Basics |
 | Cloud | AWS Cloud Intro, Docker & Containers |
@@ -145,7 +147,7 @@ Sign in at `/auth/login`. New registrations create learner accounts only.
 | Artificial Intelligence | AI & Machine Learning Intro |
 | Cryptocurrency | Cryptocurrency Essentials |
 
-The same catalog is added by `database/patches/seed_catalog_expansion.sql` when those rows are missing.
+The same catalog is added by `database/patches/seed_catalog_expansion.sql` when those rows are missing. Existing databases that already have the original 15 courses can add the extra Web Development rows with `database/patches/seed_webdev_courses.sql`.
 
 The seeded membership row is **Basic Plan**, **9.99 USD** per month, with features **10 Real Quiz**, **Unlimited Test Quiz**, **Preparation Notes**, and **Video Notes**. The membership page states that checkout appears when billing is enabled.
 
